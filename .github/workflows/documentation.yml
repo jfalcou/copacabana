@@ -127,7 +127,7 @@ jobs:
   ##====================================================================================================================
   doxygen-warnings:
     name: Doxygen warnings
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && (!github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full'))
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout }}
     container:

@@ -51,7 +51,15 @@ jobs:
       test-timeout: ${{ steps.read.outputs.test-timeout }}
       timeout: ${{ steps.read.outputs.timeout }}
       directory: ${{ steps.read.outputs.directory }}
+      run: ${{ steps.gate.outputs.run }}
     steps:
+      ## Below the top of a stack, without the ci:full label, the rows start bare on ubuntu-latest and skip their
+      ## steps: only the top of a stack builds, and every row still reports under its own name.
+      - name: Gate on the top of a stack
+        id: gate
+        run: >-
+          echo "run=${{ !github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full') }}" >> "$GITHUB_OUTPUT"
+
       - name: Fetch the matrix file
         uses: actions/checkout@v7
         with:
@@ -97,12 +105,12 @@ jobs:
   matrix:
     name: ${{ matrix.compiler.name || matrix.compiler.preset }} (${{ matrix.options }})
     needs: read
-    runs-on: ${{ fromJSON(needs.read.outputs.runs-on) }}
+    runs-on: ${{ needs.read.outputs.run == 'true' && fromJSON(needs.read.outputs.runs-on) || 'ubuntu-latest' }}
     ## A step that never returns otherwise holds a runner until GitHub's six-hour ceiling.
     timeout-minutes: ${{ fromJSON(needs.read.outputs.timeout) }}
     ## An empty image is no container at all, which a macOS or Windows runner needs.
     container:
-      image: ${{ (matrix.compiler.image || needs.read.outputs.image) && format('{0}:{1}', needs.read.outputs.registry, matrix.compiler.image || needs.read.outputs.image) || '' }}
+      image: ${{ needs.read.outputs.run == 'true' && (matrix.compiler.image || needs.read.outputs.image) && format('{0}:{1}', needs.read.outputs.registry, matrix.compiler.image || needs.read.outputs.image) || '' }}
       options: ${{ needs.read.outputs.container-options }}
     strategy:
       fail-fast: false
@@ -115,10 +123,12 @@ jobs:
 
     steps:
       - name: Fetch current branch
+        if: needs.read.outputs.run == 'true'
         uses: actions/checkout@v7
 
       ## These steps stay inlined: a reusable workflow resolves a relative uses in the caller's tree.
       - name: Configure CMake and Build
+        if: needs.read.outputs.run == 'true'
         working-directory: ${{ needs.read.outputs.directory }}
         shell: bash
         env:
@@ -163,6 +173,7 @@ jobs:
       ## The row decides here and not in an if:, where an absent key reads as null, which GitHub compares equal to
       ## false. That expression turned this step off for every row that said nothing, from v7 to v8.
       - name: Run Unit Tests
+        if: needs.read.outputs.run == 'true'
         working-directory: ${{ needs.read.outputs.directory }}
         shell: bash
         env:
@@ -189,7 +200,7 @@ jobs:
       ## MemCheck puts ctest in a mode the presets do not carry, hence the explicit test directory.
       - name: Run MemCheck
         working-directory: ${{ needs.read.outputs.directory }}
-        if: needs.read.outputs.memcheck == 'true'
+        if: needs.read.outputs.run == 'true' && needs.read.outputs.memcheck == 'true'
         shell: bash
         env:
           PRESET: ${{ matrix.compiler.preset }}

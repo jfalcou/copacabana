@@ -49,8 +49,10 @@ permissions:
   contents: read
 
 jobs:
+  ## Below the top of a stack, without the ci:full label, this report is skipped: no required check names it.
   coverage:
     name: Coverage
+    if: ${{ !github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
     runs-on: ${{ startsWith(inputs.runs-on, '[') && fromJSON(inputs.runs-on) || inputs.runs-on }}
     timeout-minutes: ${{ inputs.timeout }}
     container:
