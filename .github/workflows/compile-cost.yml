@@ -64,8 +64,10 @@ on:
         default: false
 
 jobs:
+  ## Below the top of a stack, without the ci:full label, this report is skipped: no required check names it.
   measure:
     name: Compile Cost
+    if: ${{ !github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout }}
     container:

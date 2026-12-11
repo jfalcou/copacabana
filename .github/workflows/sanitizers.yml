@@ -41,8 +41,12 @@ jobs:
     name: ${{ matrix.compiler.name }} (ASan+UBSan)
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout }}
+    ## Below the top of a stack, without the ci:full label, the job starts bare and skips its steps: only the top of a
+    ## stack builds, and every row still reports under its own name.
     container:
-      image: ${{ inputs.image }}
+      image: ${{ (!github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full')) && inputs.image || '' }}
+    env:
+      RUN: ${{ !github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
     strategy:
       fail-fast: false
       matrix:
@@ -52,9 +56,11 @@ jobs:
 
     steps:
       - name: Fetch current branch
+        if: env.RUN == 'true'
         uses: actions/checkout@v7
 
       - name: Configure CMake and Build
+        if: env.RUN == 'true'
         shell: bash
         env:
           PRESET: ${{ matrix.compiler.preset }}
@@ -71,6 +77,7 @@ jobs:
           cmake "${args[@]}" --parallel 2
 
       - name: Run Unit Tests
+        if: env.RUN == 'true'
         shell: bash
         env:
           PRESET: ${{ matrix.compiler.preset }}
