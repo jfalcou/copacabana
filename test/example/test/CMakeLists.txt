@@ -18,6 +18,20 @@ copa_glob_unit(
   PCH example_pch)
 
 ##======================================================================================================================
+## The standalone header compiled alone, without the sources on its include path and without the precompiled header
+##======================================================================================================================
+add_library(example_standalone_test INTERFACE)
+target_compile_features(example_standalone_test INTERFACE cxx_std_20)
+target_include_directories(example_standalone_test INTERFACE ${PROJECT_BINARY_DIR})
+
+copa_glob_unit(
+  QUIET
+  PATTERN "standalone/*.cpp"
+  RELATIVE ${ROOT}
+  DEPENDENCIES standalone-example
+  INTERFACE example_standalone_test)
+
+##======================================================================================================================
 ## Samples gather under their own target, so example-test stays the tests alone
 ##======================================================================================================================
 copa_glob_unit(

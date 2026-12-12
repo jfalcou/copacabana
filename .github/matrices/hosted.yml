@@ -1,0 +1,16 @@
+##======================================================================================================================
+##  Copacabana - Common CMake Package Tools
+##  Copyright : Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## Two rows on a hosted runner, the only kind a project without a runner of its own has. matrix.yml runs them as two
+## jobs, and architectures.yml as one job, valgrind included.
+directory: test/example
+image: minimal-v1
+configs: [Debug]
+memcheck: true
+valgrind-job: false
+build-targets: example-test
+rows:
+  - { name: "g++"    , preset: "dev-normal", args: "-DCMAKE_CXX_COMPILER=g++ -DCPM_COPACABANA_SOURCE=$GITHUB_WORKSPACE" }
+  - { name: "clang++", preset: "dev-normal", args: "-DCMAKE_CXX_COMPILER=clang++ -DCPM_COPACABANA_SOURCE=$GITHUB_WORKSPACE" }

@@ -1,0 +1,8 @@
+{
+  "configs": ["Debug"],
+  "slots": 3,
+  "rows": [
+    { "name": "first" , "preset": "slots" },
+    { "name": "second", "preset": "slots" }
+  ]
+}

@@ -1,0 +1,164 @@
+##======================================================================================================================
+##  Copacabana - Common CMake Package Tools
+##  Copyright : Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## The platform matrices of a project as one job per architecture. A job builds and tests its rows at once under one
+## jobserver, and a last job writes the grid of the variants and the failures as one comment on the pull request.
+##
+##   jobs:
+##     unit:
+##       name: Unit
+##       permissions:
+##         contents: read
+##         pull-requests: write
+##       uses: jfalcou/copacabana/.github/workflows/architectures.yml@<sha>
+##       with:
+##         files: |
+##           .github/matrices/linux.yml
+##           .github/matrices/nvidia.yml
+##
+## One call per run takes every file, since a second call rewrites the comment of the first. A file is a matrix file of
+## matrix.yml, YAML or JSON, with three more keys:
+##
+##   runs-on: [self-hosted, avx512]
+##   image: v11
+##   slots: 16
+##   build-targets: unit.exe
+##   rows:
+##     - { name: "gcc"    , preset: "gcc"   }
+##     - { name: "clang"  , preset: "clang" }
+##     - { name: "aarch64", preset: "gcc-aarch64", job: "arm", runs-on: ubuntu-latest }
+##
+## job is the job of a row, and the name of the file without it. slots is the number of processes a job runs at once,
+## and every core of the runner without it. The build and the test presets are not read: the file names its
+## build-targets. The rows with memcheck run again under valgrind in a second job, and in their own job when the file
+## says valgrind-job: false.
+##======================================================================================================================
+name: Architectures
+on:
+  workflow_call:
+    inputs:
+      files:
+        description: 'The matrix files, relative to the root of the calling repository, one per line'
+        type: string
+        required: true
+      runs-on:
+        description: 'The runner of the Plan and Report jobs, with curl and PyYAML: a label, or a list of labels as JSON'
+        type: string
+        default: ubuntu-latest
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ${{ startsWith(inputs.runs-on, '[') && fromJSON(inputs.runs-on) || inputs.runs-on }}
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - name: Gate on the top of a stack
+        id: gate
+        run: >-
+          echo "run=${{ !github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch the matrix files
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FILES: ${{ inputs.files }}
+        run: |
+          for file in $FILES; do
+            curl --fail --silent --show-error --location --retry 3                                                \
+                 --header "Authorization: Bearer $GITHUB_TOKEN" --header "Accept: application/vnd.github.raw+json" \
+                 --create-dirs --output "$RUNNER_TEMP/matrices/$file"                                              \
+                 "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/$file?ref=$GITHUB_SHA"
+          done
+
+      - &fetch-script
+        name: Fetch the job script
+        shell: bash
+        env:
+          SOURCE: https://raw.githubusercontent.com/${{ fromJSON(toJSON(job)).workflow_repository }}/${{ fromJSON(toJSON(job)).workflow_sha }}
+        run: curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/arch_job.py" "$SOURCE/tools/arch_job.py"
+
+      - name: Plan the jobs
+        id: plan
+        shell: bash
+        env:
+          FILES: ${{ inputs.files }}
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          cd "$RUNNER_TEMP/matrices"
+          # shellcheck disable=SC2086 # one file per line, split on purpose
+          python3 "$RUNNER_TEMP/arch_job.py" plan $FILES >> "$GITHUB_OUTPUT"
+
+  variants:
+    name: ${{ matrix.job.name }}
+    needs: plan
+    runs-on: ${{ needs.plan.outputs.run == 'true' && matrix.job['runs-on'] || startsWith(inputs.runs-on, '[') && fromJSON(inputs.runs-on) || inputs.runs-on }}
+    timeout-minutes: ${{ matrix.job.timeout }}
+    container:
+      image: ${{ needs.plan.outputs.run == 'true' && matrix.job.image || '' }}
+      options: ${{ matrix.job['container-options'] }}
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - name: Fetch current branch
+        if: needs.plan.outputs.run == 'true'
+        uses: actions/checkout@v7
+
+      - *fetch-script
+
+      - name: Build and test every variant
+        if: needs.plan.outputs.run == 'true'
+        shell: bash
+        env:
+          SPEC: ${{ toJSON(matrix.job) }}
+          PAGE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/job/${{ job.check_run_id }}
+        run: python3 "$RUNNER_TEMP/arch_job.py" run --spec "$SPEC" --out build/jobs-report --url "$PAGE"
+
+      - name: Keep the report and the logs
+        if: always() && needs.plan.outputs.run == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: arch-job-${{ matrix.job.slug }}
+          path: build/jobs-report
+          overwrite: true
+
+  report:
+    name: Report
+    needs: [plan, variants]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.run == 'true' }}
+    runs-on: ${{ startsWith(inputs.runs-on, '[') && fromJSON(inputs.runs-on) || inputs.runs-on }}
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Fetch the reports
+        uses: actions/download-artifact@v8
+        with:
+          pattern: arch-job-*
+          path: ${{ runner.temp }}/reports
+
+      - *fetch-script
+
+      - name: Write the summary
+        shell: bash
+        env:
+          JOBS: ${{ needs.plan.outputs.jobs }}
+        run: |
+          python3 "$RUNNER_TEMP/arch_job.py" comment "$RUNNER_TEMP/reports" --jobs "$JOBS" > "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment the pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: python3 "$RUNNER_TEMP/arch_job.py" post "$RUNNER_TEMP/comment.md" --pr "$PR"
