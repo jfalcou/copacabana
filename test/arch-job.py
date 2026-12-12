@@ -9,10 +9,11 @@
     python3 test/arch-job.py <copacabana source directory>
 
 The sample is one test, which an option stops at the configure, at the build, at its run, or under valgrind: each row
-is one outcome, and the reports are read back. The slots project is eight pauses per row, which mark their start and
-their end in one file, so the most pauses running at once is read from it. The comment is posted to a server of this
-script, which keeps the calls it gets. The check needs CMake, a C++ compiler, valgrind, and a ninja and a ctest that
-take their slots from a jobserver, which the image of the builds has.
+is one outcome, and the reports are read back. Four of its rows run again from a file without a valgrind job. The
+slots project is eight pauses per row, which mark their start and their end in one file, so the most pauses running
+at once is read from it. The comment is posted to a server of this script, which keeps the calls it gets. The check
+needs CMake, a C++ compiler, valgrind, and a ninja and a ctest that take their slots from a jobserver, which the image
+of the builds has.
 """
 import http.server
 import json
@@ -173,6 +174,27 @@ def main(root: str = ".") -> int:
         expect("a leak is a cause by the name of its test, with the text of valgrind",
                [one["cause"] for one in found] == ["test answer"]
                and any(re.search(r"definitely lost: [1-9]", line) for line in found[0]["text"]), found)
+
+        merged = json.loads((sample / "sample.json").read_text(encoding="utf-8"))
+        merged["valgrind-job"] = False
+        merged["rows"] = [{**{key: value for key, value in row.items() if key != "job"},
+                           "memcheck": row["name"] != "prepared"}
+                          for row in merged["rows"] if row["name"] in ("sound", "leak", "wrong answer", "prepared")]
+        (sample / "merged.json").write_text(json.dumps(merged), encoding="utf-8")
+        planned = run(sys.executable, str(tool), "plan", "merged.json", cwd=sample)
+        jobs = json.loads(dict(line.split("=", 1) for line in planned.stdout.splitlines()).get("jobs", "[]"))
+        done, read, _ = job(tool, sample, "merged", spec=json.dumps(jobs[0]) if jobs else "{}")
+        expect("a file without a valgrind job runs valgrind in the job of its rows",
+               done.returncode == 1
+               and statuses(read) == {**{("sound", config): "passed" for config in both},
+                                      **{("leak", config): "memcheck failed" for config in both},
+                                      **{("wrong answer", config): "tests failed" for config in both},
+                                      **{("prepared", config): "passed" for config in both}},
+               statuses(read) or said(done))
+        ran = {one["row"]: list(one["phases"]) for one in read["variants"]}
+        expect("valgrind runs after the tests of a row pass, and on a row with memcheck alone",
+               ran == {**{row: ["configure", "build", "test", "memcheck"] for row in ("sound", "leak")},
+                       **{row: ["configure", "build", "test"] for row in ("wrong answer", "prepared")}}, ran)
 
         planned = run(sys.executable, str(tool), "plan", "sample.json", cwd=sample)
         jobs = dict(line.split("=", 1) for line in planned.stdout.splitlines()).get("jobs", "[]")

@@ -4,8 +4,7 @@
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## The platform matrices of a project as one job per architecture. A job builds and tests its rows at once under one
-## jobserver, the rows with memcheck run again under valgrind, and a last job writes the grid of the variants and the
-## failures as one comment on the pull request.
+## jobserver, and a last job writes the grid of the variants and the failures as one comment on the pull request.
 ##
 ##   jobs:
 ##     unit:
@@ -20,7 +19,7 @@
 ##           .github/matrices/nvidia.yml
 ##
 ## One call per run takes every file, since a second call rewrites the comment of the first. A file is a matrix file of
-## matrix.yml, YAML or JSON, with two more keys:
+## matrix.yml, YAML or JSON, with three more keys:
 ##
 ##   runs-on: [self-hosted, avx512]
 ##   image: v11
@@ -33,7 +32,8 @@
 ##
 ## job is the job of a row, and the name of the file without it. slots is the number of processes a job runs at once,
 ## and every core of the runner without it. The build and the test presets are not read: the file names its
-## build-targets.
+## build-targets. The rows with memcheck run again under valgrind in a second job, and in their own job when the file
+## says valgrind-job: false.
 ##======================================================================================================================
 name: Architectures
 on:

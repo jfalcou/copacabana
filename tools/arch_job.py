@@ -21,7 +21,8 @@ tests that tree in every configuration, so the build and the test presets are no
 run side by side under one GNU make jobserver of ``slots`` tokens, where make, ninja, and ctest take
 their slots, so the job never runs more than ``slots`` processes. The rows share one source tree: a
 build that writes into it takes ``slots: 1``. The rows with memcheck of a job make a second job,
-``<job> valgrind``, which runs their tests under valgrind.
+``<job> valgrind``, which runs their tests under valgrind. A file with ``valgrind-job: false`` has no second job:
+such a row runs its tests under valgrind in its own job, after they pass.
 
 ``run`` writes ``report.json`` and the logs under ``--out``, prints the summary GitHub renders, and
 exits 1 when a variant fails or did not run. ``comment`` merges the reports of every job into one text, with the
@@ -58,7 +59,7 @@ COMMENT_LIMIT = 60000
 SUMMARY_LIMIT = 900000
 
 FILE_KEYS = {"container-options": "", "timeout": 120, "test-timeout": 600, "directory": ".", "slots": 0,
-             "configs": ["Debug", "Release"]}
+             "configs": ["Debug", "Release"], "valgrind-job": True}
 ROW_KEYS = {"args": "", "wrapper": "", "setup": "", "test": True}
 INHERITED_KEYS = {"build-targets": "", "test-targets": "", "memcheck": False}
 
@@ -94,8 +95,9 @@ def plan(specs):
     A row goes to the job its ``job`` key names, and to the job named after its file without it.
     A job takes the keys of its file, and a row the runner, the image, the targets, and the memcheck
     of its file unless it names its own. The rows of a job with both memcheck and test make the job
-    that follows the others, under valgrind. A value of another type than its key takes is refused
-    here: on one, a job would build no variant, wait for a token, or lose a row.
+    that follows the others, under valgrind, unless the file says ``valgrind-job: false``. A value of
+    another type than its key takes is refused here: on one, a job would build no variant, wait for a
+    token, or lose a row.
 
     >>> jobs = plan({".github/matrices/linux.yml": {"image": "v11", "memcheck": True, "slots": 16, "rows": [
     ...     {"preset": "gcc"}, {"name": "clang 22", "preset": "clang", "memcheck": False},
@@ -139,6 +141,16 @@ def plan(specs):
     Traceback (most recent call last):
         ...
     SystemExit: linux.yml: the key test of the row gcc is 'false', and takes true or false
+
+    Without a valgrind job, the one job of a file keeps the memcheck of its rows.
+
+    >>> jobs = plan({"hosted.yml": {"memcheck": True, "valgrind-job": False, "rows": [{"preset": "gcc"}]}})
+    >>> [(job["name"], job["valgrind"], job["valgrind-job"], job["rows"][0]["memcheck"]) for job in jobs]
+    [('hosted', False, False, True)]
+    >>> plan({"hosted.yml": {"valgrind-job": "no", "rows": [{"preset": "gcc"}]}})
+    Traceback (most recent call last):
+        ...
+    SystemExit: hosted.yml: valgrind-job is 'no', and takes true or false
     """
     jobs = {}
     for path, spec in specs.items():
@@ -149,6 +161,8 @@ def plan(specs):
             sys.exit("%s: configs is no list of configurations: %r" % (path, configs))
         if isinstance(slots, bool) or not isinstance(slots, int) or slots < 0:
             sys.exit("%s: slots is no count of processes: %r" % (path, slots))
+        if not isinstance(spec.get("valgrind-job", True), bool):
+            sys.exit("%s: valgrind-job is %r, and takes true or false" % (path, spec["valgrind-job"]))
         for row in spec["rows"]:
             if "preset" not in row:
                 sys.exit("%s: a row names no preset: %s" % (path, row))
@@ -182,7 +196,8 @@ def plan(specs):
                 sys.exit("%s: two rows of the job %s are named %s" % (path, name, entry["name"]))
             job["rows"].append(entry)
     checked = [dict(job, name=job["name"] + " valgrind", slug=job["slug"] + "-valgrind", valgrind=True,
-                    rows=[row for row in job["rows"] if row["memcheck"] and row["test"]]) for job in jobs.values()]
+                    rows=[row for row in job["rows"] if row["memcheck"] and row["test"]])
+               for job in jobs.values() if job["valgrind-job"]]
     planned = list(jobs.values()) + [job for job in checked if job["rows"]]
     slugs = [job["slug"] for job in planned]
     for job in planned:
@@ -423,24 +438,25 @@ def run_row(job, row, out, root, env, server, variants):
             if row["test-targets"]:
                 test += ["-R", row["test-targets"]]
             test += ["--output-on-failure", "--no-tests=error"]
+            checked = job["valgrind"] or row["memcheck"] and not job["valgrind-job"]
             if not step(one, "build", build, log):
                 fail(one, "build", compile_causes(lines_of(log), str(root),
                                                   os.path.normpath(os.path.join(job["directory"], tree))), log)
             elif not row["test"]:
                 one["status"] = "built"
-            elif job["valgrind"]:
-                test += ["--timeout", str(job["test-timeout"] * 4), "-T", "MemCheck",
-                         "--overwrite", "MemoryCheckCommandOptions=" + MEMCHECK_OPTIONS, "-j"]
-                if not step(one, "memcheck", test, log):
-                    checker = cwd / tree / "Testing/Temporary"
-                    fail(one, "memcheck", test_causes(lines_of(log), lambda number, _: lines_of(
-                        checker / ("MemoryChecker.%s.log" % number)) or printed(lines_of(log), number)), log)
             else:
                 junit = logs / ("junit-%s.xml" % config)
-                test += ["--timeout", str(job["test-timeout"]), "-j"]
-                if not step(one, "test", test, log, ["--output-junit", str(junit)]):
+                plain = test + ["--timeout", str(job["test-timeout"]), "-j"]
+                if not job["valgrind"] and not step(one, "test", plain, log, ["--output-junit", str(junit)]):
                     texts = junit_texts(junit)
                     fail(one, "tests", test_causes(lines_of(log), lambda _, test: texts.get(test, [])), log)
+                elif checked:
+                    under = test + ["--timeout", str(job["test-timeout"] * 4), "-T", "MemCheck",
+                                    "--overwrite", "MemoryCheckCommandOptions=" + MEMCHECK_OPTIONS, "-j"]
+                    if not step(one, "memcheck", under, log):
+                        checker = cwd / tree / "Testing/Temporary"
+                        fail(one, "memcheck", test_causes(lines_of(log), lambda number, _: lines_of(
+                            checker / ("MemoryChecker.%s.log" % number)) or printed(lines_of(log), number)), log)
             variants.append(one)
 
 
