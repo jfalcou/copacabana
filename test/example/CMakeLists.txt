@@ -38,9 +38,9 @@ copa_setup_doxygen(
 copa_setup_standalone(
   FILE example.hpp
   SOURCE src
-  DESTINATION include
   ROOT libexample
-  TARGET standalone-example)
+  TARGET standalone-example
+  OUTPUT "${PROJECT_BINARY_DIR}")
 
 ##======================================================================================================================
 ## System Installers Configuration
@@ -79,7 +79,7 @@ else()
   target_compile_options(example_test INTERFACE -Werror -Wall -Wextra -Wconversion -Wunused-variable)
 endif()
 
-target_include_directories(example_test INTERFACE ${PROJECT_SOURCE_DIR}/test ${PROJECT_SOURCE_DIR}/include)
+target_include_directories(example_test INTERFACE ${PROJECT_SOURCE_DIR}/test ${PROJECT_SOURCE_DIR}/src)
 
 # Dynamically apply sanitizers based on the options
 if(EXAMPLE_USE_ASAN)
@@ -93,7 +93,7 @@ endif()
 ##======================================================================================================================
 ## Setup PCH
 ##======================================================================================================================
-copa_setup_pch(TARGET example INTERFACES example_test HEADERS include/libexample/example.hpp)
+copa_setup_pch(TARGET example INTERFACES example_test HEADERS src/libexample/example.hpp)
 
 ##======================================================================================================================
 ## Setup Install
@@ -131,7 +131,7 @@ if(EXAMPLE_USE_COVERAGE)
   copa_setup_coverage(
     example_test
     PREFIX example
-    FILTER "${PROJECT_SOURCE_DIR}/include/libexample/"
+    FILTER "${PROJECT_SOURCE_DIR}/src/libexample/"
     DEPENDS example-test)
 endif()
 
