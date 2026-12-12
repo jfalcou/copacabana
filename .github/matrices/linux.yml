@@ -6,7 +6,7 @@
 ## The presets sit with the example, and CPM reads copacabana from the checkout rather than a release.
 directory: test/example
 runs-on: [avx512]
-image: v11
+image: minimal-v1
 container-options: --security-opt seccomp=unconfined --ulimit nofile=65536:65536
 configs: [Debug]
 slots: 8

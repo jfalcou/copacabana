@@ -31,7 +31,7 @@ jobs:
       matrix:
         environment:
           - name: "Checks / image"
-            image: "v11"
+            image: "doc-v1"
             checks:
               - { name: "CMake / Minimum Version"              , run: "python3 test/minimum-version.py ." }
               - { name: "CMake / Pre-commit Banner"            , run: "python3 test/precommit-banner.py ." }

@@ -85,7 +85,7 @@ jobs:
     name: Coverage
     runs-on: [ubuntu-latest]
     container:
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:doc-v1
     steps:
       - name: Fetch current branch
         uses: actions/checkout@v7
@@ -101,7 +101,7 @@ jobs:
     name: Compile Cost
     runs-on: [ubuntu-latest]
     container:
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:minimal-v1
     steps:
       - name: Fetch current branch
         uses: actions/checkout@v7

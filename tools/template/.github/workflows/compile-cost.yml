@@ -28,6 +28,6 @@ jobs:
     with:
       project: sample
       preset: clang-compile-cost
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:minimal-v1
       series: true
       exclude: '^doc\.'
