@@ -230,11 +230,12 @@ class Jobserver:
 def shell(row, command):
     """The command as a row runs it, after its setup script when it names one.
 
-    The script is sourced without arguments: a bare `source` would hand it those of the command.
+    The script is sourced without arguments, a bare `source` giving it those of the command, and `$0` stays `bash`:
+    the setvars.sh of oneAPI stops when `$0` is its own name.
     """
     if not row["setup"]:
         return command
-    return ["bash", "-c", 'setup=$0; command=("$@"); set --; source "$setup" && exec "${command[@]}"',
+    return ["bash", "-c", 'setup=$1; command=("${@:2}"); set --; source "$setup" && exec "${command[@]}"', "bash",
             row["setup"]] + command
 
 
