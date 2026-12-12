@@ -6,7 +6,7 @@
 ## Two rows on a hosted runner, the only kind a project without a runner of its own has. matrix.yml runs them as two
 ## jobs, and architectures.yml as one job, valgrind included.
 directory: test/example
-image: v11
+image: minimal-v1
 configs: [Debug]
 memcheck: true
 valgrind-job: false
