@@ -98,7 +98,7 @@ jobs:
   variants:
     name: ${{ matrix.job.name }}
     needs: plan
-    runs-on: ${{ needs.plan.outputs.run == 'true' && matrix.job['runs-on'] || 'ubuntu-latest' }}
+    runs-on: ${{ needs.plan.outputs.run == 'true' && matrix.job['runs-on'] || startsWith(inputs.runs-on, '[') && fromJSON(inputs.runs-on) || inputs.runs-on }}
     timeout-minutes: ${{ matrix.job.timeout }}
     container:
       image: ${{ needs.plan.outputs.run == 'true' && matrix.job.image || '' }}
