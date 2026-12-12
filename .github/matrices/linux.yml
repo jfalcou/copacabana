@@ -3,8 +3,7 @@
 ##  Copyright : Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## The presets sit with the example, and CPM reads copacabana from the checkout rather than a release. The rows run on
-## a self-hosted runner, whose docker starts a container with a file descriptor limit valgrind stops on, hence --ulimit.
+## The presets sit with the example, and CPM reads copacabana from the checkout rather than a release.
 directory: test/example
 runs-on: [avx512]
 image: v11
