@@ -11,7 +11,8 @@ Usage::
     tools/arch_job.py plan .github/matrices/linux.yml      # the jobs, as the output of a step
     tools/arch_job.py run --file .github/matrices/linux.yml --job linux
     tools/arch_job.py run --file .github/matrices/linux.yml --job "linux valgrind"
-    tools/arch_job.py comment reports                      # the pull request comment
+    tools/arch_job.py comment reports > comment.md         # the pull request comment
+    tools/arch_job.py post comment.md --pr 12              # that comment, on the pull request
 
 A variant is a row of a matrix file in one configuration. ``plan`` groups the rows by their ``job``
 key, which is the name of the file by default. ``run`` takes one job: it configures each row by
@@ -24,9 +25,11 @@ build that writes into it takes ``slots: 1``. The rows with memcheck of a job ma
 
 ``run`` writes ``report.json`` and the logs under ``--out``, prints the summary GitHub renders, and
 exits 1 when a variant fails or did not run. ``comment`` merges the reports of every job into one text, with the
-failures grouped by cause. The tool needs a POSIX system, PyYAML to read a YAML matrix file, and
-clients of the jobserver: GNU make 4.4, ninja 1.13, and the ctest of CMake 3.29. A client given a
-count of jobs leaves the jobserver, so ``run`` drops ``CMAKE_BUILD_PARALLEL_LEVEL`` from its environment.
+failures grouped by cause. ``post`` writes that text on the pull request, over the comment of an earlier run, by the
+API of ``GITHUB_API_URL`` on ``GITHUB_REPOSITORY`` with the token of ``GITHUB_TOKEN``. The tool needs a POSIX system,
+PyYAML to read a YAML matrix file, and clients of the jobserver: GNU make 4.4, ninja 1.13, and the ctest of
+CMake 3.29. A client given a count of jobs leaves the jobserver, so ``run`` drops ``CMAKE_BUILD_PARALLEL_LEVEL`` from
+its environment.
 
 The doctests run with ``python3 -m doctest tools/arch_job.py``.
 """
@@ -41,6 +44,8 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 
 MARKER = "<!-- arch-jobs -->"
@@ -586,6 +591,34 @@ def page(reports, missing=None, shown_lines=COMMENT_LINES, limit=COMMENT_LIMIT):
     return "\n".join(lines)
 
 
+def post(text, repository, number, api, token):
+    """Write `text` on a pull request, over its comment that opens on the marker when it has one."""
+    def call(method, path, body=None):
+        request = urllib.request.Request("%s/repos/%s/issues/%s" % (api, repository, path), method=method,
+                                         data=None if body is None else json.dumps(body).encode(),
+                                         headers={"Authorization": "Bearer " + token,
+                                                  "Accept": "application/vnd.github+json",
+                                                  "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=60) as answer:
+                return json.loads(answer.read())
+        except urllib.error.HTTPError as error:
+            sys.exit("%s %s: %s\n%s" % (method, request.full_url, error, error.read().decode(errors="replace")))
+
+    index = 1
+    while True:
+        comments = call("GET", "%s/comments?per_page=100&page=%d" % (number, index))
+        for one in comments:
+            if one["body"].startswith(MARKER):
+                call("PATCH", "comments/%s" % one["id"], {"body": text})
+                return "rewritten"
+        if len(comments) < 100:
+            break
+        index += 1
+    call("POST", "%s/comments" % number, {"body": text})
+    return "written"
+
+
 def announce(report, out):
     """What GitHub reads from a job: the log of each variant as a group, and its summary."""
     for one in report["variants"]:
@@ -612,6 +645,9 @@ def main():
     one = commands.add_parser("comment", help="print the pull request comment from the reports of every job")
     one.add_argument("reports", nargs="+", help="directories searched for report.json")
     one.add_argument("--jobs", default="[]", help="the jobs plan printed, to name the ones without a report")
+    one = commands.add_parser("post", help="write the comment on the pull request, over the one of an earlier run")
+    one.add_argument("file", help="the text the command comment printed")
+    one.add_argument("--pr", required=True, help="number of the pull request")
     args = parser.parse_args()
 
     if args.command == "plan":
@@ -625,6 +661,12 @@ def main():
         missing = {job["name"]: len(job["rows"]) * len(job["configs"])
                    for job in json.loads(args.jobs) if job["name"] not in reported}
         print(MARKER + "\n" + page(reports, missing))
+        return 0
+
+    if args.command == "post":
+        text = pathlib.Path(args.file).read_text(encoding="utf-8")
+        api = os.environ.get("GITHUB_API_URL", "https://api.github.com")
+        print("comment %s" % post(text, os.environ["GITHUB_REPOSITORY"], args.pr, api, os.environ["GITHUB_TOKEN"]))
         return 0
 
     if args.spec:

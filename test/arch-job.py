@@ -10,9 +10,11 @@
 
 The sample is one test, which an option stops at the configure, at the build, at its run, or under valgrind: each row
 is one outcome, and the reports are read back. The slots project is eight pauses per row, which mark their start and
-their end in one file, so the most pauses running at once is read from it. The check needs CMake, a C++ compiler,
-valgrind, and a ninja and a ctest that take their slots from a jobserver, which the image of the builds has.
+their end in one file, so the most pauses running at once is read from it. The comment is posted to a server of this
+script, which keeps the calls it gets. The check needs CMake, a C++ compiler, valgrind, and a ninja and a ctest that
+take their slots from a jobserver, which the image of the builds has.
 """
+import http.server
 import json
 import os
 import pathlib
@@ -20,6 +22,8 @@ import re
 import shutil
 import sys
 import tempfile
+import threading
+import urllib.parse
 
 from checks import cli, expect, report, run
 
@@ -40,6 +44,48 @@ def job(tool, project, name, summary=None, spec=None):
     except (OSError, ValueError):
         read = {"variants": []}
     return done, read, out
+
+
+class Forge(http.server.BaseHTTPRequestHandler):
+    """The comments of one pull request as the API serves them, thirty per page unless asked, and every call received.
+
+    With `refused`, a call that writes gets the answer of a token without the permission.
+    """
+    comments, calls, refused = [], [], False
+
+    def answer(self):
+        size = int(self.headers.get("Content-Length") or 0)
+        sent = json.loads(self.rfile.read(size)) if size else None
+        place = urllib.parse.urlsplit(self.path)
+        asked = {key: int(value[0]) for key, value in urllib.parse.parse_qs(place.query).items()}
+        self.calls.append((self.command, place.path, self.headers.get("Authorization"), sent))
+        size, index = asked.get("per_page", 30), asked.get("page", 1)
+        found = self.comments[size * (index - 1):size * index] if self.command == "GET" else {}
+        if self.refused and self.command != "GET":
+            found = {"message": "Resource not accessible by integration"}
+        data = json.dumps(found).encode()
+        self.send_response(403 if "message" in found else 200)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    do_GET = do_PATCH = do_POST = answer
+
+    def log_message(self, *args):
+        pass
+
+
+def posted(tool, text, comments, refused=False):
+    """Post a comment to a pull request that has `comments`: the process, and the calls the server received."""
+    Forge.comments, Forge.calls, Forge.refused = comments, [], refused
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Forge)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    env = dict(os.environ, GITHUB_API_URL="http://127.0.0.1:%d" % server.server_port, GITHUB_REPOSITORY="owner/name",
+               GITHUB_TOKEN="check", no_proxy="127.0.0.1")
+    done = run(sys.executable, str(tool), "post", str(text), "--pr", "7", env=env, timeout=60)
+    server.shutdown()
+    server.server_close()
+    return done, Forge.calls
 
 
 def statuses(read):
@@ -135,6 +181,25 @@ def main(root: str = ".") -> int:
                comment.startswith("<!-- arch-jobs -->\n### ❌ 8 of 22 variants pass\n"), comment[:120])
         expect("the comment names the one job without a report",
                re.findall(r"\*\*(.+)\*\*: no report", comment) == ["sample valgrind"], comment[:600])
+
+        text = pathlib.Path(tmp, "comment.md")
+        text.write_text(comment, encoding="utf-8")
+        thread = "/repos/owner/name/issues/7/comments"
+        done, calls = posted(tool, text, [])
+        expect("a pull request without the comment gets it",
+               done.returncode == 0 and [call[:2] + call[3:] for call in calls]
+               == [("GET", thread, None), ("POST", thread, {"body": comment})], (calls, said(done)))
+        expect("each call has the token of the job",
+               calls and all(call[2] == "Bearer check" for call in calls), (calls, said(done)))
+        others = [{"id": index, "body": "a remark"} for index in range(100)]
+        done, calls = posted(tool, text, others + [{"id": 4242, "body": "<!-- arch-jobs -->\nof an earlier run"}])
+        expect("the comment of an earlier run is rewritten, past the hundredth comment of the pull request",
+               done.returncode == 0 and [call[:2] + call[3:] for call in calls]
+               == [("GET", thread, None), ("GET", thread, None),
+                   ("PATCH", "/repos/owner/name/issues/comments/4242", {"body": comment})], (calls[-2:], said(done)))
+        done, calls = posted(tool, text, [], refused=True)
+        expect("a call the API refuses ends the command on the answer of the API",
+               done.returncode != 0 and "Resource not accessible by integration" in done.stderr, said(done))
 
         planned = run(sys.executable, str(tool), "plan", "slots.json", cwd=slots)
         jobs = json.loads(dict(line.split("=", 1) for line in planned.stdout.splitlines()).get("jobs", "[]"))

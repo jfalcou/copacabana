@@ -3,11 +3,9 @@
 ##  Copyright : Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## The platform matrices of a project as one job per architecture, shared by every project driving its CI from
-## CMakePresets.json. A job configures, builds, and tests the rows it is given side by side, under one jobserver that
-## caps its processes. The rows with memcheck run again under valgrind, in a job named after theirs. A last job writes
-## the grid of the variants and the failures, grouped by cause, on the summary page and as one comment on the pull
-## request.
+## The platform matrices of a project as one job per architecture. A job builds and tests its rows at once under one
+## jobserver, the rows with memcheck run again under valgrind, and a last job writes the grid of the variants and the
+## failures as one comment on the pull request.
 ##
 ##   jobs:
 ##     unit:
@@ -21,9 +19,8 @@
 ##           .github/matrices/linux.yml
 ##           .github/matrices/nvidia.yml
 ##
-## One call per run takes every file, since a second call rewrites the comment of the first.
-##
-## A file is a matrix file of matrix.yml, YAML or JSON, with two more keys:
+## One call per run takes every file, since a second call rewrites the comment of the first. A file is a matrix file of
+## matrix.yml, YAML or JSON, with two more keys:
 ##
 ##   runs-on: [self-hosted, avx512]
 ##   image: v11
@@ -35,9 +32,8 @@
 ##     - { name: "aarch64", preset: "gcc-aarch64", job: "arm", runs-on: ubuntu-latest }
 ##
 ## job is the job of a row, and the name of the file without it. slots is the number of processes a job runs at once,
-## and every core of the runner without it. The rows of one job share one runner and one image, and a row can name
-## either. Each row is configured by its preset in a tree of its own and built there, so the build and the test presets
-## are not read: the file names its build-targets. The key parallel is not read, and a job needs a POSIX runner.
+## and every core of the runner without it. The build and the test presets are not read: the file names its
+## build-targets.
 ##======================================================================================================================
 name: Architectures
 on:
@@ -47,6 +43,10 @@ on:
         description: 'The matrix files, relative to the root of the calling repository, one per line'
         type: string
         required: true
+      runs-on:
+        description: 'The runner of the Plan and Report jobs, with curl and PyYAML: a label, or a list of labels as JSON'
+        type: string
+        default: ubuntu-latest
 
 permissions:
   contents: read
@@ -54,26 +54,29 @@ permissions:
 jobs:
   plan:
     name: Plan
-    runs-on: ubuntu-latest
+    runs-on: ${{ startsWith(inputs.runs-on, '[') && fromJSON(inputs.runs-on) || inputs.runs-on }}
     outputs:
       jobs: ${{ steps.plan.outputs.jobs }}
       run: ${{ steps.gate.outputs.run }}
     steps:
-      ## Below the top of a stack, without the ci:full label, the jobs start bare on ubuntu-latest and skip their
-      ## steps: only the top of a stack builds, and every job still reports under its own name.
       - name: Gate on the top of a stack
         id: gate
         run: >-
           echo "run=${{ !github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full') }}" >> "$GITHUB_OUTPUT"
 
       - name: Fetch the matrix files
-        uses: actions/checkout@v7
-        with:
-          sparse-checkout: ${{ inputs.files }}
-          sparse-checkout-cone-mode: false
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FILES: ${{ inputs.files }}
+        run: |
+          for file in $FILES; do
+            curl --fail --silent --show-error --location --retry 3                                                \
+                 --header "Authorization: Bearer $GITHUB_TOKEN" --header "Accept: application/vnd.github.raw+json" \
+                 --create-dirs --output "$RUNNER_TEMP/matrices/$file"                                              \
+                 "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/$file?ref=$GITHUB_SHA"
+          done
 
-      ## A called workflow reads the tree of its caller, so the script comes from the commit of this file. The job
-      ## context is read untyped: actionlint 1.7.12 has neither of the two properties.
       - &fetch-script
         name: Fetch the job script
         shell: bash
@@ -81,8 +84,6 @@ jobs:
           SOURCE: https://raw.githubusercontent.com/${{ fromJSON(toJSON(job)).workflow_repository }}/${{ fromJSON(toJSON(job)).workflow_sha }}
         run: curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/arch_job.py" "$SOURCE/tools/arch_job.py"
 
-      ## The compilers image has neither PyYAML nor pip, so the files are read here once, and each job below gets
-      ## its rows as JSON.
       - name: Plan the jobs
         id: plan
         shell: bash
@@ -90,6 +91,7 @@ jobs:
           FILES: ${{ inputs.files }}
         run: |
           python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          cd "$RUNNER_TEMP/matrices"
           # shellcheck disable=SC2086 # one file per line, split on purpose
           python3 "$RUNNER_TEMP/arch_job.py" plan $FILES >> "$GITHUB_OUTPUT"
 
@@ -98,7 +100,6 @@ jobs:
     needs: plan
     runs-on: ${{ needs.plan.outputs.run == 'true' && matrix.job['runs-on'] || 'ubuntu-latest' }}
     timeout-minutes: ${{ matrix.job.timeout }}
-    ## An empty image is no container at all, which a runner without docker needs.
     container:
       image: ${{ needs.plan.outputs.run == 'true' && matrix.job.image || '' }}
       options: ${{ matrix.job['container-options'] }}
@@ -133,7 +134,7 @@ jobs:
     name: Report
     needs: [plan, variants]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.run == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ startsWith(inputs.runs-on, '[') && fromJSON(inputs.runs-on) || inputs.runs-on }}
     permissions:
       contents: read
       pull-requests: write
@@ -142,7 +143,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           pattern: arch-job-*
-          path: reports
+          path: ${{ runner.temp }}/reports
 
       - *fetch-script
 
@@ -151,22 +152,13 @@ jobs:
         env:
           JOBS: ${{ needs.plan.outputs.jobs }}
         run: |
-          python3 "$RUNNER_TEMP/arch_job.py" comment reports --jobs "$JOBS" > comment.md
-          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          python3 "$RUNNER_TEMP/arch_job.py" comment "$RUNNER_TEMP/reports" --jobs "$JOBS" > "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
 
-      ## The token of a pull request from a fork cannot write, so its comment stays on the summary page.
       - name: Comment the pull request
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-        run: |
-          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
-            --jq '.[] | select(.body | startswith("<!-- arch-jobs -->")) | .id')
-          existing=${found%%$'\n'*}
-          if [ -n "$existing" ]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F body=@comment.md > /dev/null
-          else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@comment.md > /dev/null
-          fi
+        run: python3 "$RUNNER_TEMP/arch_job.py" post "$RUNNER_TEMP/comment.md" --pr "$PR"

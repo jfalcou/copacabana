@@ -43,6 +43,7 @@ jobs:
       pull-requests: write
     uses: ./.github/workflows/architectures.yml
     with:
+      runs-on: avx512
       files: |
         .github/matrices/linux.yml
         .github/matrices/hosted.yml
