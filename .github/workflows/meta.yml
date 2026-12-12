@@ -40,6 +40,7 @@ jobs:
           - { name: "Scaffold / Template Pins"  , run: "python3 test/template-pin.py ."    , tags: true }
           - { name: "Workflows / Matrix Outputs", run: "python3 test/matrix-outputs.py ."  , pyyaml: true }
           - { name: "Workflows / CI Cycle"      , run: "python3 -m doctest tools/ci_cycle.py" }
+          - { name: "Workflows / Architecture Jobs", run: "python3 test/arch-job.py .", image: "v11" }
           - { name: "CMake / Pre-commit Banner" , run: "python3 test/precommit-banner.py .", image: "v11" }
           - { name: "CMake / Ninja Target Hierarchy", run: "python3 test/target-hierarchy.py .", cmake: true }
           - { name: "CMake / Heavy Pool"         , run: "python3 test/heavy-pool.py ."      , cmake: true }

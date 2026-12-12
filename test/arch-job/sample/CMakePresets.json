@@ -1,0 +1,6 @@
+{
+  "version": 4,
+  "configurePresets": [
+    { "name": "sample", "generator": "Ninja Multi-Config", "binaryDir": "${sourceDir}/build/${presetName}" }
+  ]
+}

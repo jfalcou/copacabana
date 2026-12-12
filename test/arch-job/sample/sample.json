@@ -1,0 +1,18 @@
+{
+  "configs": ["Debug", "Release"],
+  "memcheck": true,
+  "slots": 1,
+  "rows": [
+    { "name": "sound"       , "preset": "sample" },
+    { "name": "built only"  , "preset": "sample", "build-targets": "answer", "test": false },
+    { "name": "prepared"    , "preset": "sample", "args": "-DSAMPLE_PREPARED=ON", "setup": "./setup.sh",
+      "wrapper": "./wrap.sh", "memcheck": false },
+    { "name": "wrong answer", "preset": "sample", "args": "-DSAMPLE_FAIL=ON" , "job": "broken", "memcheck": false },
+    { "name": "no answer"   , "preset": "sample", "args": "-DSAMPLE_BREAK=ON", "job": "broken", "memcheck": false },
+    { "name": "no answer by make", "preset": "sample", "args": "-DSAMPLE_BREAK=ON -G 'Unix Makefiles'",
+      "job": "broken", "memcheck": false },
+    { "name": "no link"     , "preset": "sample", "args": "-DSAMPLE_UNLINK=ON", "job": "broken", "memcheck": false },
+    { "name": "no project"  , "preset": "sample", "args": "-DSAMPLE_STOP=ON" , "job": "broken", "memcheck": false },
+    { "name": "leak"        , "preset": "sample", "args": "-DSAMPLE_LEAK=ON" }
+  ]
+}
