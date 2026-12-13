@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   documentation:
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@95054d7b00a79414ec717fdf0b770f7c9338b789 # v9.0.0
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
     with:
       project: mylib
       image: ghcr.io/jfalcou/compilers:doc-v1
