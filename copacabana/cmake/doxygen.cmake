@@ -178,8 +178,11 @@ function(copa_setup_doxygen)
     FetchContent_Declare(
       doxygen-awesome-css URL https://github.com/jothepro/doxygen-awesome-css/archive/refs/tags/v2.4.2.zip
                               DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
-    FetchContent_MakeAvailable(doxygen-awesome-css)
+    FetchContent_Declare(highlight-js URL https://registry.npmjs.org/@highlightjs/cdn-assets/-/cdn-assets-11.12.0.tgz
+                                          DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+    FetchContent_MakeAvailable(doxygen-awesome-css highlight-js)
     FetchContent_GetProperties(doxygen-awesome-css SOURCE_DIR AWESOME_CSS_DIR)
+    FetchContent_GetProperties(highlight-js SOURCE_DIR HIGHLIGHT_JS_DIR)
 
     ## Compiler Explorer loads the libraries in the order given, and a snippet needs every one it includes: a project
     ## built on another does not compile there without it beside. The shared header reads this rather than naming
@@ -243,11 +246,11 @@ const GODBOLT_OPTIONS   = \"${OPT_GODBOLT_OPTIONS}\"\n")
       COMMAND
         ${CMAKE_COMMAND} -E env "DOXYGEN_OUPUT=${OPT_DESTINATION}" "DOXYGEN_PROJECT_NAME=${PROJECT_NAME}"
         "DOXYGEN_PROJECT_VERSION=${PROJECT_VERSION}" "DOXYGEN_ASSETS=${COPACABANA_SOURCE_DIR}/copacabana/cmake/asset"
-        "AWESOME_ASSETS=${AWESOME_CSS_DIR}" "DOXYGEN_PROJECT_LOWER=${PROJECT_LOWER}"
-        "DOXYGEN_PROJECT_UPPER=${PROJECT_UPPER}" "DOXYGEN_COLOR_HUE=${OPT_COLOR_HUE}"
-        "DOXYGEN_COLOR_SAT=${DOXYGEN_COLOR_SAT}" "DOXYGEN_COLOR_GAMMA=${OPT_COLOR_GAMMA}"
-        "DOXYGEN_STRIP=${PROJECT_SOURCE_DIR}" "DOXYGEN_GENERATED=${DOXYGEN_GENERATED}" "DOXYGEN_TAGS=${DOXYGEN_TAGS}"
-        ${DOXYGEN_EXECUTABLE} ${DOXYGEN_CONFIG}
+        "AWESOME_ASSETS=${AWESOME_CSS_DIR}" "HIGHLIGHT_ASSETS=${HIGHLIGHT_JS_DIR}"
+        "DOXYGEN_PROJECT_LOWER=${PROJECT_LOWER}" "DOXYGEN_PROJECT_UPPER=${PROJECT_UPPER}"
+        "DOXYGEN_COLOR_HUE=${OPT_COLOR_HUE}" "DOXYGEN_COLOR_SAT=${DOXYGEN_COLOR_SAT}"
+        "DOXYGEN_COLOR_GAMMA=${OPT_COLOR_GAMMA}" "DOXYGEN_STRIP=${PROJECT_SOURCE_DIR}"
+        "DOXYGEN_GENERATED=${DOXYGEN_GENERATED}" "DOXYGEN_TAGS=${DOXYGEN_TAGS}" ${DOXYGEN_EXECUTABLE} ${DOXYGEN_CONFIG}
       WORKING_DIRECTORY ${OPT_SOURCE}
       COMMENT "[${PROJECT_NAME}] - Generating API documentation with Doxygen"
       VERBATIM)

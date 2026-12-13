@@ -74,6 +74,43 @@ def process_text(text, prefix):
 
   return "".join(result)
 
+def name_languages(text):
+  """
+  Writes the language of a code block before it, if doxygen has no lexer for that language: the pages of doxygen
+  do not name it.
+
+  Test Cases:
+  # Fence
+    >>> print(name_languages("```cmake\\nset(A 1)\\n```"))
+    @htmlonly[block]<div data-language="cmake"></div>@endhtmlonly@code{.cmake}
+    set(A 1)
+    @endcode
+
+    >>> # Block of a comment
+    >>> print(name_languages("//! @code{sh}\\n//! ls\\n//! @endcode"))
+    //! @htmlonly[block]<div data-language="sh"></div>@endhtmlonly@code{sh}
+    //! ls
+    //! @endcode
+
+    >>> # Block read from a file
+    >>> print(name_languages("@snippet{trimleft} a/CMakeLists.txt tag"))
+    @htmlonly[block]<div data-language="cmake"></div>@endhtmlonly@snippet{trimleft} a/CMakeLists.txt tag
+
+    >>> # Language doxygen reads
+    >>> name_languages("```cpp\\nf()\\n```\\n@snippet a.cpp tag")
+    '```cpp\\nf()\\n```\\n@snippet a.cpp tag'
+  """
+  language = r'(cmake|sh|bash|json|ya?ml)'
+  fence = re.compile(rf'(`{{3,}}|~{{3,}})[ \t]*{language}[ \t]*\n(.*?)\1', re.DOTALL)
+  path = rf'\S*(?:CMakeLists\.txt|\.{language})\b'
+  block = re.compile(rf'[@\\](?:code\{{\.?{language}\}}|(?:snippet|include)\S*[ \t]+{path})')
+
+  def mark(match):
+    name = match[1] or match[2] or "cmake"
+    return f'@htmlonly[block]<div data-language="{name}"></div>@endhtmlonly{match[0]}'
+
+  return block.sub(mark, fence.sub(r'@code{.\2}\n\3@endcode', text))
+
 def main():
   parser = argparse.ArgumentParser(description="Filter C++ implementation details for Doxygen.")
   parser.add_argument("file", nargs="?", help="Input file to process")
@@ -97,7 +134,7 @@ def main():
     with open(args.file, 'r') as f:
       content = f.read()
 
-    print(process_text(content, prefix=args.prefix), end='')
+    print(name_languages(process_text(content, prefix=args.prefix)), end='')
   except FileNotFoundError:
     sys.stderr.write(f"Error: File {args.file} not found.\n")
     sys.exit(1)

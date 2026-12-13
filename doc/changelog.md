@@ -1,6 +1,13 @@
 Change Log {#changelog}
 ==========
 
+# Upcoming version
+
+## Changes
+
+  * Highlight CMake, shell, YAML, and JSON code blocks automatically in Doxygen documentation ([#198](https://github.com/jfalcou/copacabana/pull/198))
+  * Limit Compiler Explorer buttons to code blocks that define `main` ([#198](https://github.com/jfalcou/copacabana/pull/198))
+
 # Version 10.0.0 - Janelas Abertas
 
 ## Changes
