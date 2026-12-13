@@ -23,7 +23,7 @@ function(copa_sanitizer_flags out)
     endif()
 
     if(OPT_ENABLE_UBSAN)
-      list(APPEND SANITIZER_FLAGS "-fsanitize=undefined")
+      list(APPEND SANITIZER_FLAGS "-fsanitize=undefined" "-fno-sanitize-recover=undefined")
     endif()
 
     if(OPT_ENABLE_TSAN)

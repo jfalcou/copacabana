@@ -5,6 +5,7 @@ Change Log {#changelog}
 
 ## Changes
 
+  * Fail a test when UBSan reports an error in it ([#200](https://github.com/jfalcou/copacabana/pull/200))
   * Highlight CMake, shell, YAML, and JSON code blocks automatically in Doxygen documentation ([#198](https://github.com/jfalcou/copacabana/pull/198))
   * Limit Compiler Explorer buttons to code blocks that define `main` ([#198](https://github.com/jfalcou/copacabana/pull/198))
   * Link the project logo to the main page in Doxygen documentation ([#199](https://github.com/jfalcou/copacabana/pull/199))

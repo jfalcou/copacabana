@@ -25,6 +25,12 @@ endmacro()
 {calls}
 """
 
+OVERFLOW = """#include <mylib/mylib.hpp>
+#include <limits>
+
+int main(int argc, char**) { return mylib::twice(std::numeric_limits<int>::max() / argc) == -2 ? 0 : 1; }
+"""
+
 
 def functions(root):
     """The copa_* functions, with their count of positional arguments and whether copacabana itself calls them."""
@@ -207,7 +213,14 @@ def instrumented(root, tmp):
     if example.configure("-DCMAKE_BUILD_TYPE=Debug", "-DMYLIB_ENABLE_SANITIZERS=ON"):
         example.has("enables both sanitizers", "-fsanitize=address;-fsanitize=undefined" in example.out)
         example.target("mylib-test")
-        example.ctest(1, env={**os.environ, "UBSAN_OPTIONS": "halt_on_error=1"})
+        example.ctest(1)
+        (example.source / "test/unit/overflow.cpp").write_text(OVERFLOW, encoding="utf-8")
+        example.configure()
+        example.target("mylib-test")
+        env = {key: value for key, value in os.environ.items() if key != "UBSAN_OPTIONS"}
+        ran = run("ctest", "--test-dir", str(example.build), "--output-on-failure", env=env)
+        example.has("fails a test on a report of UBSan",
+                    ran.returncode != 0 and "signed integer overflow" in ran.stdout, ran.stdout[-600:])
 
     example = Example(root, tmp, "coverage")
     if example.configure("-DCMAKE_CXX_COMPILER=g++", "-DMYLIB_ENABLE_COVERAGE=ON"):
