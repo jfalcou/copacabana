@@ -1,0 +1,3 @@
+# Targets peaking at 1.5 GiB or more, written by compile_cost.py --heavy
+unit.algorithm.sort.exe
+unit.algorithm.transform.exe

@@ -1,0 +1,10 @@
+##======================================================================================================================
+##  Copacabana - Common CMake Package Tools
+##  Copyright : Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## [doxyfile]
+INPUT                  = ../include .
+GENERATE_LATEX         = NO
+@INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
+## [doxyfile]

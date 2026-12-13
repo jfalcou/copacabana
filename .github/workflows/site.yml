@@ -1,0 +1,32 @@
+##======================================================================================================================
+##  Copacabana - Common CMake Package Tools
+##  Copyright : Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## The Doxygen site of copacabana: a pull request reports its warnings, and a push to main or a dispatch deploys it.
+##======================================================================================================================
+name: Site
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: copacabana-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site
+    permissions:
+      contents: write
+    uses: ./.github/workflows/documentation.yml
+    with:
+      project: copacabana
+      image: ghcr.io/jfalcou/compilers:doc-v1
+      directory: doc
+      min-parsed-files: 9
