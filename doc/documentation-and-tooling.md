@@ -70,6 +70,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - CMake, shell, YAML, and JSON blocks are highlighted by [highlight.js](https://highlightjs.org). The language of a block
   is the one given to its fence or to `@code`, or is found from the file name in `@snippet` and `@include`.
 - A library may need a version if Compiler Explorer has no `trunk` for it, such as `nanobench@4311`.
+- If the `Doxyfile` sets `PROJECT_LOGO`, the logo of every page links to the main page.
 - If a repository was given to [`copa_project_version`](@ref copa_project_version), every page links to it from a GitHub
   corner.
 - If `head.html` exists in `SOURCE`, its content is added to the `<head>` of every page. It can contain the tags of a
