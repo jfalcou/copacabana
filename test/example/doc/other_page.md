@@ -23,3 +23,9 @@ int main()
   erturn 0;
 }
 @endcode
+
+@section cmake Sample CMake
+
+```cmake
+copa_setup_test_targets()
+```

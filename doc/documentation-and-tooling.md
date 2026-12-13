@@ -49,7 +49,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 
 - Doxygen. If it is not found, no target is created, and a status message is printed.
 - `python3`, which runs the input filter of the shared settings
-- network access during the first configure, which downloads doxygen-awesome-css 2.4.2
+- network access during the first configure, which downloads doxygen-awesome-css 2.4.2 and highlight.js 11.12.0
 - a `Doxyfile` that includes the shared settings. If it is missing, the target fails.
 
   @snippet mylib/doc/Doxyfile doxyfile
@@ -67,6 +67,8 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - Symbols of `TAGFILES` can be linked to, but are removed from the search results of a site.
 - A block that defines `main` is run on Compiler Explorer when the page loads, and its output is displayed below. A
   button opens it in Compiler Explorer.
+- CMake, shell, YAML, and JSON blocks are highlighted by [highlight.js](https://highlightjs.org). The language of a block
+  is the one given to its fence or to `@code`, or is found from the file name in `@snippet` and `@include`.
 - A library may need a version if Compiler Explorer has no `trunk` for it, such as `nanobench@4311`.
 - If a repository was given to [`copa_project_version`](@ref copa_project_version), every page links to it from a GitHub
   corner.

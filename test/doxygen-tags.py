@@ -46,10 +46,10 @@ namespace probe
 }
 """
 
-## What HTML_EXTRA_STYLESHEET and HTML_EXTRA_FILES of the shared Doxyfile copy into the site, from the three
-## directories they name: copacabana's assets, the downloaded theme, and the files of the configure.
+## What HTML_EXTRA_STYLESHEET and HTML_EXTRA_FILES of the shared Doxyfile copy into the site, from the four
+## directories they name: copacabana's assets, the downloaded theme, highlight.js, and the files of the configure.
 EXTRAS = [ "custom.css", "doxygen-awesome.css", "color.css", "godbolt.js", "copacabana.js", "doxygen-awesome-tabs.js"
-         , "godbolt-config.js", "compile-cost.html"
+         , "godbolt-config.js", "compile-cost.html", "highlight.min.js", "cmake.min.js"
          ]
 
 

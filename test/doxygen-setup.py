@@ -65,6 +65,12 @@ def inspect(out):
     leaks = [p.name for p in pages if re.search(r"\b_::\w", p.read_text(encoding="utf-8"))]
     expect("no detail namespace reaches a page", not leaks, ", ".join(leaks))
 
+    scripts = re.findall(r'<script[^>]*src="([^":]+)"', index)
+    expect("every script of a page is on the site", scripts and all((out / s).is_file() for s in scripts),
+           ", ".join(s for s in scripts if not (out / s).is_file()))
+    expect("a CMake block comes after its language", any(
+        '<div data-language="cmake"></div><div class="fragment">' in p.read_text(encoding="utf-8") for p in pages))
+
     # doxygen tints the widgets it generates, doxygen-awesome reads its own hsl() variables, and the two used to be
     # written by hand in two files they drift, and the stylesheet is what the reader sees.
     css = (out / "color.css").read_text(encoding="utf-8") if (out / "color.css").is_file() else ""
@@ -89,6 +95,9 @@ def inspect(out):
 def main(root: str = ".") -> int:
     """Generate the example documentation, then read what came out."""
     root = pathlib.Path(root).resolve()
+
+    out = run("python3", f"{root}/copacabana/cmake/asset/filter.py", "--test", "--prefix", "example")
+    expect("the examples of filter.py pass", out.stdout.startswith("Success"), out.stdout[-300:])
 
     with tempfile.TemporaryDirectory() as tmp:
         out = run("cmake", "-S", f"{root}/test/example", "-B", tmp, "-G", "Ninja",
