@@ -1,6 +1,12 @@
 Change Log {#changelog}
 ==========
 
+# Upcoming version
+
+## Changes
+
+  * Limit Compiler Explorer buttons to code blocks that define `main` ([#198](https://github.com/jfalcou/copacabana/pull/198))
+
 # Version 10.0.0 - Janelas Abertas
 
 ## Changes

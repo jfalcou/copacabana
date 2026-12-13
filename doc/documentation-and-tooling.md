@@ -65,8 +65,8 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - For each entry of `TAGFILES`, `<url>/<name>.tag` is downloaded during a configure. If a download fails, a warning is
   printed, and a copy from an earlier configure is used if there is one.
 - Symbols of `TAGFILES` can be linked to, but are removed from the search results of a site.
-- Every code block has a button that opens it in Compiler Explorer. If a block defines `main`, it is also run when the
-  page loads, and its output is displayed below.
+- A block that defines `main` is run on Compiler Explorer when the page loads, and its output is displayed below. A
+  button opens it in Compiler Explorer.
 - A library may need a version if Compiler Explorer has no `trunk` for it, such as `nanobench@4311`.
 - If a repository was given to [`copa_project_version`](@ref copa_project_version), every page links to it from a GitHub
   corner.

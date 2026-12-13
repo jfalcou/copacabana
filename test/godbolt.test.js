@@ -75,6 +75,27 @@ test("fragmentSource removes the line numbers and the tooltips", () => {
   assert.equal(removed, 2);
 });
 
+test("a block that defines main has the button and is run, and no other block is", () => {
+  const blocks = ["int main() {}", "cmake --build build", "set(SOURCES main.cpp)", "int f(int);"].map((source) => {
+    const wrapper = { classList: { contains: () => true }, buttons: 0, appendChild: () => ++wrapper.buttons };
+    return Object.assign(fragment(source), { parentNode: wrapper });
+  });
+  const sent = [];
+
+  global.document.addEventListener = (event, handler) => handler();
+  global.document.getElementById = () => ({});
+  global.document.getElementsByClassName = () => blocks;
+  global.fetch = (url, { body }) => {
+    sent.push(JSON.parse(body).source);
+    return new Promise(() => {});
+  };
+
+  SendToGodbolt.init("mylib", "clang2110", "-std=c++20");
+
+  assert.deepEqual(blocks.map((block) => block.parentNode.buttons), [1, 0, 0, 0]);
+  assert.deepEqual(sent, ["int main() {}"]);
+});
+
 test("escapeHtml turns a compiler's output into something a page can hold", () => {
   assert.equal(escapeHtml("<int&> \"x\" 'y'"), "&lt;int&amp;&gt; &quot;x&quot; &#39;y&#39;");
 });
