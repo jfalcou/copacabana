@@ -252,17 +252,23 @@ def label(name, unit=UNIT):
 
 def latest_runs(runs):
     """The latest run of each workflow: a nightly schedule reruns main on the
-    same commit, and one cycle is one run per workflow.
+    same commit, and one cycle is one run per workflow. Of two runs created in
+    the same second, the latest has the larger id.
 
-    >>> runs = [{"name": "x86", "created_at": "2026-10-16T01:00:00Z"},
-    ...         {"name": "x86", "created_at": "2026-10-16T13:00:00Z"}]
+    >>> runs = [{"name": "x86", "id": 1, "created_at": "2026-10-16T01:00:00Z"},
+    ...         {"name": "x86", "id": 2, "created_at": "2026-10-16T13:00:00Z"}]
     >>> [r["created_at"][11:16] for r in latest_runs(runs)]
     ['13:00']
+    >>> runs = [{"name": "x86", "id": 1, "created_at": "2026-10-16T01:00:00Z"},
+    ...         {"name": "x86", "id": 2, "created_at": "2026-10-16T01:00:00Z"}]
+    >>> [r["id"] for r in latest_runs(runs)]
+    [2]
     """
     latest = {}
     for run in runs:
         kept = latest.get(run["name"])
-        if kept is None or run["created_at"] > kept["created_at"]:
+        if kept is None or ((run["created_at"], run["id"])
+                            > (kept["created_at"], kept["id"])):
             latest[run["name"]] = run
     return list(latest.values())
 
