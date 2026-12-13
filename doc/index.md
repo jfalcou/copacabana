@@ -9,30 +9,20 @@ otherwise hold:
 - a single-header form of the library, and `.deb`, `.rpm`, and `.tar.gz` packages
 - reusable workflows and composite actions for the continuous integration
 
-The CMake functions, named `copa_*`, need CMake 3.24 and work with any continuous integration. The matrix, sanitizer,
-coverage, and compile cost workflows build a project through its CMake presets.
+The [CMake functions](@ref cmake-functions), named `copa_*`, need CMake 3.24 and work with any continuous integration.
+The matrix, sanitizer, coverage, and compile cost workflows build a project through its CMake presets.
 
 ## CMake functions
 
 A project fetches **COPACABANA** with [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake), from a copy of `CPM.cmake` in
 its `cmake/` directory, and includes one file of **COPACABANA**, which declares every function:
 
-```cmake
-include(cmake/CPM.cmake)
-
-CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana
-              GIT_TAG 95054d7b00a79414ec717fdf0b770f7c9338b789) # v9.0.0
-
-include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)
-```
+@snippet mylib/cmake/dependencies.cmake cpm
 
 CPM sets `COPACABANA_SOURCE_DIR`, the directory of **COPACABANA**. If the project uses `FetchContent` or a copy of its
 own, it must set this variable before the `include`:
 
-```cmake
-FetchContent_MakeAvailable(copacabana)
-set(COPACABANA_SOURCE_DIR ${copacabana_SOURCE_DIR})
-```
+@snippet fetch-content/cmake/dependencies.cmake fetch-content
 
 An in-source build is an error.
 

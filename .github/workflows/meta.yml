@@ -36,6 +36,7 @@ jobs:
               - { name: "CMake / Minimum Version"              , run: "python3 test/minimum-version.py ." }
               - { name: "CMake / Pre-commit Banner"            , run: "python3 test/precommit-banner.py ." }
               - { name: "CMake / Sources That Must Not Compile", run: "python3 test/failure-units.py ." }
+              - { name: "Docs / CMake Functions"               , run: "python3 test/documentation.py ." }
               - { name: "Docs / Shared Setup"                  , run: "python3 test/doxygen-setup.py ." }
               - { name: "Docs / Tag Files"                     , run: "python3 test/doxygen-tags.py ." }
               - { name: "Scaffold / Project"                   , run: "python3 test/scaffolder.py ." }

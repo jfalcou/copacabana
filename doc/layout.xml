@@ -3,6 +3,38 @@
   <!-- Navigation index tabs for HTML output -->
   <navindex>
     <tab type="mainpage" visible="yes" title=""/>
+    <tab type="usergroup" visible="yes" title="CMake functions" url="@ref cmake-functions">
+      <tab type="usergroup" visible="yes" title="Packaging and install" url="@ref packaging-and-install">
+        <tab type="user" url="@ref copa_project_version" title="copa_project_version"/>
+        <tab type="user" url="@ref copa_add_option" title="copa_add_option"/>
+        <tab type="user" url="@ref copa_add_option" title="copa_show_options"/>
+        <tab type="user" url="@ref copa_setup_install" title="copa_setup_install"/>
+        <tab type="user" url="@ref copa_setup_standalone" title="copa_setup_standalone"/>
+        <tab type="user" url="@ref copa_setup_cpack" title="copa_setup_cpack"/>
+      </tab>
+      <tab type="usergroup" visible="yes" title="Test targets" url="@ref test-targets">
+        <tab type="user" url="@ref copa_setup_test_targets" title="copa_setup_test_targets"/>
+        <tab type="user" url="@ref copa_glob_unit" title="copa_glob_unit"/>
+        <tab type="user" url="@ref copa_make_unit" title="copa_make_unit"/>
+        <tab type="user" url="@ref copa_make_single_unit" title="copa_make_single_unit"/>
+        <tab type="user" url="@ref copa_glob_failure_unit" title="copa_glob_failure_unit"/>
+        <tab type="user" url="@ref copa_glob_failure_unit" title="copa_make_failure_unit"/>
+      </tab>
+      <tab type="usergroup" visible="yes" title="Sanitizers and coverage" url="@ref sanitizers-and-coverage">
+        <tab type="user" url="@ref copa_setup_sanitizers" title="copa_setup_sanitizers"/>
+        <tab type="user" url="@ref copa_setup_coverage" title="copa_setup_coverage"/>
+      </tab>
+      <tab type="usergroup" visible="yes" title="Compile cost" url="@ref compile-cost">
+        <tab type="user" url="@ref copa_setup_compile_cost" title="copa_setup_compile_cost"/>
+        <tab type="user" url="@ref copa_setup_time_trace" title="copa_setup_time_trace"/>
+        <tab type="user" url="@ref copa_setup_heavy_pool" title="copa_setup_heavy_pool"/>
+      </tab>
+      <tab type="usergroup" visible="yes" title="Documentation and tooling" url="@ref documentation-and-tooling">
+        <tab type="user" url="@ref copa_setup_doxygen" title="copa_setup_doxygen"/>
+        <tab type="user" url="@ref copa_setup_pch" title="copa_setup_pch"/>
+        <tab type="user" url="@ref copa_setup_precommit_hooks" title="copa_setup_precommit_hooks"/>
+      </tab>
+    </tab>
     <tab type="usergroup" visible="yes" title="Reusable workflows" url="@ref documentation-workflow">
       <tab type="user" url="@ref documentation-workflow" title="Documentation"/>
     </tab>

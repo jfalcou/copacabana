@@ -36,26 +36,15 @@ jobs:
 
 The project declares the option `<PROJECT>_BUILD_DOCUMENTATION` and a target `<project>-doxygen` that writes the site
 to `doc/` of the build directory.
-[`copa_setup_doxygen`](https://github.com/jfalcou/copacabana/wiki/Documentation-And-Tooling#copa_setup_doxygen)
-creates this target, with that directory as its `DESTINATION`:
+[`copa_setup_doxygen`](@ref copa_setup_doxygen) creates this target, with that directory as its `DESTINATION`:
 
-```cmake
-copa_add_option(MYLIB_BUILD_DOCUMENTATION "Build the Doxygen site of MYLIB" OFF)
-
-if(MYLIB_BUILD_DOCUMENTATION)
-  copa_setup_doxygen(TARGET mylib-doxygen DESTINATION "${PROJECT_BINARY_DIR}/doc")
-endif()
-```
+@snippet documentation-workflow/CMakeLists.txt workflow
 
 `copa_setup_doxygen` runs Doxygen in `doc/` of the project, where it reads `Doxyfile`, and defines `DOXYGEN_ASSETS`.
 The shared settings, which are included last, set the project name, the output directory, and the recursive reading of
 inputs:
 
-```
-INPUT                  = ../include .
-GENERATE_LATEX         = NO
-@INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
-```
+@snippet mylib/doc/Doxyfile doxyfile
 
 `<PROJECT>_BUILD_TEST` may stay undeclared, at the cost of a CMake warning on an unused variable. The other
 requirements are:
@@ -64,8 +53,7 @@ requirements are:
 - `QUIET`, `WARNINGS`, `WARN_AS_ERROR`, and `WARN_LOGFILE` left to their Doxygen defaults, since warnings and file
   counts are read from console output, and a deployment would stop if `WARN_AS_ERROR` were set
 - if `coverage` is `true`, a CMake project in the repository root, whatever `directory` is, which has a `gcc-coverage`
-  preset and the target `<project>-coverage-report` of
-  [`copa_setup_coverage`](https://github.com/jfalcou/copacabana/wiki/Sanitizers-And-Coverage#copa_setup_coverage)
+  preset and the target `<project>-coverage-report` of [`copa_setup_coverage`](@ref copa_setup_coverage)
 
 ## Results
 

@@ -29,4 +29,4 @@ jobs:
       project: copacabana
       image: ghcr.io/jfalcou/compilers:doc-v1
       directory: doc
-      min-parsed-files: 3
+      min-parsed-files: 9

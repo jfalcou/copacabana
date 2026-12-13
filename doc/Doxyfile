@@ -8,6 +8,8 @@ PROJECT_LOGO           = logo.svg
 LAYOUT_FILE            = layout.xml
 INPUT                  = .
 FILE_PATTERNS          = *.md
+EXAMPLE_PATH           = ../test/doc
+EXTENSION_MAPPING      = txt=md cmake=md no_extension=md
 GENERATE_LATEX         = NO
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
 PROJECT_NUMBER         = main
