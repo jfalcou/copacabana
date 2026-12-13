@@ -15,6 +15,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -22,6 +24,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -126,7 +129,7 @@ $(function(){initNavTree('sanitizers-and-coverage.html','',''); });
 <h1 class="doxsection"><a class="anchor" id="copa_setup_sanitizers"></a>
 copa_setup_sanitizers</h1>
 <p><span class="tt">copa_setup_sanitizers</span> adds the flags of the requested sanitizers to an interface target.</p>
-<div class="fragment"><div class="line">copa_setup_sanitizers( &lt;target&gt; [ENABLE_ASAN] [ENABLE_UBSAN] [ENABLE_TSAN] [ENABLE_MSAN] )</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_sanitizers( &lt;target&gt; [ENABLE_ASAN] [ENABLE_UBSAN] [ENABLE_TSAN] [ENABLE_MSAN] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -159,19 +162,19 @@ copa_setup_sanitizers</h1>
 </ul>
 <p><b>Example</b></p>
 <p>ASan and UBSan are enabled by an option of the project, for every unit that links against <span class="tt">mylib_tests</span>:</p>
-<div class="fragment"><div class="line">add_library(mylib_tests INTERFACE)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">add_library(mylib_tests INTERFACE)</div>
 <div class="line">target_link_libraries(mylib_tests INTERFACE mylib::mylib)</div>
 <div class="line"> </div>
 <div class="line">if(MYLIB_ENABLE_SANITIZERS)</div>
 <div class="line">  copa_setup_sanitizers(mylib_tests ENABLE_ASAN ENABLE_UBSAN)</div>
 <div class="line">endif()</div>
-</div><!-- fragment --><div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DMYLIB_ENABLE_SANITIZERS=ON</div>
+</div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DMYLIB_ENABLE_SANITIZERS=ON</div>
 <div class="line">cmake --build build --target mylib-test</div>
 <div class="line">UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_coverage"></a>
 copa_setup_coverage</h1>
 <p><span class="tt">copa_setup_coverage</span> instruments an interface target for coverage, and adds the targets that run the test suite and report its coverage.</p>
-<div class="fragment"><div class="line">copa_setup_coverage( &lt;target&gt; [PREFIX &lt;name&gt;] [FILTER &lt;path&gt;] [DEPENDS &lt;target&gt;] )</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_coverage( &lt;target&gt; [PREFIX &lt;name&gt;] [FILTER &lt;path&gt;] [DEPENDS &lt;target&gt;] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -217,7 +220,7 @@ copa_setup_coverage</h1>
 </ul>
 <p><b>Example</b></p>
 <p>Coverage is enabled by an option of the project, and its report is built by one target:</p>
-<div class="fragment"><div class="line">add_library(mylib_tests INTERFACE)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">add_library(mylib_tests INTERFACE)</div>
 <div class="line">target_link_libraries(mylib_tests INTERFACE mylib::mylib)</div>
 <div class="line"> </div>
 <div class="line">enable_testing()</div>
@@ -226,7 +229,7 @@ copa_setup_coverage</h1>
 <div class="line">if(MYLIB_ENABLE_COVERAGE)</div>
 <div class="line">  copa_setup_coverage(mylib_tests)</div>
 <div class="line">endif()</div>
-</div><!-- fragment --><div class="fragment"><div class="line">cmake -S . -B build -DMYLIB_ENABLE_COVERAGE=ON</div>
+</div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -DMYLIB_ENABLE_COVERAGE=ON</div>
 <div class="line">cmake --build build --target mylib-coverage-report</div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->

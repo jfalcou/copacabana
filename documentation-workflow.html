@@ -15,6 +15,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -22,6 +24,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -123,7 +126,7 @@ $(function(){initNavTree('documentation-workflow.html','',''); });
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2documentation-workflow"></a></p>
 <p><span class="tt">documentation.yml</span> builds the Doxygen site of a project, deploys it to <span class="tt">gh-pages</span> after a push or a dispatch, and fails a pull request if Doxygen prints a warning.</p>
-<div class="fragment"><div class="line">on:</div>
+<div data-language="yaml"></div><div class="fragment"><div class="line">on:</div>
 <div class="line">  push:         { branches: [main] }   # builds and deploys</div>
 <div class="line">  pull_request: { branches: [main] }   # reports the warnings, deploys nothing</div>
 <div class="line">  workflow_dispatch:                   # builds and deploys without a commit</div>
@@ -137,7 +140,7 @@ $(function(){initNavTree('documentation-workflow.html','',''); });
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:doc-v1</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 Inputs</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -157,10 +160,10 @@ Inputs</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">minutes a job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 Requirements</h1>
 <p>The project declares the option <span class="tt">&lt;PROJECT&gt;_BUILD_DOCUMENTATION</span> and a target <span class="tt">&lt;project&gt;-doxygen</span> that writes the site to <span class="tt">doc/</span> of the build directory. <a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> creates this target, with that directory as its <span class="tt">DESTINATION</span>:</p>
-<div class="fragment"><div class="line">copa_add_option(MYLIB_BUILD_DOCUMENTATION &quot;Build the Doxygen site of MYLIB&quot; OFF)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_add_option(MYLIB_BUILD_DOCUMENTATION &quot;Build the Doxygen site of MYLIB&quot; OFF)</div>
 <div class="line"> </div>
 <div class="line">if(MYLIB_BUILD_DOCUMENTATION)</div>
 <div class="line">  copa_setup_doxygen(TARGET mylib-doxygen DESTINATION &quot;${PROJECT_BINARY_DIR}/doc&quot;)</div>
@@ -175,7 +178,7 @@ Requirements</h1>
 <li><span class="tt">QUIET</span>, <span class="tt">WARNINGS</span>, <span class="tt">WARN_AS_ERROR</span>, and <span class="tt">WARN_LOGFILE</span> left to their Doxygen defaults, since warnings and file counts are read from console output, and a deployment would stop if <span class="tt">WARN_AS_ERROR</span> were set</li>
 <li>if <span class="tt">coverage</span> is <span class="tt">true</span>, a CMake project in the repository root, whatever <span class="tt">directory</span> is, which has a <span class="tt">gcc-coverage</span> preset and the target <span class="tt">&lt;project&gt;-coverage-report</span> of <a class="el" href="sanitizers-and-coverage.html#copa_setup_coverage" title="copa_setup_coverage"><span class="tt">copa_setup_coverage</span></a></li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 Results</h1>
 <ul>
 <li>When a branch is pushed or a run is dispatched, the project is configured into <span class="tt">build</span> in the repository root, whatever <span class="tt">directory</span> is, and <span class="tt">build/doc</span> is deployed to <span class="tt">gh-pages</span> by <a href="https://github.com/peaceiris/actions-gh-pages">actions-gh-pages</a>. Its defaults apply: files of <span class="tt">gh-pages</span> are replaced, and <span class="tt">.nojekyll</span> is added. A dispatch deploys the branch or tag it was run from.</li>
@@ -189,7 +192,7 @@ Results</h1>
 <li>If the pull request belongs to a stack, <span class="tt">Doxygen warnings</span> is skipped unless the pull request is the top of the stack or has the label <span class="tt">ci:full</span>, which takes effect at the next push.</li>
 </ul>
 <p><span class="tt">gh-pages</span> is created by the first deployment. Pages must then be enabled in the repository settings, with the root of that branch as its source.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 Notes</h1>
 <ul>
 <li>Deployment and report are separate jobs, so a warning does not stop a deployment.</li>

@@ -15,6 +15,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -22,6 +24,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -130,10 +133,10 @@ $(function(){initNavTree('index.html','',''); });
 <li>reusable workflows and composite actions for the continuous integration</li>
 </ul>
 <p>The <a class="el" href="cmake-functions.html" title="CMake functions">CMake functions</a>, named <span class="tt">copa_*</span>, need CMake 3.24 and work with any continuous integration. The matrix, sanitizer, coverage, and compile cost workflows build a project through its CMake presets.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 CMake functions</h2>
 <p>A project fetches <b>COPACABANA</b> with <a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a>, from a copy of <span class="tt">CPM.cmake</span> in its <span class="tt">cmake/</span> directory, and includes one file of <b>COPACABANA</b>, which declares every function:</p>
-<div class="fragment"><div class="line">include(cmake/CPM.cmake)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">include(cmake/CPM.cmake)</div>
 <div class="line"> </div>
 <div class="line">CPMAddPackage(</div>
 <div class="line">  NAME COPACABANA</div>
@@ -143,13 +146,13 @@ CMake functions</h2>
 <div class="line"> </div>
 <div class="line">include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)</div>
 </div><!-- fragment --><p>CPM sets <span class="tt">COPACABANA_SOURCE_DIR</span>, the directory of <b>COPACABANA</b>. If the project uses <span class="tt">FetchContent</span> or a copy of its own, it must set this variable before the <span class="tt">include</span>:</p>
-<div class="fragment"><div class="line">FetchContent_MakeAvailable(copacabana)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">FetchContent_MakeAvailable(copacabana)</div>
 <div class="line">set(COPACABANA_SOURCE_DIR ${copacabana_SOURCE_DIR})</div>
 </div><!-- fragment --><p>An in-source build is an error.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Workflows</h2>
 <p>A job calls a reusable workflow by <span class="tt">uses:</span>, on a tag, a branch, or a commit of <b>COPACABANA</b>. A full commit, labeled by its tag, stays fixed where a tag or a branch can move. This job calls the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a>:</p>
-<div class="fragment"><div class="line">jobs:</div>
+<div data-language="yaml"></div><div class="fragment"><div class="line">jobs:</div>
 <div class="line">  documentation:</div>
 <div class="line">    uses: jfalcou/copacabana/.github/workflows/documentation.yml@95054d7b00a79414ec717fdf0b770f7c9338b789 # v9.0.0</div>
 <div class="line">    with:</div>

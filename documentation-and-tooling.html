@@ -15,6 +15,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -22,6 +24,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -126,7 +129,7 @@ $(function(){initNavTree('documentation-and-tooling.html','',''); });
 <h1 class="doxsection"><a class="anchor" id="copa_setup_doxygen"></a>
 copa_setup_doxygen</h1>
 <p><span class="tt">copa_setup_doxygen</span> adds a target that builds a Doxygen site, styled by <a href="https://github.com/jothepro/doxygen-awesome-css">doxygen-awesome-css</a>.</p>
-<div class="fragment"><div class="line">copa_setup_doxygen( [SOURCE &lt;dir&gt;] [DESTINATION &lt;dir&gt;] [TARGET &lt;name&gt;]</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_doxygen( [SOURCE &lt;dir&gt;] [DESTINATION &lt;dir&gt;] [TARGET &lt;name&gt;]</div>
 <div class="line">                    [TAGFILES &lt;name&gt;=&lt;url&gt;...]</div>
 <div class="line">                    [GODBOLT_LIBRARIES &lt;lib&gt;...] [GODBOLT_COMPILER &lt;id&gt;] [GODBOLT_OPTIONS &lt;flags&gt;]</div>
 <div class="line">                    [COLOR_HUE &lt;n&gt;] [COLOR_SATURATION &lt;n&gt;] [COLOR_LIGHTNESS &lt;n&gt;] [COLOR_GAMMA &lt;n&gt;]</div>
@@ -178,7 +181,7 @@ copa_setup_doxygen</h1>
 <ul>
 <li>Doxygen. If it is not found, no target is created, and a status message is printed.</li>
 <li><span class="tt">python3</span>, which runs the input filter of the shared settings</li>
-<li>network access during the first configure, which downloads doxygen-awesome-css 2.4.2</li>
+<li>network access during the first configure, which downloads doxygen-awesome-css 2.4.2 and highlight.js 11.12.0</li>
 <li><p class="startli">a <span class="tt">Doxyfile</span> that includes the shared settings. If it is missing, the target fails.</p>
 <div class="fragment"><div class="line">INPUT                  = ../include .</div>
 <div class="line">GENERATE_LATEX         = NO</div>
@@ -192,24 +195,25 @@ copa_setup_doxygen</h1>
 <li>The main page of a site is a Markdown file of <span class="tt">INPUT</span> that starts with <span class="tt">@mainpage</span> and a title. Without one, the main page is empty.</li>
 <li>For each entry of <span class="tt">TAGFILES</span>, <span class="tt">&lt;url&gt;/&lt;name&gt;.tag</span> is downloaded during a configure. If a download fails, a warning is printed, and a copy from an earlier configure is used if there is one.</li>
 <li>Symbols of <span class="tt">TAGFILES</span> can be linked to, but are removed from the search results of a site.</li>
-<li>Every code block has a button that opens it in Compiler Explorer. If a block defines <span class="tt">main</span>, it is also run when the page loads, and its output is displayed below.</li>
+<li>A block that defines <span class="tt">main</span> is run on Compiler Explorer when the page loads, and its output is displayed below. A button opens it in Compiler Explorer.</li>
+<li>CMake, shell, YAML, and JSON blocks are highlighted by <a href="https://highlightjs.org">highlight.js</a>. The language of a block is the one given to its fence or to <span class="tt">@code</span>, or is found from the file name in <span class="tt">@snippet</span> and <span class="tt">@include</span>.</li>
 <li>A library may need a version if Compiler Explorer has no <span class="tt">trunk</span> for it, such as <span class="tt">nanobench@4311</span>.</li>
 <li>If a repository was given to <a class="el" href="packaging-and-install.html#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a>, every page links to it from a GitHub corner.</li>
 <li>If <span class="tt">head.html</span> exists in <span class="tt">SOURCE</span>, its content is added to the <span class="tt">&lt;head&gt;</span> of every page. It can contain the tags of a <a href="https://github.com/jfalcou/copacabana/wiki/Cards-And-Unfurling">social card</a>.</li>
 </ul>
 <p><b>Example</b></p>
 <p>A site links to the documentation of another library, <span class="tt">mathlib</span>, and is written to the directory that the documentation workflow deploys:</p>
-<div class="fragment"><div class="line">copa_setup_doxygen(</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_doxygen(</div>
 <div class="line">  DESTINATION &quot;${PROJECT_BINARY_DIR}/doc&quot;</div>
 <div class="line">  TAGFILES mathlib=https://example.github.io/mathlib</div>
 <div class="line">  GODBOLT_LIBRARIES mylib mathlib</div>
 <div class="line">  COLOR_HUE 293</div>
 <div class="line">  COLOR_SATURATION 40)</div>
-</div><!-- fragment --><div class="fragment"><div class="line">cmake --build build --target mylib-doxygen</div>
+</div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake --build build --target mylib-doxygen</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_pch"></a>
 copa_setup_pch</h1>
 <p><span class="tt">copa_setup_pch</span> precompiles headers once for all the test units that include them.</p>
-<div class="fragment"><div class="line">copa_setup_pch( TARGET &lt;name&gt; [INTERFACES &lt;target&gt;...] [HEADERS &lt;file&gt;...]</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_pch( TARGET &lt;name&gt; [INTERFACES &lt;target&gt;...] [HEADERS &lt;file&gt;...]</div>
 <div class="line">                [PROPERTIES &lt;prop&gt; &lt;value&gt;...] [AUTONOMOUS]</div>
 <div class="line">              )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
@@ -243,7 +247,7 @@ copa_setup_pch</h1>
 </ul>
 <p><b>Example</b></p>
 <p>Two calls in the <span class="tt">CMakeLists.txt</span> of a test directory precompile <span class="tt">mylib.hpp</span> and build every unit with it:</p>
-<div class="fragment"><div class="line">copa_setup_pch(TARGET mylib INTERFACES mylib_tests HEADERS include/mylib/mylib.hpp)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_pch(TARGET mylib INTERFACES mylib_tests HEADERS include/mylib/mylib.hpp)</div>
 <div class="line">copa_glob_unit(</div>
 <div class="line">  QUIET</div>
 <div class="line">  PATTERN &quot;unit/*.cpp&quot;</div>
@@ -252,7 +256,7 @@ copa_setup_pch</h1>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_precommit_hooks"></a>
 copa_setup_precommit_hooks</h1>
 <p><span class="tt">copa_setup_precommit_hooks</span> adds a target that installs the <a href="https://pre-commit.com">pre-commit</a> hooks of a project.</p>
-<div class="fragment"><div class="line">copa_setup_precommit_hooks( [QUIET] )</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_precommit_hooks( [QUIET] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -278,8 +282,8 @@ copa_setup_precommit_hooks</h1>
 </ul>
 <p><b>Example</b></p>
 <p>The call takes no argument, and the hooks are installed by one build:</p>
-<div class="fragment"><div class="line">copa_setup_precommit_hooks()</div>
-</div><!-- fragment --><div class="fragment"><div class="line">cmake --build build --target mylib-setup-hooks</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_precommit_hooks()</div>
+</div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake --build build --target mylib-setup-hooks</div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

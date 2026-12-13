@@ -15,6 +15,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -22,6 +24,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -129,7 +132,7 @@ $(function(){initNavTree('compile-cost.html','',''); });
 <h1 class="doxsection"><a class="anchor" id="copa_setup_compile_cost"></a>
 copa_setup_compile_cost</h1>
 <p><span class="tt">copa_setup_compile_cost</span> records the peak memory and the CPU time of each compilation and each link of the measured units, and adds the targets that measure and report.</p>
-<div class="fragment"><div class="line">copa_setup_compile_cost( &lt;target&gt; [PREFIX &lt;name&gt;] [DEPENDS &lt;target&gt;] [BASELINE &lt;csv&gt;] [EXCLUDE &lt;regex&gt;] )</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_compile_cost( &lt;target&gt; [PREFIX &lt;name&gt;] [DEPENDS &lt;target&gt;] [BASELINE &lt;csv&gt;] [EXCLUDE &lt;regex&gt;] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -186,7 +189,7 @@ copa_setup_compile_cost</h1>
 </ul>
 <p><b>Example</b></p>
 <p>The measurement is enabled by an option of the project. It leaves out the units of the directory <span class="tt">doc/</span>, whose names start with <span class="tt">doc.</span>:</p>
-<div class="fragment"><div class="line">add_library(mylib_tests INTERFACE)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">add_library(mylib_tests INTERFACE)</div>
 <div class="line">target_link_libraries(mylib_tests INTERFACE mylib::mylib)</div>
 <div class="line"> </div>
 <div class="line">enable_testing()</div>
@@ -195,13 +198,13 @@ copa_setup_compile_cost</h1>
 <div class="line">if(MYLIB_COMPILE_COST)</div>
 <div class="line">  copa_setup_compile_cost(mylib_tests EXCLUDE &quot;^doc\\.&quot;)</div>
 <div class="line">endif()</div>
-</div><!-- fragment --><div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_CXX_COMPILER=clang++ -DMYLIB_COMPILE_COST=ON</div>
+</div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_CXX_COMPILER=clang++ -DMYLIB_COMPILE_COST=ON</div>
 <div class="line">cmake --build build --target mylib-compile-cost-report</div>
 <div class="line">cat build/compile-cost/summary.md</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_time_trace"></a>
 copa_setup_time_trace</h1>
 <p><span class="tt">copa_setup_time_trace</span> breaks the compile time of each unit down by phase, template, and function. The results are ranked across the build.</p>
-<div class="fragment"><div class="line">copa_setup_time_trace( &lt;target&gt; [PREFIX &lt;name&gt;] [DEPENDS &lt;target&gt;] [SCAN &lt;dir&gt;] )</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_time_trace( &lt;target&gt; [PREFIX &lt;name&gt;] [DEPENDS &lt;target&gt;] [SCAN &lt;dir&gt;] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -238,12 +241,12 @@ copa_setup_time_trace</h1>
 </ul>
 <p><b>Example</b></p>
 <p>The ranking of the units that link against <span class="tt">mylib_tests</span> is printed by one target:</p>
-<div class="fragment"><div class="line">copa_setup_time_trace(mylib_tests)</div>
-</div><!-- fragment --><div class="fragment"><div class="line">cmake --build build --target mylib-time-trace</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_time_trace(mylib_tests)</div>
+</div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake --build build --target mylib-time-trace</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_heavy_pool"></a>
 copa_setup_heavy_pool</h1>
 <p><span class="tt">copa_setup_heavy_pool</span> puts the heaviest units of a measurement in a Ninja pool. A build compiles no more of them at once than the depth of the pool, which is the value of the cache variable <span class="tt">&lt;PROJECT&gt;_HEAVY_POOL</span>. By default, the depth is <span class="tt">0</span>, and no pool is declared.</p>
-<div class="fragment"><div class="line">copa_setup_heavy_pool( LIST &lt;file&gt; [POOL &lt;name&gt;] )</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_heavy_pool( LIST &lt;file&gt; [POOL &lt;name&gt;] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -261,7 +264,7 @@ copa_setup_heavy_pool</h1>
 <p><b>Notes</b></p>
 <ul>
 <li><p class="startli"><span class="tt">compile_cost.py</span>, in <span class="tt">copacabana/cmake/asset/</span>, writes the list. Its input is the CSV of a measurement by <span class="tt">copa_setup_compile_cost</span>, and its output is every target with a unit peaking at 1.5 GiB or more. The option <span class="tt">--heavy-gib</span> changes the threshold. If CPM fetched <b>COPACABANA</b> into the build tree, the command is:</p>
-<div class="fragment"><div class="line">python3 build/_deps/copacabana-src/copacabana/cmake/asset/compile_cost.py \</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">python3 build/_deps/copacabana-src/copacabana/cmake/asset/compile_cost.py \</div>
 <div class="line">        build/compile-cost/mylib-compile-cost.csv --heavy cmake/heavy-units.txt</div>
 </div><!-- fragment --></li>
 <li><p class="startli">The file contains a comment line, then a target name per line:</p>
@@ -277,8 +280,8 @@ copa_setup_heavy_pool</h1>
 </ul>
 <p><b>Example</b></p>
 <p>The units of a list are compiled three at a time at most:</p>
-<div class="fragment"><div class="line">copa_setup_heavy_pool(LIST ${PROJECT_SOURCE_DIR}/cmake/heavy-units.txt)</div>
-</div><!-- fragment --><div class="fragment"><div class="line">cmake -S . -B build -G Ninja -DMYLIB_HEAVY_POOL=3</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_heavy_pool(LIST ${PROJECT_SOURCE_DIR}/cmake/heavy-units.txt)</div>
+</div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja -DMYLIB_HEAVY_POOL=3</div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

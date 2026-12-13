@@ -15,6 +15,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -22,6 +24,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -181,7 +184,7 @@ Shared behavior</h1>
 </ul>
 <p>The sanitizer, coverage, and compile cost functions print status messages, and have no <span class="tt">QUIET</span>.</p>
 <p><span class="tt">copa_show_options</span> declares an option <span class="tt">&lt;PROJECT&gt;_QUIET</span>. If it is <span class="tt">ON</span>, no summary is printed. Other calls can follow the same option through a variable:</p>
-<div class="fragment"><div class="line">copa_show_options()</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_show_options()</div>
 <div class="line"> </div>
 <div class="line">if(MYLIB_QUIET)</div>
 <div class="line">  set(QUIET_OPTION QUIET)</div>
@@ -203,7 +206,7 @@ Order of calls</h1>
 <h1 class="doxsection"><a class="anchor" id="cmake-functions-example"></a>
 Example</h1>
 <p>A header-only library <span class="tt">mylib</span> has its headers in <span class="tt">include/mylib/</span>, one source per test in <span class="tt">test/unit/</span>, and the <a class="el" href="index.html" title="Common CMake Package Tools">fetch of COPACABANA</a> in <span class="tt">cmake/dependencies.cmake</span>. Its root <span class="tt">CMakeLists.txt</span> is:</p>
-<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.24)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.24)</div>
 <div class="line">project(mylib LANGUAGES CXX)</div>
 <div class="line"> </div>
 <div class="line">include(cmake/dependencies.cmake)</div>
@@ -227,9 +230,9 @@ Example</h1>
 <div class="line">  add_subdirectory(test)</div>
 <div class="line">endif()</div>
 </div><!-- fragment --><p><span class="tt">test/CMakeLists.txt</span> declares the tests:</p>
-<div class="fragment"><div class="line">copa_glob_unit(PATTERN &quot;unit/*.cpp&quot; INTERFACE mylib_tests)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_glob_unit(PATTERN &quot;unit/*.cpp&quot; INTERFACE mylib_tests)</div>
 </div><!-- fragment --><p>The tests must be built by their own target before <span class="tt">ctest</span> is run:</p>
-<div class="fragment"><div class="line">cmake -S . -B build</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build</div>
 <div class="line">cmake --build build --target mylib-test</div>
 <div class="line">ctest --test-dir build</div>
 <div class="line">cmake --install build --prefix install</div>

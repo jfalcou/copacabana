@@ -15,6 +15,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -22,6 +24,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -126,7 +129,7 @@ $(function(){initNavTree('packaging-and-install.html','',''); });
 <h1 class="doxsection"><a class="anchor" id="copa_project_version"></a>
 copa_project_version</h1>
 <p><span class="tt">copa_project_version</span> sets the version of a project, with the URL of its repository.</p>
-<div class="fragment"><div class="line">copa_project_version([MAJOR &lt;n&gt;] [MINOR &lt;n&gt;] [PATCH &lt;n&gt;] [REPOSITORY &lt;url&gt;] [QUIET])</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_project_version([MAJOR &lt;n&gt;] [MINOR &lt;n&gt;] [PATCH &lt;n&gt;] [REPOSITORY &lt;url&gt;] [QUIET])</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -159,7 +162,7 @@ copa_project_version</h1>
 </ul>
 <p><b>Example</b></p>
 <p>Version <span class="tt">1.2.3a</span> is set for a project hosted on GitHub. The configure prints <span class="tt">[mylib] - Setup for version 1.2.3a</span>:</p>
-<div class="fragment"><div class="line">copa_project_version(</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_project_version(</div>
 <div class="line">  MAJOR 1</div>
 <div class="line">  MINOR 2</div>
 <div class="line">  PATCH 3a</div>
@@ -167,7 +170,7 @@ copa_project_version</h1>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_add_option"></a>
 copa_add_option and copa_show_options</h1>
 <p><span class="tt">copa_add_option</span> declares an option and records a label for it. <span class="tt">copa_show_options</span> prints a summary of all options declared this way.</p>
-<div class="fragment"><div class="line">copa_add_option(&lt;name&gt; &lt;help&gt; &lt;default&gt; [LABEL &lt;text&gt;])</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_add_option(&lt;name&gt; &lt;help&gt; &lt;default&gt; [LABEL &lt;text&gt;])</div>
 <div class="line">copa_show_options([QUIET])</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
@@ -199,7 +202,7 @@ copa_add_option and copa_show_options</h1>
 </ul>
 <p><b>Example</b></p>
 <p>If two options of <span class="tt">mylib</span> are configured in <span class="tt">Debug</span>, their summary is as shown in these comments:</p>
-<div class="fragment"><div class="line">copa_add_option(MYLIB_BUILD_TEST &quot;Build the tests of MYLIB&quot; ON LABEL &quot;Unit tests&quot;)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_add_option(MYLIB_BUILD_TEST &quot;Build the tests of MYLIB&quot; ON LABEL &quot;Unit tests&quot;)</div>
 <div class="line">copa_add_option(MYLIB_COMPILE_COST &quot;Measure what every test unit costs to compile&quot; OFF)</div>
 <div class="line">copa_show_options()</div>
 <div class="line"> </div>
@@ -209,7 +212,7 @@ copa_add_option and copa_show_options</h1>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_install"></a>
 copa_setup_install</h1>
 <p><span class="tt">copa_setup_install</span> declares an interface target for a library, with install rules for its headers and for a package configuration that <span class="tt">find_package</span> loads.</p>
-<div class="fragment"><div class="line">copa_setup_install(LIBRARY &lt;name&gt;</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_install(LIBRARY &lt;name&gt;</div>
 <div class="line">                   [NAMESPACE &lt;ns&gt;] [FEATURES &lt;feature&gt;...] [INCLUDE &lt;dir&gt;...] [DOC &lt;file&gt;...]</div>
 <div class="line">                   [LIB &lt;file&gt;...] [COMPATIBILITY &lt;mode&gt;] [ARCH_INDEPENDENT &lt;YES|NO&gt;]</div>
 <div class="line">                   [DESTINATION &lt;dir&gt;] [CONFIG &lt;template&gt;])</div>
@@ -263,20 +266,20 @@ copa_setup_install</h1>
 </ul>
 <p><b>Example</b></p>
 <p>Headers of a library <span class="tt">mylib</span> are installed with its license:</p>
-<div class="fragment"><div class="line">copa_setup_install(</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_install(</div>
 <div class="line">  LIBRARY mylib</div>
 <div class="line">  FEATURES cxx_std_20</div>
 <div class="line">  DOC ${PROJECT_SOURCE_DIR}/LICENSE.md</div>
 <div class="line">  INCLUDE ${PROJECT_SOURCE_DIR}/include/mylib)</div>
 </div><!-- fragment --><p>A consumer can find the package in an install prefix through <span class="tt">CMAKE_PREFIX_PATH</span>:</p>
-<div class="fragment"><div class="line">find_package(mylib 1.2 CONFIG REQUIRED)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">find_package(mylib 1.2 CONFIG REQUIRED)</div>
 <div class="line">target_link_libraries(app PRIVATE mylib::mylib)</div>
-</div><!-- fragment --><div class="fragment"><div class="line">cmake --install build --prefix /opt/mylib</div>
+</div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake --install build --prefix /opt/mylib</div>
 <div class="line">cmake -S consumer -B consumer/build -DCMAKE_PREFIX_PATH=/opt/mylib</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_standalone"></a>
 copa_setup_standalone</h1>
 <p><span class="tt">copa_setup_standalone</span> adds a target that flattens a library into a single header. Each <span class="tt">#include</span> of a library header is replaced by the content of that header.</p>
-<div class="fragment"><div class="line">copa_setup_standalone(FILE &lt;header&gt; SOURCE &lt;dir&gt; ROOT &lt;subdir&gt;</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_standalone(FILE &lt;header&gt; SOURCE &lt;dir&gt; ROOT &lt;subdir&gt;</div>
 <div class="line">                      [TARGET &lt;name&gt;] [OUTPUT &lt;abs-dir&gt; | DESTINATION &lt;rel-dir&gt;] [QUIET])</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
@@ -320,7 +323,7 @@ copa_setup_standalone</h1>
 </ul>
 <p><b>Example</b></p>
 <p>A target <span class="tt">mylib-standalone</span> flattens <span class="tt">include/mylib/mylib.hpp</span> into <span class="tt">mylib.hpp</span> of the build directory:</p>
-<div class="fragment"><div class="line">copa_setup_standalone(</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_standalone(</div>
 <div class="line">  FILE mylib.hpp</div>
 <div class="line">  SOURCE include</div>
 <div class="line">  ROOT mylib</div>
@@ -328,7 +331,7 @@ copa_setup_standalone</h1>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_cpack"></a>
 copa_setup_cpack</h1>
 <p><span class="tt">copa_setup_cpack</span> configures CPack, so that <span class="tt">cpack</span> can build packages from an install tree.</p>
-<div class="fragment"><div class="line">copa_setup_cpack([VENDOR &lt;name&gt;] [DESCRIPTION &lt;text&gt;] [MAINTAINER &lt;who&gt;] [LICENSE_FILE &lt;file&gt;]</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_cpack([VENDOR &lt;name&gt;] [DESCRIPTION &lt;text&gt;] [MAINTAINER &lt;who&gt;] [LICENSE_FILE &lt;file&gt;]</div>
 <div class="line">                 [DEB_DEPENDENCIES &lt;dep&gt;...] [RPM_DEPENDENCIES &lt;dep&gt;...] [QUIET])</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
@@ -387,7 +390,7 @@ copa_setup_cpack</h1>
 </ul>
 <p><b>Example</b></p>
 <p>Packages of <span class="tt">mylib</span> have a vendor, a license, and a dependency on the C library:</p>
-<div class="fragment"><div class="line">copa_setup_cpack(</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_cpack(</div>
 <div class="line">  VENDOR &quot;MYLIB Project Contributors&quot;</div>
 <div class="line">  DESCRIPTION &quot;A header-only C++ library&quot;</div>
 <div class="line">  LICENSE_FILE ${PROJECT_SOURCE_DIR}/LICENSE.md</div>

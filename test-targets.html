@@ -15,6 +15,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -22,6 +24,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -124,18 +127,18 @@ $(function(){initNavTree('test-targets.html','',''); });
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2test-targets"></a></p>
 <p>The test functions of <b>COPACABANA</b> build test sources into executables and register these with ctest. Each executable is gathered under an aggregate target. The functions are called from the <span class="tt">CMakeLists.txt</span> of the test directory, which the root <span class="tt">CMakeLists.txt</span> adds after a call to <span class="tt">enable_testing()</span>.</p>
 <p>In the examples, <span class="tt">mylib_tests</span> is an interface target of the project, which links to the library and to its test framework. It must be declared in the root <span class="tt">CMakeLists.txt</span>:</p>
-<div class="fragment"><div class="line">add_library(mylib_tests INTERFACE)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">add_library(mylib_tests INTERFACE)</div>
 <div class="line">target_link_libraries(mylib_tests INTERFACE mylib::mylib)</div>
 <div class="line"> </div>
 <div class="line">enable_testing()</div>
 <div class="line">add_subdirectory(test)</div>
 </div><!-- fragment --><p><span class="tt">ctest</span> does not build the units, so the aggregate must be built first:</p>
-<div class="fragment"><div class="line">cmake --build build --target mylib-test</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">cmake --build build --target mylib-test</div>
 <div class="line">ctest --test-dir build</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_test_targets"></a>
 copa_setup_test_targets</h1>
 <p><span class="tt">copa_setup_test_targets</span> creates the test aggregate of the project if it does not exist yet. Its name is set in the calling scope.</p>
-<div class="fragment"><div class="line">copa_setup_test_targets()</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_test_targets()</div>
 </div><!-- fragment --><p><b>Creates</b></p>
 <ul>
 <li>the custom target <span class="tt">&lt;project&gt;-test</span> (the project name in lowercase), which builds every unit gathered under it</li>
@@ -150,7 +153,7 @@ copa_setup_test_targets</h1>
 </ul>
 <p><b>Example</b></p>
 <p>The samples of a library, gathered under a target <span class="tt">mylib-samples</span>, are built with its tests:</p>
-<div class="fragment"><div class="line">copa_setup_test_targets()</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_test_targets()</div>
 <div class="line">copa_glob_unit(</div>
 <div class="line">  QUIET</div>
 <div class="line">  PATTERN &quot;samples/*.cpp&quot;</div>
@@ -160,7 +163,7 @@ copa_setup_test_targets</h1>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_glob_unit"></a>
 copa_glob_unit</h1>
 <p><span class="tt">copa_glob_unit</span> builds an executable for each source that matches a glob, and registers each executable with ctest.</p>
-<div class="fragment"><div class="line">copa_glob_unit( [PATTERN &lt;glob&gt;] [RELATIVE &lt;dir&gt;] [INTERFACE &lt;target&gt;] [TARGET &lt;name&gt;]</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_glob_unit( [PATTERN &lt;glob&gt;] [RELATIVE &lt;dir&gt;] [INTERFACE &lt;target&gt;] [TARGET &lt;name&gt;]</div>
 <div class="line">                [EXTENSION &lt;suffix&gt;] [DESTINATION &lt;subdir&gt;] [PCH &lt;target&gt;]</div>
 <div class="line">                [DEPENDENCIES &lt;target&gt;...] [EXTERNALS &lt;lib&gt;...] [PROPERTIES &lt;prop&gt; &lt;value&gt;...]</div>
 <div class="line">                [IMPLICIT] [QUIET]</div>
@@ -210,7 +213,7 @@ copa_glob_unit</h1>
 </ul>
 <p><b>Example</b></p>
 <p>The sources of <span class="tt">unit/</span> are tests, while those of <span class="tt">benchmarks/</span> are built by a target <span class="tt">mylib-bench</span> and have no ctest entry. They link against an interface target of their own, <span class="tt">mylib_bench</span>:</p>
-<div class="fragment"><div class="line">add_library(mylib_bench INTERFACE)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">add_library(mylib_bench INTERFACE)</div>
 <div class="line">target_link_libraries(mylib_bench INTERFACE mylib::mylib)</div>
 <div class="line"> </div>
 <div class="line">copa_glob_unit(QUIET PATTERN &quot;unit/*.cpp&quot; INTERFACE mylib_tests)</div>
@@ -223,7 +226,7 @@ copa_glob_unit</h1>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_make_unit"></a>
 copa_make_unit</h1>
 <p><span class="tt">copa_make_unit</span> builds an executable for each source of an explicit list, and registers each executable with ctest, as <span class="tt">copa_glob_unit</span> does for the sources of a glob.</p>
-<div class="fragment"><div class="line">copa_make_unit( FILES &lt;file&gt;... [INTERFACE &lt;target&gt;] [TARGET &lt;name&gt;] [EXTENSION &lt;suffix&gt;]</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_make_unit( FILES &lt;file&gt;... [INTERFACE &lt;target&gt;] [TARGET &lt;name&gt;] [EXTENSION &lt;suffix&gt;]</div>
 <div class="line">                [ROOT &lt;dir&gt;] [DESTINATION &lt;subdir&gt;] [PCH &lt;target&gt;] [IMPLICIT &lt;0|1&gt;]</div>
 <div class="line">                [DEPENDENCIES &lt;target&gt;...] [EXTERNALS &lt;lib&gt;...] [PROPERTIES &lt;prop&gt; &lt;value&gt;...]</div>
 <div class="line">                [QUIET]</div>
@@ -272,11 +275,11 @@ copa_make_unit</h1>
 </ul>
 <p><b>Example</b></p>
 <p>Two sources are built into <span class="tt">algorithm.sort.exe</span> and <span class="tt">tuple.apply.exe</span>:</p>
-<div class="fragment"><div class="line">copa_make_unit(QUIET FILES algorithm/sort.cpp tuple/apply.cpp INTERFACE mylib_tests)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_make_unit(QUIET FILES algorithm/sort.cpp tuple/apply.cpp INTERFACE mylib_tests)</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_make_single_unit"></a>
 copa_make_single_unit</h1>
 <p><span class="tt">copa_make_single_unit</span> builds several sources into a single executable, for a suite that links as a whole.</p>
-<div class="fragment"><div class="line">copa_make_single_unit( NAME &lt;name&gt; FILES &lt;file&gt;... [INTERFACE &lt;target&gt;] [TARGET &lt;name&gt;]</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_make_single_unit( NAME &lt;name&gt; FILES &lt;file&gt;... [INTERFACE &lt;target&gt;] [TARGET &lt;name&gt;]</div>
 <div class="line">                       [EXTENSION &lt;suffix&gt;] [ROOT &lt;dir&gt;] [DESTINATION &lt;subdir&gt;] [PCH &lt;target&gt;]</div>
 <div class="line">                       [DEPENDENCIES &lt;target&gt;...] [EXTERNALS &lt;lib&gt;...] [PROPERTIES &lt;prop&gt; &lt;value&gt;...]</div>
 <div class="line">                     )</div>
@@ -319,11 +322,11 @@ copa_make_single_unit</h1>
 </ul>
 <p><b>Example</b></p>
 <p>Two sources are linked into one test, <span class="tt">single.joined.exe</span>:</p>
-<div class="fragment"><div class="line">copa_make_single_unit(NAME single/joined.cpp FILES single/main.cpp single/helper.cpp INTERFACE mylib_tests)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_make_single_unit(NAME single/joined.cpp FILES single/main.cpp single/helper.cpp INTERFACE mylib_tests)</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_glob_failure_unit"></a>
 copa_glob_failure_unit and copa_make_failure_unit</h1>
 <p><span class="tt">copa_glob_failure_unit</span> and <span class="tt">copa_make_failure_unit</span> declare sources that must fail to compile. Each source lists, in comments, the diagnostics expected from the compiler.</p>
-<div class="fragment"><div class="line">copa_glob_failure_unit( [PATTERN &lt;glob&gt;] [RELATIVE &lt;dir&gt;] [INTERFACE &lt;target&gt;] [QUIET] )</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_glob_failure_unit( [PATTERN &lt;glob&gt;] [RELATIVE &lt;dir&gt;] [INTERFACE &lt;target&gt;] [QUIET] )</div>
 <div class="line">copa_make_failure_unit( FILE &lt;file&gt; [ROOT &lt;dir&gt;] [NAME &lt;target&gt;] [INTERFACE &lt;target&gt;] [QUIET] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
@@ -360,7 +363,7 @@ copa_glob_failure_unit and copa_make_failure_unit</h1>
 </ul>
 <p><b>Example</b></p>
 <p>Each source of <span class="tt">failure/</span> is a test, as is <span class="tt">rejected.cpp</span>:</p>
-<div class="fragment"><div class="line">copa_glob_failure_unit(QUIET PATTERN &quot;failure/*.cpp&quot; INTERFACE mylib_tests)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_glob_failure_unit(QUIET PATTERN &quot;failure/*.cpp&quot; INTERFACE mylib_tests)</div>
 <div class="line">copa_make_failure_unit(QUIET FILE rejected.cpp INTERFACE mylib_tests)</div>
 </div><!-- fragment --><p>The message of a <span class="tt">static_assert</span> is declared once for every compiler:</p>
 <div class="fragment"><div class="line"><span class="comment">// build error: box requires an arithmetic type</span></div>
