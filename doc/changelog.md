@@ -1,14 +1,28 @@
 Change Log {#changelog}
 ==========
 
-# Upcoming version
+# Version 10.0.0 - Janelas Abertas
 
 ## Changes
 
-### Breaking changes
+### Breaking Changes
   * Load only `GODBOLT_LIBRARIES` in Compiler Explorer requests, with no fixed library: list there every library the examples include ([#182](https://github.com/jfalcou/copacabana/pull/182))
+  * Read failure units from the current source directory by default, resolve a relative `PATTERN` of `copa_glob_failure_unit` against `RELATIVE`, and leave the executable of `copa_make_single_unit` out of the default build ([#172](https://github.com/jfalcou/copacabana/pull/172))
+
+**Upgrading**:
+
+1. Pin each `uses:` line on the commit of v10.0.0, by its full SHA, with the tag as a comment. The command
+   `git ls-remote https://github.com/jfalcou/copacabana refs/tags/v10.0.0` prints this SHA.
+2. Replace `GIT_TAG v9.0.0` with `GIT_TAG v10.0.0` in `cmake/dependencies.cmake`.
+3. List in `GODBOLT_LIBRARIES` every library that the documentation examples include, the test framework among them.
+4. Name the directory of the sources in each call of a failure function made outside `test/` of the top-level project:
+   * `ROOT ${CMAKE_SOURCE_DIR}/test` for `copa_make_failure_unit`.
+   * `RELATIVE ${CMAKE_SOURCE_DIR}/test` for `copa_glob_failure_unit`, with a `PATTERN` relative to that directory.
+5. If a test comes from `copa_make_single_unit`, build the test target before `ctest`:
+   `cmake --build build --target mylib-test`.
 
 ### Features
+  * Add `architectures.yml`, for running platform matrices as one job per architecture, with the results of every row in one comment of the pull request ([#189](https://github.com/jfalcou/copacabana/pull/189), [#190](https://github.com/jfalcou/copacabana/pull/190))
   * Add the composite action `jfalcou/copacabana/.github/actions/image`, for building and publishing Docker images of projects on GHCR ([#167](https://github.com/jfalcou/copacabana/pull/167), [#174](https://github.com/jfalcou/copacabana/pull/174), [#184](https://github.com/jfalcou/copacabana/pull/184))
   * Add `copa_setup_heavy_pool`, for a Ninja pool of listed targets, and `compile_cost.py --heavy`, for writing that list ([#168](https://github.com/jfalcou/copacabana/pull/168))
   * Add `parallel` to matrix files, the number of build and test jobs (default 2), and per-row `build-targets`, `test-targets`, and `parallel` ([#166](https://github.com/jfalcou/copacabana/pull/166), [#169](https://github.com/jfalcou/copacabana/pull/169))
@@ -31,6 +45,11 @@ Change Log {#changelog}
   * Scaffold only what selected presets use, and pin copacabana on the head of its `main` ([#171](https://github.com/jfalcou/copacabana/pull/171), [#185](https://github.com/jfalcou/copacabana/pull/185))
   * Refuse unknown presets, non-`https` remotes, and names over 50 characters, and name projects scaffolded into `.` after the current directory ([#171](https://github.com/jfalcou/copacabana/pull/171), [#185](https://github.com/jfalcou/copacabana/pull/185))
   * Set the processor of cross toolchains, write wasm and rvv128 test scripts with their toolchains, and let long project names pass the hooks ([#177](https://github.com/jfalcou/copacabana/pull/177), [#185](https://github.com/jfalcou/copacabana/pull/185))
+  * Run each job of scaffolds on the smallest image that has its tools, `minimal-v1`, `cross-v1`, `wasm-v1`, or `doc-v1` ([#189](https://github.com/jfalcou/copacabana/pull/189))
+
+### Bossa who?
+[Janelas Abertas](https://en.wikipedia.org/wiki/Can%C3%A7%C3%A3o_do_Amor_Demais), Antônio Carlos Jobim and Vinícius de
+Moraes, 1958.
 
 # Version 9.0.0 - Insensatez
 
