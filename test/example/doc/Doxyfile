@@ -13,6 +13,7 @@ OUTPUT_DIRECTORY       = $(DOXYGEN_OUPUT)
 HTML_OUTPUT            = ./
 INPUT                  = ../src .
 INCLUDE_PATH           = ../src
+PROJECT_LOGO           = ../../../doc/logo.svg
 
 ## Its own detail namespace, hidden the way the fleet hides its own
 INPUT_FILTER           = "python3 $(DOXYGEN_ASSETS)/filter.py --prefix example"
