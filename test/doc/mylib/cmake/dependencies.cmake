@@ -10,7 +10,7 @@ include(cmake/CPM.cmake)
 CPMAddPackage(
   NAME COPACABANA
   GITHUB_REPOSITORY jfalcou/copacabana
-  GIT_TAG 95054d7b00a79414ec717fdf0b770f7c9338b789 # v9.0.0
+  GIT_TAG 39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
 )
 
 include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)
