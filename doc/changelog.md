@@ -1,4 +1,4 @@
-Change Log
+Change Log {#changelog}
 ==========
 
 # Upcoming version
@@ -14,6 +14,7 @@ Change Log
   * Add `parallel` to matrix files, the number of build and test jobs (default 2), and per-row `build-targets`, `test-targets`, and `parallel` ([#166](https://github.com/jfalcou/copacabana/pull/166), [#169](https://github.com/jfalcou/copacabana/pull/169))
   * Accept `<name>@<version>` in `GODBOLT_LIBRARIES` ([#182](https://github.com/jfalcou/copacabana/pull/182))
   * Show CPU time per unit on the compile cost page ([#161](https://github.com/jfalcou/copacabana/pull/161))
+  * Add `directory` to `documentation.yml`, for a documentation project outside the root of the repository ([#192](https://github.com/jfalcou/copacabana/pull/192))
   * Run the reusable workflows on the top pull request of a stack alone, or on every pull request of the stack with the `ci:full` label ([#188](https://github.com/jfalcou/copacabana/pull/188))
 
 ### Fixes
