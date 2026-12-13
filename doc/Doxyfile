@@ -3,7 +3,7 @@
 ##  Copyright : Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-PROJECT_BRIEF          = "CMake functions and GitHub workflows for C++ libraries"
+PROJECT_BRIEF          = "The Hottest Spot North of CMake"
 PROJECT_LOGO           = logo.svg
 LAYOUT_FILE            = layout.xml
 INPUT                  = .
