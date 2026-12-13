@@ -22,6 +22,7 @@ Change Log
   * Install `DOC` files of nested projects under their own names, without pre-commit hooks, and find worktree or `core.hooksPath` hooks in `copa_setup_precommit_hooks` ([#175](https://github.com/jfalcou/copacabana/pull/175))
   * Run Linux matrix containers with `--security-opt seccomp=unconfined`, for TSan and MSan on `ubuntu-26.04` ([#164](https://github.com/jfalcou/copacabana/pull/164))
   * Keep only the main header license in standalone headers, and copy literals holding `//` or `/*` whole ([#183](https://github.com/jfalcou/copacabana/pull/183))
+  * Post the CI cycle comment of a pull request whose unit workflow has two runs created in the same second ([#191](https://github.com/jfalcou/copacabana/pull/191))
 
 ### Template
   * Add nightly runs, `compile-cost.yml`, `package-standalone.yml`, the `external-dependencies` job, a `gcc16` row, and dispatch triggers on `ci.yml`, `documentation.yml`, and `package-standalone.yml` to scaffolds ([#160](https://github.com/jfalcou/copacabana/pull/160), [#165](https://github.com/jfalcou/copacabana/pull/165), [#177](https://github.com/jfalcou/copacabana/pull/177))
