@@ -126,7 +126,7 @@ def main(root: str = ".") -> int:
                {key: status for key, status in statuses(read).items() if key[0] != "prepared"}
                == {**{(row, config): "passed" for row in ("sound", "leak") for config in both},
                    **{("built only", config): "built" for config in both}}, statuses(read))
-        expect("a row configures behind its wrapper, after its setup script sourced without arguments",
+        expect("a row configures behind its wrapper, after its setup script sourced by bash without arguments",
                [statuses(read).get(("prepared", config)) for config in both] == ["passed", "passed"],
                causes(read, "prepared") or statuses(read))
 
