@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What the documentation workflow counts as a Doxygen warning, checked against what Doxygen writes.
+"""Check what the documentation workflow counts as a Doxygen warning and as a parsed file, on lines Doxygen writes.
 
 The pattern is read out of the workflow rather than copied here, so the two cannot drift: a test holding
 its own copy would keep passing after someone narrowed the real one.
@@ -31,12 +31,23 @@ LINES = [
     (False, "  * `is_error`: reports whether the operation failed"),
     (False, "Generating docs for page error_handling..."),
 ]
-def pattern_from(workflow):
-    """The grep -E pattern the job feeds doxygen.log, taken from the workflow itself."""
+
+# The lines of the files Doxygen reads, a header once and a Markdown page once, and the lines around them.
+PARSED = [
+    (True,  "Parsing file /src/lib/thing.hpp..."),
+    (True,  "Reading /src/doc/index.md..."),
+    (False, "Parsing files"),
+    (False, "Reading and parsing tag files"),
+    (False, "Preprocessing /src/lib/thing.hpp..."),
+]
+
+
+def pattern_from(workflow, grep=r"grep -E"):
+    """The pattern a grep of the job feeds doxygen.log, taken from the workflow itself."""
     text = pathlib.Path(workflow).read_text(encoding="utf-8")
-    m = re.search(r"grep -E '([^']+)' doxygen\.log", text)
+    m = re.search(re.escape(grep) + r" '([^']+)' doxygen\.log", text)
     if not m:
-        raise SystemExit(f"  FAIL  no grep over doxygen.log found in {workflow}")
+        raise SystemExit(f"  FAIL  no {grep} over doxygen.log found in {workflow}")
     return m.group(1)
 
 
@@ -51,7 +62,12 @@ def main(source):
         found = run("grep", "-E", pattern, input=line + "\n").returncode == 0
         expect(f"{'counts' if wanted else 'ignores'}: {line}", found == wanted)
 
-    return report("What the documentation job counts as a warning")
+    parsed = pattern_from(source / WORKFLOW, grep="grep -c -E")
+    for wanted, line in PARSED:
+        found = run("grep", "-E", parsed, input=line + "\n").returncode == 0
+        expect(f"{'counts as parsed' if wanted else 'does not count as parsed'}: {line}", found == wanted)
+
+    return report("What the documentation job counts as a warning and as a parsed file")
 
 
 if __name__ == "__main__":

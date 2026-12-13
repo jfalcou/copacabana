@@ -160,7 +160,7 @@ jobs:
 
           # A log that parsed nothing means the run did not happen, and reporting zero warnings from it would be a
           # green light nobody earned.
-          parsed=$(grep -c '^Parsing file' doxygen.log || true)
+          parsed=$(grep -c -E '^(Parsing file |Reading .+\.\.\.$)' doxygen.log || true)
           if [ "$parsed" -lt "$MIN_PARSED" ]; then
             echo "::error title=Doxygen::Doxygen parsed $parsed files, fewer than the $MIN_PARSED expected - this run proves nothing."
             echo "### Doxygen did not run" >> "$GITHUB_STEP_SUMMARY"
@@ -183,11 +183,11 @@ jobs:
 
           # One inline annotation per warning, anchored where Doxygen said it was, so they land in the diff. This
           # reads WARN_FORMAT as "$file:$line: $text", which is the default and what every Doxyfile here uses; a
-          # project overriding it still gets the summary below, just not the annotations. Capped, because a broken
-          # alias yields hundreds of them.
+          # project overriding it still gets the summary below, just not the annotations. Capped at ten, the number of
+          # warning annotations GitHub shows for one step.
           sed -e "s|.*$GITHUB_WORKSPACE/||" warnings.txt \
             | sed -E 's|^([^:]+):([0-9]+): [a-z]+: (.*)$|::warning file=\1,line=\2::\3|' \
-            | head -n 30
+            | head -n 10
 
           echo "::error title=Doxygen::$count warning(s) - the generated documentation lost something."
           {

@@ -17,6 +17,7 @@ Change Log
   * Run the reusable workflows on the top pull request of a stack alone, or on every pull request of the stack with the `ci:full` label ([#188](https://github.com/jfalcou/copacabana/pull/188))
 
 ### Fixes
+  * Count the Markdown pages among the files `documentation.yml` checks against `min-parsed-files`, in place of the line that opens the list ([#192](https://github.com/jfalcou/copacabana/pull/192))
   * Fix unit functions in nested projects, on unusual names, and with absolute `PATTERN` values, and failure units of other compilers under CMake 3.24 to 3.28 ([#172](https://github.com/jfalcou/copacabana/pull/172), [#178](https://github.com/jfalcou/copacabana/pull/178))
   * Fix the doxygen target with spaces in settings or paths, and replace tag files only after successful downloads ([#173](https://github.com/jfalcou/copacabana/pull/173), [#179](https://github.com/jfalcou/copacabana/pull/179))
   * Install `DOC` files of nested projects under their own names, without pre-commit hooks, and find worktree or `core.hooksPath` hooks in `copa_setup_precommit_hooks` ([#175](https://github.com/jfalcou/copacabana/pull/175))
