@@ -1,5 +1,11 @@
 # Copacabana
 
+[![Release](https://img.shields.io/github/v/release/jfalcou/copacabana?style=plastic&label=release)](https://github.com/jfalcou/copacabana/releases/latest)
+[![License](https://img.shields.io/badge/license-BSL-green?style=plastic)](./LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25161053-blue?style=plastic)](https://doi.org/10.5281/zenodo.25161053)
+[![Discord](https://img.shields.io/discord/692734675726237696?style=plastic)](https://discord.gg/8A4Q4HkhcW)
+[![CI](https://github.com/jfalcou/copacabana/actions/workflows/unit.yml/badge.svg?branch=main)](https://github.com/jfalcou/copacabana/actions/workflows/unit.yml?query=branch%3Amain)
+
 The CMake and CI plumbing a C++ project writes every time, written once here:
 
 - install rules and the package config `find_package` needs
