@@ -81,6 +81,8 @@ copa_show_options([QUIET])
   of each project are printed under the corresponding name.
 - `copacabana.cmake` must be included before an option is declared, and an option must be declared before it is read.
   `if(MYLIB_BUILD_TEST)` is false before that declaration, unless a preset or the command line sets this option.
+- With `${PROJECT_IS_TOP_LEVEL}` as `<default>`, an option is `ON` in the main project of a build, and `OFF` in a
+  project included by another. The tests of a library are then not built in a project that uses it.
 - A variable derived from `<PROJECT>_QUIET` can pass `QUIET` to
   [other calls](@ref cmake-functions-shared-behavior).
 

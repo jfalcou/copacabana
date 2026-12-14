@@ -17,7 +17,7 @@ copa_project_version(
 ## [version]
 
 ## [options]
-copa_add_option(MYLIB_BUILD_TEST "Build the tests of MYLIB" ON LABEL "Unit tests")
+copa_add_option(MYLIB_BUILD_TEST "Build the tests of MYLIB" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_add_option(MYLIB_COMPILE_COST "Measure what every test unit costs to compile" OFF)
 copa_show_options()
 

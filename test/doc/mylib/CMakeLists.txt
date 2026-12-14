@@ -11,7 +11,7 @@ include(cmake/dependencies.cmake)
 
 copa_project_version(MAJOR 1 MINOR 2 REPOSITORY https://github.com/example/mylib)
 
-copa_add_option(MYLIB_BUILD_TEST "Build the tests of MYLIB" ON LABEL "Unit tests")
+copa_add_option(MYLIB_BUILD_TEST "Build the tests of MYLIB" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_show_options()
 
 copa_setup_install(
