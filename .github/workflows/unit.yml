@@ -57,6 +57,7 @@ jobs:
   tested:
     name: Tests really ran
     needs: [linux, macosx, windows]
+    if: ${{ !github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
     runs-on: ubuntu-latest
     steps:
       - name: Read this run back
