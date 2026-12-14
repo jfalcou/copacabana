@@ -5,6 +5,7 @@ The default scaffold is configured and built. The pruning is checked on one scaf
 
 - `gcc,clang` without the standalone
 - a derived preset, an unknown preset, `cuda`
+- the Sonar analysis, on GitHub and on GitLab
 - `clang,wasm` on a GitLab remote, a remote ending in .git
 - a 51-character name, `.` as directory
 
@@ -40,6 +41,14 @@ def pins(project):
     return found
 
 
+def without_banner(project):
+    """The files of a project that take a comment and have no license banner."""
+    exempt = (".md", ".json", ".nojekyll")
+    files = (path for path in pathlib.Path(project).rglob("*") if path.is_file() and not path.name.endswith(exempt))
+    return sorted(str(path.relative_to(project)) for path in files
+                  if path.name != "CPM.cmake" and "SPDX-License-Identifier" not in path.read_text(encoding="utf-8"))
+
+
 def included_default(root, project, where):
     """The value of MYLIB_BUILD_TEST in the cache of a project that includes mylib."""
     where.mkdir()
@@ -51,6 +60,27 @@ def included_default(root, project, where):
     return re.findall(r"^MYLIB_BUILD_TEST:BOOL=(.*)$", cache, re.M)
 
 
+def sonar(root, tmp, full):
+    """The files of the Sonar analysis, written on GitHub with --sonar alone."""
+    files = (".github/workflows/sonar.yml", "sonar-project.properties")
+    expect("no file of the Sonar analysis is written by default",
+           not any(pathlib.Path(full, f).exists() for f in files))
+
+    project = pathlib.Path(tmp, "analyzed")
+    out = scaffold(root, str(project), "--name", "analyzed", "--sonar")
+    expect("--sonar writes the workflow of the analysis and its settings",
+           out.returncode == 0 and all((project / f).is_file() for f in files), out.stderr[-300:])
+    expect("--sonar prints the steps left on SonarQube Cloud", "turn off Automatic Analysis" in out.stdout, out.stdout)
+    out = run(sys.executable, "test/scaffolded-workflows.py", str(project), cwd=root)
+    expect("the workflow of the analysis calls one of copacabana", out.returncode == 0
+           and "sonar.yml calls sonar.yml" in out.stdout, out.stdout[-400:])
+
+    refused = pathlib.Path(tmp, "refused")
+    out = scaffold(root, str(refused), "--name", "refused", "--sonar", remote="https://gitlab.example.org/team/refused")
+    expect("--sonar is refused outside GitHub and leaves no directory",
+           out.returncode != 0 and not refused.exists(), out.stdout[-300:])
+
+
 def main(root: str = ".") -> int:
     root = pathlib.Path(root).resolve()
 
@@ -59,6 +89,8 @@ def main(root: str = ".") -> int:
 
         out = scaffold(root, full, "--name", "mylib")
         expect("the scaffolder writes a whole project", out.returncode == 0, out.stderr[-300:])
+        missing = without_banner(full)
+        expect("every file that takes a comment has the license banner", not missing, missing)
 
         out = run("cmake", "-S", full, "-B", f"{full}/build", "-G", "Ninja",
                   f"-DCPM_COPACABANA_SOURCE={root}", "-DMYLIB_BUILD_DOCUMENTATION=ON")
@@ -69,6 +101,8 @@ def main(root: str = ".") -> int:
 
         tests = included_default(root, full, pathlib.Path(tmp, "consumer"))
         expect("its tests are off by default in a project that includes it", tests == ["OFF"], tests)
+
+        sonar(root, tmp, full)
 
         out = scaffold(root, narrow, "--name", "narrow", "--presets", "gcc,clang", "--no-standalone")
         expect("the scaffolder writes a narrower one", out.returncode == 0, out.stderr[-300:])

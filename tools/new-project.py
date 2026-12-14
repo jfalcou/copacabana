@@ -34,8 +34,17 @@ TEMPLATE = Path(__file__).resolve().parent / "template"
 ## Copied byte for byte: vendored upstream code has no business carrying our names.
 VERBATIM = {"cmake/CPM.cmake"}
 
-## Written only when the flag is on: the publisher of the standalone branch has nothing to publish otherwise.
-FLAG_ONLY = { "standalone": [r"^\.github/workflows/package-standalone\.yml$"] }
+## Written only when the flag is on: the publisher of the standalone branch has nothing to publish otherwise, and the
+## analysis fails on a repository without a SonarQube Cloud project.
+FLAG_ONLY = { "standalone": [r"^\.github/workflows/package-standalone\.yml$"]
+            , "sonar":      [r"^\.github/workflows/sonar\.yml$", r"^sonar-project\.properties$"]
+            }
+
+## What the analysis needs on SonarQube Cloud, which no file of the project can set.
+SONAR_STEPS = [ "import the repository as a project"
+              , "enable Secretless analysis for GitHub Actions in the settings of the organization"
+              , "turn off Automatic Analysis in the Analysis Method of the project"
+              ]
 
 ## What a preset group holds, so that a new project ships the handful it will use rather than the fleet's whole matrix.
 PRESET_GROUPS = { "native": [ "gcc", "clang", "clang-macos", "msvc", "clangcl"
@@ -343,6 +352,9 @@ def settings(argv: list[str]) -> argparse.Namespace:
                         help=f"Comma-separated groups or names ({', '.join(PRESET_GROUPS)}, default native)")
     parser.add_argument("--standalone", action="store_true", default=None, help="Ship the standalone header target")
     parser.add_argument("--no-standalone", dest="standalone", action="store_false", help="Leave the standalone out")
+    parser.add_argument("--sonar", action="store_true", default=None,
+                        help="Analyze the project on SonarQube Cloud, for a repository on GitHub")
+    parser.add_argument("--no-sonar", dest="sonar", action="store_false", help="Leave the analysis out, the default")
     parser.add_argument("--copacabana-ref",
                         help="Commit of copacabana both pins name, the head of its main by default")
 
@@ -355,8 +367,8 @@ def settings(argv: list[str]) -> argparse.Namespace:
             dest = key.replace("-", "_")
             if dest not in known:
                 parser.error(f"{config}: unknown key {key!r}")
-            if dest == "standalone" and not isinstance(value, bool):
-                parser.error(f"{config}: standalone takes true or false, not {value!r}")
+            if dest in FLAG_ONLY and not isinstance(value, bool):
+                parser.error(f"{config}: {key} takes true or false, not {value!r}")
             defaults[dest] = ",".join(value) if isinstance(value, list) else value
         parser.set_defaults(**defaults)
 
@@ -398,6 +410,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     forge = forge_of(remote)
+    if args.sonar and forge != "github":
+        print(f"[copacabana] - --sonar takes its token from GitHub Actions: {remote} is not on GitHub", file=sys.stderr)
+        return 1
+
     presets = [p.strip() for p in (args.presets or "native").split(",") if p.strip()]
     standalone = True if args.standalone is None else args.standalone
 
@@ -422,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
              , "copacabana": ref
              }
 
-    if create(directory, fields, {"standalone": standalone}, presets, forge):
+    if create(directory, fields, {"standalone": standalone, "sonar": bool(args.sonar)}, presets, forge):
         return 1
 
     print(f"[copacabana] - {name} written to {directory}")
@@ -431,6 +447,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if forge == "none":
         print(f"[copacabana] -   no continuous integration written: {remote} is neither GitHub nor GitLab")
+
+    if args.sonar:
+        print("[copacabana] -   before the first analysis, on https://sonarcloud.io:")
+        for step in SONAR_STEPS:
+            print(f"[copacabana] -     {step}")
 
     return 0
 

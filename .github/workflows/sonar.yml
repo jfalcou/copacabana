@@ -1,0 +1,56 @@
+##======================================================================================================================
+##  Copacabana - Common CMake Package Tools
+##  Copyright : Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## The SonarQube Cloud analysis of a project, without a stored secret. sonar-project.properties has its settings.
+##
+##   jobs:
+##     sonar:
+##       name: Sonar
+##       permissions:
+##         contents: read
+##         id-token: write
+##       uses: jfalcou/copacabana/.github/workflows/sonar.yml@<sha>
+##======================================================================================================================
+name: Sonar
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        description: 'The runner of the analysis: a label, or a list of labels as JSON'
+        type: string
+        default: ubuntu-latest
+      timeout:
+        description: 'Minutes the job may take before the runner is taken back'
+        type: number
+        default: 30
+
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    name: Analysis
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    runs-on: ${{ startsWith(inputs.runs-on, '[') && fromJSON(inputs.runs-on) || inputs.runs-on }}
+    timeout-minutes: ${{ inputs.timeout }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch current branch
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Request a token from SonarQube Cloud
+        id: auth
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+
+      - name: Analyze
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        with:
+          args: >
+            -Dsonar.organization=${{ steps.auth.outputs.organization }}
+            -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}

@@ -14,6 +14,7 @@ Change Log {#changelog}
   * Stop the configure when TSan is combined with MSan, and when MSan is requested under GCC ([#203](https://github.com/jfalcou/copacabana/pull/203))
   * Write the standalone header again when a header that it includes changes ([#204](https://github.com/jfalcou/copacabana/pull/204))
   * Disable unit tests by default when a project created by `new-project.py` is built from another project ([#206](https://github.com/jfalcou/copacabana/pull/206))
+  * Add `sonar.yml`, for analyzing a project on SonarQube Cloud, and the option `--sonar` of `new-project.py` ([#208](https://github.com/jfalcou/copacabana/pull/208))
 
 # Version 10.0.0 - Janelas Abertas
 

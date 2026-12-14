@@ -1,3 +1,8 @@
+##======================================================================================================================
+##  SAMPLE - @brief@
+##  Copyright : SAMPLE Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 # CPM is vendored upstream code, excluded from the formatting hooks
 exclude: |
     (?x)^(

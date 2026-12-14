@@ -1,3 +1,8 @@
+##======================================================================================================================
+##  SAMPLE - @brief@
+##  Copyright : SAMPLE Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 BasedOnStyle: LLVM
 AlignArrayOfStructures: Right
 AlignConsecutiveAssignments: {Enabled: true, AcrossEmptyLines: true, AcrossComments: true, AlignCompound: true, AlignFunctionDeclarations: false, AlignFunctionPointers: false, PadOperators: true}

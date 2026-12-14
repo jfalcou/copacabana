@@ -1,0 +1,27 @@
+##======================================================================================================================
+##  Copacabana - Common CMake Package Tools
+##  Copyright : Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## The SonarQube Cloud analysis of the examples, whose settings are in sonar-project.properties.
+##======================================================================================================================
+name: Static Analysis
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: copacabana-sonar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sonar:
+    name: Sonar
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/sonar.yml
