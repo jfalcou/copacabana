@@ -309,9 +309,9 @@ def main():
             f.write(table([(k, v[0], v[1], delta_cell(v[0], was.get(k, (None,))[0]))
                            for k, v in ranked], "Translation unit", d))
             f.write("\n")
-        print("\n*Every unit is measured. The complete table and the raw CSV are attached to this run.*", file=out)
+        print("\n*The complete table and the raw CSV are attached to this run.*", file=out)
     else:
-        print("\n*Every unit is measured; the full table is in the attached CSV.*", file=out)
+        print("\n*The complete table is in the attached CSV.*", file=out)
 
     if args.summary:
         out.close()

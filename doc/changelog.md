@@ -10,6 +10,7 @@ Change Log {#changelog}
   * Limit Compiler Explorer buttons to code blocks that define `main` ([#198](https://github.com/jfalcou/copacabana/pull/198))
   * Link the project logo to the main page in Doxygen documentation ([#199](https://github.com/jfalcou/copacabana/pull/199))
   * Show links in code font in the color of links in Doxygen documentation ([#201](https://github.com/jfalcou/copacabana/pull/201))
+  * Correct the messages of `copa_setup_compile_cost` with `EXCLUDE` and of `copa_setup_heavy_pool` ([#202](https://github.com/jfalcou/copacabana/pull/202))
 
 # Version 10.0.0 - Janelas Abertas
 

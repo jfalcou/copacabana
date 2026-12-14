@@ -68,7 +68,8 @@ copa_setup_compile_cost( <target> [PREFIX <name>] [DEPENDS <target>] [BASELINE <
 - Across two runs of identical code in a hosted runner, peak memory is reproducible to the MiB, while CPU time varies
   by a fifth. A memory delta is a signal, and a time delta of that order is noise.
 - If `EXCLUDE` or `COPA_COMPILE_COST_EXCLUDE` is set, the call must follow the declaration of the units, since a unit
-  added to `DEPENDS` afterward is not measured. If the expression matches every unit, the configure step fails.
+  added to `DEPENDS` afterward is not measured. If no unit is declared before the call, or if the expression matches
+  every unit, the configure step fails.
 - If another aggregate is a dependency of `DEPENDS`, `EXCLUDE` can leave it out as a whole, and cannot select its units.
 - The [compile cost workflow](https://github.com/jfalcou/copacabana/wiki/Compile-Cost-Workflow) sets
   `COPA_COMPILE_COST_BASELINE` to its downloaded reference, and `COPA_COMPILE_COST_EXCLUDE` to its input `exclude`.
