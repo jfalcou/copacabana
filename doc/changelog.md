@@ -9,6 +9,7 @@ Change Log {#changelog}
   * Highlight CMake, shell, YAML, and JSON code blocks automatically in Doxygen documentation ([#198](https://github.com/jfalcou/copacabana/pull/198))
   * Limit Compiler Explorer buttons to code blocks that define `main` ([#198](https://github.com/jfalcou/copacabana/pull/198))
   * Link the project logo to the main page in Doxygen documentation ([#199](https://github.com/jfalcou/copacabana/pull/199))
+  * Show links in code font in the color of links in Doxygen documentation ([#201](https://github.com/jfalcou/copacabana/pull/201))
 
 # Version 10.0.0 - Janelas Abertas
 
