@@ -37,6 +37,7 @@
     </tab>
     <tab type="usergroup" visible="yes" title="Reusable workflows" url="@ref documentation-workflow">
       <tab type="user" url="@ref documentation-workflow" title="Documentation"/>
+      <tab type="user" url="@ref sonar-workflow" title="Sonar"/>
     </tab>
     <tab type="user" url="@ref changelog" title="Change log"/>
   </navindex>

@@ -197,6 +197,7 @@ three small projects in `test/integration/` for `integration.yml`. By default, a
 | [`compile-cost.yml`](https://github.com/jfalcou/copacabana/wiki/Compile-Cost-Workflow) | measures the compile cost of each unit, and its change from `main` |
 | [`package-standalone.yml`](https://github.com/jfalcou/copacabana/wiki/Standalone-Workflow) | pushes the single header to the `standalone` branch |
 | [`precommit.yml`](https://github.com/jfalcou/copacabana/wiki/Precommit-Workflow) | runs the pre-commit hooks on every file |
+| [`sonar.yml`](https://jfalcou.github.io/copacabana/sonar-workflow.html) | analyzes the project on SonarQube Cloud |
 
 Four composite actions cover the other jobs:
 
@@ -220,9 +221,9 @@ of **COPACABANA** before the `include`. An in-source build is an error.
 
 ## Documentation
 
-- The [documentation site](https://jfalcou.github.io/copacabana/) describes the CMake functions and the documentation
-  workflow. It follows `main`, and its [change log](https://jfalcou.github.io/copacabana/changelog.html) lists the
-  changes of each release.
+- The [documentation site](https://jfalcou.github.io/copacabana/) describes the CMake functions, the documentation
+  workflow, and the Sonar workflow. It follows `main`, and its
+  [change log](https://jfalcou.github.io/copacabana/changelog.html) lists the changes of each release.
 - The [wiki](https://github.com/jfalcou/copacabana/wiki) describes the other workflows, the
   [presets](https://github.com/jfalcou/copacabana/wiki/Presets) that they use, and the
   [targets and packages of a project](https://github.com/jfalcou/copacabana/wiki/Project-Anatomy). It also compares
