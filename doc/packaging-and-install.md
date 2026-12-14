@@ -184,7 +184,8 @@ copa_setup_standalone(FILE <header> SOURCE <dir> ROOT <subdir>
 
 **Creates**
 
-- a target that writes `<FILE>` into `OUTPUT` or `<DESTINATION>/<ROOT>`. The header is removed by `clean`.
+- a target that writes `<FILE>` into `OUTPUT` or `<DESTINATION>/<ROOT>`, and writes it again if one of the headers in it
+  changes. The header is removed by `clean`.
 
 **Sets**
 
