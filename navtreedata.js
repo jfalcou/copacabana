@@ -59,7 +59,8 @@ var NAVTREE =
       ] ]
     ] ],
     [ "Reusable workflows", "documentation-workflow.html", [
-      [ "Documentation", "documentation-workflow.html", null ]
+      [ "Documentation", "documentation-workflow.html", null ],
+      [ "Sonar", "sonar-workflow.html", null ]
     ] ],
     [ "Change log", "changelog.html", null ]
   ] ]

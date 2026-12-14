@@ -59,6 +59,12 @@
     <docanchor file="sanitizers-and-coverage.html" title="copa_setup_coverage">copa_setup_coverage</docanchor>
   </compound>
   <compound kind="page">
+    <name>sonar-workflow</name>
+    <title>Sonar workflow</title>
+    <filename>sonar-workflow.html</filename>
+    <docanchor file="sonar-workflow.html" title="/__w/copacabana/copacabana/doc/sonar-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2sonar-workflow</docanchor>
+  </compound>
+  <compound kind="page">
     <name>test-targets</name>
     <title>Test targets</title>
     <filename>test-targets.html</filename>

@@ -51,5 +51,6 @@ var menudata={children:[
 {text:"copa_setup_pch",url:"documentation-and-tooling.html#copa_setup_pch"},
 {text:"copa_setup_precommit_hooks",url:"documentation-and-tooling.html#copa_setup_precommit_hooks"}]}]},
 {text:"Reusable workflows",url:"documentation-workflow.html",children:[
-{text:"Documentation",url:"documentation-workflow.html"}]},
+{text:"Documentation",url:"documentation-workflow.html"},
+{text:"Sonar",url:"sonar-workflow.html"}]},
 {text:"Change log",url:"changelog.html"}]}

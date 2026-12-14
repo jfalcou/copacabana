@@ -25,6 +25,7 @@ var NAVTREEINDEX0 =
 "sanitizers-and-coverage.html":[1,2],
 "sanitizers-and-coverage.html#copa_setup_coverage":[1,2,1],
 "sanitizers-and-coverage.html#copa_setup_sanitizers":[1,2,0],
+"sonar-workflow.html":[2,1],
 "test-targets.html":[1,1],
 "test-targets.html#copa_glob_failure_unit":[1,1,4],
 "test-targets.html#copa_glob_failure_unit":[1,1,5],
