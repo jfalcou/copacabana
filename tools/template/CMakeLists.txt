@@ -23,7 +23,7 @@ copa_project_version(
 ##======================================================================================================================
 ## Options, each remembered for the summary below
 ##======================================================================================================================
-copa_add_option(SAMPLE_BUILD_TEST "Build tests for SAMPLE" ON LABEL "Unit tests")
+copa_add_option(SAMPLE_BUILD_TEST "Build tests for SAMPLE" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_add_option(SAMPLE_BUILD_DOCUMENTATION "Build Doxygen for SAMPLE" OFF LABEL "Doxygen")
 copa_add_option(SAMPLE_ENABLE_SANITIZERS "Build tests with AddressSanitizer + UndefinedBehaviorSanitizer" OFF
                 LABEL "Sanitizers")

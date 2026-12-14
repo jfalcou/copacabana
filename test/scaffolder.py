@@ -40,6 +40,17 @@ def pins(project):
     return found
 
 
+def included_default(root, project, where):
+    """The value of MYLIB_BUILD_TEST in the cache of a project that includes mylib."""
+    where.mkdir()
+    (where / "CMakeLists.txt").write_text("cmake_minimum_required(VERSION 3.24)\nproject(consumer LANGUAGES CXX)\n"
+                                          f"add_subdirectory({project} mylib)\n", encoding="utf-8")
+    out = run("cmake", "-S", str(where), "-B", str(where / "build"), "-G", "Ninja", f"-DCPM_COPACABANA_SOURCE={root}")
+    expect("a project that includes it configures", out.returncode == 0, out.stderr[-300:])
+    cache = (where / "build/CMakeCache.txt").read_text(encoding="utf-8")
+    return re.findall(r"^MYLIB_BUILD_TEST:BOOL=(.*)$", cache, re.M)
+
+
 def main(root: str = ".") -> int:
     root = pathlib.Path(root).resolve()
 
@@ -55,6 +66,9 @@ def main(root: str = ".") -> int:
 
         out = run("cmake", "--build", f"{full}/build", "--target", "mylib-test", "mylib-doxygen", "--parallel", "2")
         expect("what it declares builds", out.returncode == 0, out.stderr[-300:])
+
+        tests = included_default(root, full, pathlib.Path(tmp, "consumer"))
+        expect("its tests are off by default in a project that includes it", tests == ["OFF"], tests)
 
         out = scaffold(root, narrow, "--name", "narrow", "--presets", "gcc,clang", "--no-standalone")
         expect("the scaffolder writes a narrower one", out.returncode == 0, out.stderr[-300:])
