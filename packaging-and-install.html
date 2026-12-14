@@ -198,11 +198,12 @@ copa_add_option and copa_show_options</h1>
 <li>An existing call to <span class="tt">option()</span> can be converted by changing its name. All options are then listed, while a summary written by hand, with a <span class="tt">message()</span> per option, can miss the last option added.</li>
 <li>Lists are kept per project. If a build contains two projects, for example a library and its test framework, options of each project are printed under the corresponding name.</li>
 <li><span class="tt">copacabana.cmake</span> must be included before an option is declared, and an option must be declared before it is read. <span class="tt">if(MYLIB_BUILD_TEST)</span> is false before that declaration, unless a preset or the command line sets this option.</li>
+<li>With <span class="tt">${PROJECT_IS_TOP_LEVEL}</span> as <span class="tt">&lt;default&gt;</span>, an option is <span class="tt">ON</span> in the main project of a build, and <span class="tt">OFF</span> in a project included by another. The tests of a library are then not built in a project that uses it.</li>
 <li>A variable derived from <span class="tt">&lt;PROJECT&gt;_QUIET</span> can pass <span class="tt">QUIET</span> to <a class="el" href="cmake-functions.html#cmake-functions-shared-behavior" title="Shared behavior">other calls</a>.</li>
 </ul>
 <p><b>Example</b></p>
 <p>If two options of <span class="tt">mylib</span> are configured in <span class="tt">Debug</span>, their summary is as shown in these comments:</p>
-<div data-language="cmake"></div><div class="fragment"><div class="line">copa_add_option(MYLIB_BUILD_TEST &quot;Build the tests of MYLIB&quot; ON LABEL &quot;Unit tests&quot;)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">copa_add_option(MYLIB_BUILD_TEST &quot;Build the tests of MYLIB&quot; ${PROJECT_IS_TOP_LEVEL} LABEL &quot;Unit tests&quot;)</div>
 <div class="line">copa_add_option(MYLIB_COMPILE_COST &quot;Measure what every test unit costs to compile&quot; OFF)</div>
 <div class="line">copa_show_options()</div>
 <div class="line"> </div>
@@ -302,7 +303,7 @@ copa_setup_standalone</h1>
 </table>
 <p><b>Creates</b></p>
 <ul>
-<li>a target that writes <span class="tt">&lt;FILE&gt;</span> into <span class="tt">OUTPUT</span> or <span class="tt">&lt;DESTINATION&gt;/&lt;ROOT&gt;</span>. The header is removed by <span class="tt">clean</span>.</li>
+<li>a target that writes <span class="tt">&lt;FILE&gt;</span> into <span class="tt">OUTPUT</span> or <span class="tt">&lt;DESTINATION&gt;/&lt;ROOT&gt;</span>, and writes it again if one of the headers in it changes. The header is removed by <span class="tt">clean</span>.</li>
 </ul>
 <p><b>Sets</b></p>
 <ul>

@@ -153,8 +153,8 @@ copa_setup_sanitizers</h1>
 <p><b>Notes</b></p>
 <ul>
 <li>The flags are usage requirements of the target, so the call can be placed before or after the declaration of the units.</li>
-<li>Under GCC and Clang, ASan combined with TSan or with MSan is an error of the configure, rather than a binary that fails at its first allocation. TSan combined with MSan is an error of the compiler.</li>
-<li>MSan is supported by Clang alone. If it is requested under GCC, the configure prints a warning, and the units do not compile.</li>
+<li>Under GCC and Clang, the configure fails if two of ASan, TSan, and MSan are combined.</li>
+<li>MSan is supported by Clang alone. If it is requested under GCC, the configure fails.</li>
 <li>UBSan stops the program with a non-zero exit code at the first error that it reports, so the test fails.</li>
 <li>Under GCC and Clang, a report gives line numbers only if the units have debug information, as in the <span class="tt">Debug</span> and <span class="tt">RelWithDebInfo</span> build types.</li>
 <li>MSVC supports ASan alone. A request for UBSan, TSan, or MSan prints a warning and adds no flag for them.</li>

@@ -213,7 +213,7 @@ Example</h1>
 <div class="line"> </div>
 <div class="line">copa_project_version(MAJOR 1 MINOR 2 REPOSITORY https://github.com/example/mylib)</div>
 <div class="line"> </div>
-<div class="line">copa_add_option(MYLIB_BUILD_TEST &quot;Build the tests of MYLIB&quot; ON LABEL &quot;Unit tests&quot;)</div>
+<div class="line">copa_add_option(MYLIB_BUILD_TEST &quot;Build the tests of MYLIB&quot; ${PROJECT_IS_TOP_LEVEL} LABEL &quot;Unit tests&quot;)</div>
 <div class="line">copa_show_options()</div>
 <div class="line"> </div>
 <div class="line">copa_setup_install(</div>
