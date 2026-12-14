@@ -139,7 +139,7 @@ copa_setup_sanitizers</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">ENABLE_ASAN</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone"><span class="tt">-fsanitize=address</span>, or <span class="tt">/fsanitize=address</span> under MSVC  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">ENABLE_UBSAN</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone"><span class="tt">-fsanitize=undefined</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">ENABLE_UBSAN</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone"><span class="tt">-fsanitize=undefined</span> and <span class="tt">-fno-sanitize-recover=undefined</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">ENABLE_TSAN</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone"><span class="tt">-fsanitize=thread</span>  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -155,7 +155,7 @@ copa_setup_sanitizers</h1>
 <li>The flags are usage requirements of the target, so the call can be placed before or after the declaration of the units.</li>
 <li>Under GCC and Clang, ASan combined with TSan or with MSan is an error of the configure, rather than a binary that fails at its first allocation. TSan combined with MSan is an error of the compiler.</li>
 <li>MSan is supported by Clang alone. If it is requested under GCC, the configure prints a warning, and the units do not compile.</li>
-<li>UBSan reports an error without stopping the program, so a test can pass despite the report. If the environment variable <span class="tt">UBSAN_OPTIONS</span> is set to <span class="tt">halt_on_error=1</span>, such a test fails.</li>
+<li>UBSan stops the program with a non-zero exit code at the first error that it reports, so the test fails.</li>
 <li>Under GCC and Clang, a report gives line numbers only if the units have debug information, as in the <span class="tt">Debug</span> and <span class="tt">RelWithDebInfo</span> build types.</li>
 <li>MSVC supports ASan alone. A request for UBSan, TSan, or MSan prints a warning and adds no flag for them.</li>
 <li>Under a compiler other than GCC, Clang, or MSVC, no flag is added and no message is printed: the build stays valid, uninstrumented.</li>
@@ -170,7 +170,7 @@ copa_setup_sanitizers</h1>
 <div class="line">endif()</div>
 </div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DMYLIB_ENABLE_SANITIZERS=ON</div>
 <div class="line">cmake --build build --target mylib-test</div>
-<div class="line">UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build</div>
+<div class="line">ctest --test-dir build</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_coverage"></a>
 copa_setup_coverage</h1>
 <p><span class="tt">copa_setup_coverage</span> instruments an interface target for coverage, and adds the targets that run the test suite and report its coverage.</p>
