@@ -49,7 +49,15 @@ function(copa_setup_compile_cost target)
 
   # A unit added to DEPENDS after this call is not measured.
   if(OPT_EXCLUDE)
-    get_target_property(UNITS ${OPT_DEPENDS} MANUALLY_ADDED_DEPENDENCIES)
+    if(TARGET ${OPT_DEPENDS})
+      get_target_property(UNITS ${OPT_DEPENDS} MANUALLY_ADDED_DEPENDENCIES)
+    endif()
+
+    if(NOT TARGET ${OPT_DEPENDS} OR NOT UNITS)
+      message(FATAL_ERROR "[${PROJECT_NAME}] - ${OPT_DEPENDS} has no unit yet: with EXCLUDE, copa_setup_compile_cost "
+                          "is called after the declaration of the units")
+    endif()
+
     set(KEPT ${UNITS})
     list(FILTER KEPT EXCLUDE REGEX "${OPT_EXCLUDE}")
 
@@ -230,9 +238,6 @@ function(copa_setup_heavy_pool)
   cmake_language(
     EVAL CODE
     "cmake_language(DEFER DIRECTORY [[${PROJECT_SOURCE_DIR}]] CALL copa_apply_heavy_pool [[${NAME}]] [[${OPT_POOL}]])")
-
-  list(LENGTH HEAVY COUNT)
-  message(STATUS "[${PROJECT_NAME}] - ${COUNT} heavy targets compile ${${NAME}_HEAVY_POOL} at a time")
 endfunction()
 
 ##======================================================================================================================
@@ -240,9 +245,17 @@ endfunction()
 ##======================================================================================================================
 function(copa_apply_heavy_pool name pool)
   get_property(HEAVY GLOBAL PROPERTY COPA_HEAVY_TARGETS_${name})
+  set(COUNT 0)
   foreach(target IN LISTS HEAVY)
     if(TARGET ${target})
       set_target_properties(${target} PROPERTIES JOB_POOL_COMPILE ${pool})
+      math(EXPR COUNT "${COUNT} + 1")
     endif()
   endforeach()
+
+  if(CMAKE_GENERATOR MATCHES "Ninja")
+    message(STATUS "[${PROJECT_NAME}] - ${COUNT} heavy targets compile ${${name}_HEAVY_POOL} at a time")
+  else()
+    message(STATUS "[${PROJECT_NAME}] - ${name}_HEAVY_POOL has no effect with the generator ${CMAKE_GENERATOR}")
+  endif()
 endfunction()

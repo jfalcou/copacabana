@@ -129,6 +129,15 @@ class Example:
                          "Ninja", f"-DCPM_COPACABANA_SOURCE={self.root}",
                          f"-DFETCHCONTENT_SOURCE_DIR_COPACABANA={self.root}", *options, **kwargs)
 
+    def refuses(self, what, error, *options):
+        build = self.build.with_name("refused")
+        shutil.rmtree(build, ignore_errors=True)
+        out = run("cmake", "-S", str(self.source), "-B", str(build), "-G", "Ninja",
+                  f"-DCPM_COPACABANA_SOURCE={self.root}", f"-DFETCHCONTENT_SOURCE_DIR_COPACABANA={self.root}", *options)
+        ## CMake wraps the text of an error.
+        said = " ".join(out.stderr.split())
+        return self.has(f"refuses {what}", out.returncode != 0 and error in said, said[-600:])
+
     def target(self, name, **kwargs):
         return self.step(f"builds {name}", "cmake", "--build", self.build, "--target", name, "--parallel", "2",
                          **kwargs)
@@ -243,6 +252,11 @@ def compile_cost(root, tmp):
     example.target("mylib-compile-cost-report")
     example.has("writes its summary", (example.build / "compile-cost/summary.md").is_file())
     example.step("has the target of the time trace", "ninja", "-C", example.build, "-n", "mylib-time-trace")
+
+    project = example.source / "CMakeLists.txt"
+    project.write_text(project.read_text(encoding="utf-8").replace("add_subdirectory(test)\n", ""), encoding="utf-8")
+    example.refuses("EXCLUDE before the units", "mylib-test has no unit yet", "-DCMAKE_CXX_COMPILER=clang++",
+                    "-DMYLIB_COMPILE_COST=ON")
 
 
 def tooling(root, tmp):

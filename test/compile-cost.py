@@ -67,6 +67,7 @@ def main(build, example, exclude=""):
         expect("the summary counts the units", "translation units" in text)
         expect("the summary names the project",
                "EXAMPLE compile cost" in text or "example compile cost" in text.lower())
+        expect("the summary does not say that every unit is measured", "Every unit" not in text)
         expect("the summary counts the links", "link" in text and "### Linking" in text)
 
     full = cost / "example-compile-cost.md"

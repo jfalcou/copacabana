@@ -10,7 +10,7 @@
 
 The list comes from a measurement written here, and the pool from the example configured twice: with a depth of 2,
 the two units of its heavy-units.txt that it declares compile in the pool and no other does, and with the default
-depth of 0, Ninja declares no pool at all.
+depth of 0, Ninja declares no pool at all. With make, which has no pool, the configure says so.
 """
 import pathlib
 import sys
@@ -71,8 +71,16 @@ def main(root: str = ".") -> int:
                 expect("Ninja declares the pool with its depth", "pool heavy\n  depth = 2" in ninja)
                 expect("the two declared units of the list compile in the pool, and no other",
                        sorted(e.rsplit("/", 1)[-1] for e in edges) == ["clamp.cpp.o", "value.cpp.o"], edges)
+                expect("the configure counts these two alone", "2 heavy targets compile 2 at a time" in out.stdout,
+                       out.stdout[-600:])
             else:
                 expect("a depth of 0 declares no pool", "pool heavy" not in ninja and not edges, edges)
+
+        out = run("cmake", "-G", "Unix Makefiles", "-S", f"{root}/test/example", "-B", str(pathlib.Path(tmp, "make")),
+                  f"-DCPM_COPACABANA_SOURCE={root}", "-DEXAMPLE_HEAVY_POOL=2")
+        expect("make has no pool, and the configure says so",
+               "EXAMPLE_HEAVY_POOL has no effect with the generator Unix Makefiles" in out.stdout
+               and "at a time" not in out.stdout, (out.stdout + out.stderr)[-600:])
 
     return report("The heavy pool")
 
