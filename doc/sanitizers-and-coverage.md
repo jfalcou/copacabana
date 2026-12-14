@@ -18,7 +18,7 @@ copa_setup_sanitizers( <target> [ENABLE_ASAN] [ENABLE_UBSAN] [ENABLE_TSAN] [ENAB
 |---|---|---|
 | `<target>` | required | interface target to which the flags are added |
 | `ENABLE_ASAN` | off | `-fsanitize=address`, or `/fsanitize=address` under MSVC |
-| `ENABLE_UBSAN` | off | `-fsanitize=undefined` |
+| `ENABLE_UBSAN` | off | `-fsanitize=undefined` and `-fno-sanitize-recover=undefined` |
 | `ENABLE_TSAN` | off | `-fsanitize=thread` |
 | `ENABLE_MSAN` | off | `-fsanitize=memory` |
 
@@ -37,8 +37,7 @@ copa_setup_sanitizers( <target> [ENABLE_ASAN] [ENABLE_UBSAN] [ENABLE_TSAN] [ENAB
   fails at its first allocation. TSan combined with MSan is an error of the compiler.
 - MSan is supported by Clang alone. If it is requested under GCC, the configure prints a warning, and the units do not
   compile.
-- UBSan reports an error without stopping the program, so a test can pass despite the report. If the environment
-  variable `UBSAN_OPTIONS` is set to `halt_on_error=1`, such a test fails.
+- UBSan stops the program with a non-zero exit code at the first error that it reports, so the test fails.
 - Under GCC and Clang, a report gives line numbers only if the units have debug information, as in the `Debug` and
   `RelWithDebInfo` build types.
 - MSVC supports ASan alone. A request for UBSan, TSan, or MSan prints a warning and adds no flag for them.
@@ -54,7 +53,7 @@ ASan and UBSan are enabled by an option of the project, for every unit that link
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DMYLIB_ENABLE_SANITIZERS=ON
 cmake --build build --target mylib-test
-UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build
+ctest --test-dir build
 ```
 
 ## copa_setup_coverage {#copa_setup_coverage}
