@@ -30,12 +30,15 @@ function(copa_sanitizer_flags out)
       if(OPT_ENABLE_ASAN)
         message(FATAL_ERROR "[${PROJECT_NAME}] - ThreadSanitizer cannot be combined with AddressSanitizer")
       endif()
+      if(OPT_ENABLE_MSAN)
+        message(FATAL_ERROR "[${PROJECT_NAME}] - ThreadSanitizer cannot be combined with MemorySanitizer")
+      endif()
       list(APPEND SANITIZER_FLAGS "-fsanitize=thread")
     endif()
 
     if(OPT_ENABLE_MSAN)
       if(CMAKE_CXX_COMPILER_ID MATCHES "GNU")
-        message(WARNING "[${PROJECT_NAME}] - MemorySanitizer (MSan) is only fully supported by Clang")
+        message(FATAL_ERROR "[${PROJECT_NAME}] - MemorySanitizer is supported by Clang alone")
       endif()
       if(OPT_ENABLE_ASAN)
         message(FATAL_ERROR "[${PROJECT_NAME}] - MemorySanitizer cannot be combined with AddressSanitizer")
@@ -60,6 +63,10 @@ endfunction()
 ## Setup Sanitizers for a given target
 ##======================================================================================================================
 function(copa_setup_sanitizers target)
+  cmake_parse_arguments(OPT "ENABLE_ASAN;ENABLE_UBSAN;ENABLE_TSAN;ENABLE_MSAN" "" "" ${ARGN})
+
+  copa_check_arguments()
+
   copa_sanitizer_flags(SANITIZER_FLAGS ${ARGN})
 
   if(SANITIZER_FLAGS)

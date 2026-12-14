@@ -31,6 +31,12 @@ OVERFLOW = """#include <mylib/mylib.hpp>
 int main(int argc, char**) { return mylib::twice(std::numeric_limits<int>::max() / argc) == -2 ? 0 : 1; }
 """
 
+REFUSED = [("clang++", "ENABLE_TSAN ENABLE_MSAN", "ThreadSanitizer cannot be combined with MemorySanitizer"),
+           ("clang++", "ENABLE_ASAN ENABLE_TSAN", "ThreadSanitizer cannot be combined with AddressSanitizer"),
+           ("clang++", "ENABLE_ASAN ENABLE_MSAN", "MemorySanitizer cannot be combined with AddressSanitizer"),
+           ("g++", "ENABLE_MSAN", "MemorySanitizer is supported by Clang alone"),
+           ("g++", "ENABLE_LSAN", "copa_setup_sanitizers: unknown argument(s) ENABLE_LSAN")]
+
 
 def functions(root):
     """The copa_* functions, with their count of positional arguments and whether copacabana itself calls them."""
@@ -230,6 +236,13 @@ def instrumented(root, tmp):
         ran = run("ctest", "--test-dir", str(example.build), "--output-on-failure", env=env)
         example.has("fails a test on a report of UBSan",
                     ran.returncode != 0 and "signed integer overflow" in ran.stdout, ran.stdout[-600:])
+
+    project = example.source / "CMakeLists.txt"
+    text = project.read_text(encoding="utf-8")
+    for compiler, options, error in REFUSED:
+        project.write_text(text.replace("ENABLE_ASAN ENABLE_UBSAN", options), encoding="utf-8")
+        example.refuses(f"{options} with {compiler}", error, f"-DCMAKE_CXX_COMPILER={compiler}",
+                        "-DMYLIB_ENABLE_SANITIZERS=ON")
 
     example = Example(root, tmp, "coverage")
     if example.configure("-DCMAKE_CXX_COMPILER=g++", "-DMYLIB_ENABLE_COVERAGE=ON"):
