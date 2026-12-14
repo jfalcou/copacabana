@@ -41,6 +41,14 @@ def pins(project):
     return found
 
 
+def without_banner(project):
+    """The files of a project that take a comment and have no license banner."""
+    exempt = (".md", ".json", ".nojekyll")
+    files = (path for path in pathlib.Path(project).rglob("*") if path.is_file() and not path.name.endswith(exempt))
+    return sorted(str(path.relative_to(project)) for path in files
+                  if path.name != "CPM.cmake" and "SPDX-License-Identifier" not in path.read_text(encoding="utf-8"))
+
+
 def included_default(root, project, where):
     """The value of MYLIB_BUILD_TEST in the cache of a project that includes mylib."""
     where.mkdir()
@@ -81,6 +89,8 @@ def main(root: str = ".") -> int:
 
         out = scaffold(root, full, "--name", "mylib")
         expect("the scaffolder writes a whole project", out.returncode == 0, out.stderr[-300:])
+        missing = without_banner(full)
+        expect("every file that takes a comment has the license banner", not missing, missing)
 
         out = run("cmake", "-S", full, "-B", f"{full}/build", "-G", "Ninja",
                   f"-DCPM_COPACABANA_SOURCE={root}", "-DMYLIB_BUILD_DOCUMENTATION=ON")
