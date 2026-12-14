@@ -12,6 +12,7 @@ Change Log {#changelog}
   * Show links in code font in the color of links in Doxygen documentation ([#201](https://github.com/jfalcou/copacabana/pull/201))
   * Correct the messages of `copa_setup_compile_cost` with `EXCLUDE` and of `copa_setup_heavy_pool` ([#202](https://github.com/jfalcou/copacabana/pull/202))
   * Stop the configure when TSan is combined with MSan, and when MSan is requested under GCC ([#203](https://github.com/jfalcou/copacabana/pull/203))
+  * Write the standalone header again when a header that it includes changes ([#204](https://github.com/jfalcou/copacabana/pull/204))
 
 # Version 10.0.0 - Janelas Abertas
 

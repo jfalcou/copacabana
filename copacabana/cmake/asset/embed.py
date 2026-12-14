@@ -59,6 +59,8 @@ def parse_opts(args):
             help='The regexp to match includes guard')
     p.add_argument('-o', type=argparse.FileType('w'), metavar='<output-file>', dest='output', default=sys.stdout,
             help='The output file')
+    p.add_argument('--depfile', type=str, metavar='<depfile>', dest='depfile',
+            help='Write the files read to <depfile>, as dependencies of the output file')
     p.add_argument('filename', type=str, metavar='<input-file>',
             help='The file to preprocess')
 
@@ -251,6 +253,16 @@ def pp_file(f, output, opts):
         sys.exit(1)
 
 """
+Write the files read as the dependencies of the output file, in the syntax of a Makefile
+"""
+def write_depfile(opts):
+    def escape(path):
+        return re.sub(r'([ #])', r'\\\1', path.replace('\\', '/').replace('$', '$$'))
+    with open(opts.depfile, 'w') as depfile:
+        read = ' \\\n  '.join(escape(f) for f in included_files)
+        depfile.write('{}: {}\n'.format(escape(os.path.abspath(opts.output.name)), read))
+
+"""
 The top-level function
 """
 def embed():
@@ -260,6 +272,8 @@ def embed():
         args.append(path)
     opts = parse_opts(args)
     pp_file(opts.filename, opts.output, opts)
+    if opts.depfile:
+        write_depfile(opts)
 
 # The entry point!
 if __name__ == '__main__':

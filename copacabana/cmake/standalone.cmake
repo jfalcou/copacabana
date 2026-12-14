@@ -44,15 +44,17 @@ function(copa_setup_standalone)
 
   if(Python_FOUND)
     set(DST_FILE "${OPT_OUTPUT}/${OPT_FILE}")
+    set(DEP_FILE "${CMAKE_CURRENT_BINARY_DIR}/${OPT_TARGET}.d")
 
     add_custom_command(
       OUTPUT ${DST_FILE}
       COMMAND
         "${Python_EXECUTABLE}" ${COPACABANA_SOURCE_DIR}/copacabana/cmake/asset/embed.py
         ${CMAKE_CURRENT_SOURCE_DIR}/${OPT_SOURCE}/${OPT_ROOT}/${OPT_FILE} -I ${OPT_SOURCE} -o ${DST_FILE}
-        --include-match ${OPT_ROOT}/.*
+        --include-match ${OPT_ROOT}/.* --depfile ${DEP_FILE}
       WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
       DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${OPT_SOURCE}/${OPT_ROOT}/${OPT_FILE}
+      DEPFILE ${DEP_FILE}
       COMMENT "[${PROJECT_NAME}] - Generating standalone header: ${DST_FILE}"
       VERBATIM)
 
