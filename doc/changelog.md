@@ -15,6 +15,7 @@ Change Log {#changelog}
   * Write the standalone header again when a header that it includes changes ([#204](https://github.com/jfalcou/copacabana/pull/204))
   * Disable unit tests by default when a project created by `new-project.py` is built from another project ([#206](https://github.com/jfalcou/copacabana/pull/206))
   * Add `sonar.yml`, for analyzing a project on SonarQube Cloud, and the option `--sonar` of `new-project.py` ([#208](https://github.com/jfalcou/copacabana/pull/208))
+  * Build the targets of the build preset of a row without `build-targets` in `architectures.yml` ([#209](https://github.com/jfalcou/copacabana/pull/209))
 
 # Version 10.0.0 - Janelas Abertas
 

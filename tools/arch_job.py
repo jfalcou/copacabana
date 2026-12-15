@@ -17,7 +17,8 @@ Usage::
 A variant is a row of a matrix file in one configuration. ``plan`` groups the rows by their ``job``
 key, which is the name of the file by default. ``run`` takes one job: it configures each row by
 its preset in ``build/jobs/<name of the row>``, under the directory of the file, then builds and
-tests that tree in every configuration, so the build and the test presets are not read. The rows
+tests that tree in every configuration. A row without ``build-targets`` builds the targets of the build preset of its
+name, read from the presets of the project, and the test presets are not read. The rows
 run side by side under one GNU make jobserver of ``slots`` tokens, where make, ninja, and ctest take
 their slots, so the job never runs more than ``slots`` processes. The rows share one source tree: a
 build that writes into it takes ``slots: 1``. The rows with memcheck of a job make a second job,
@@ -397,6 +398,47 @@ def junit_texts(path):
     return {case.get("name"): (case.findtext("system-out") or "").strip().splitlines() for case in cases}
 
 
+def preset_targets(directory, name):
+    """The targets of the build preset `name` of the project in `directory`, through its inherits and includes.
+
+    ``cmake --build --preset`` would build in the binary directory of the preset, and a row builds in its own tree.
+    A preset without targets, no preset of that name, or presets that do not parse give none, which builds ``all``,
+    and the configure then reports the presets that do not parse.
+    """
+    presets, read = {}, set()
+
+    def load(path):
+        if path in read or not path.is_file():
+            return
+        read.add(path)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for preset in data.get("buildPresets", []):
+            presets.setdefault(preset["name"], preset)
+        for included in data.get("include", []):
+            load((path.parent / included).resolve())
+
+    try:
+        for file in ("CMakePresets.json", "CMakeUserPresets.json"):
+            load((pathlib.Path(directory) / file).resolve())
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return []
+
+    def targets(one, seen):
+        preset = presets.get(one)
+        if preset is None or one in seen:
+            return []
+        if "targets" in preset:
+            return [preset["targets"]] if isinstance(preset["targets"], str) else preset["targets"]
+        parents = preset.get("inherits", [])
+        for parent in [parents] if isinstance(parents, str) else parents:
+            found = targets(parent, seen | {one})
+            if found:
+                return found
+        return []
+
+    return targets(name, set())
+
+
 def run_row(job, row, out, root, env, server, variants):
     """One row on one token of the jobserver: a configure, then each configuration built and tested."""
     name = slug(row["name"])
@@ -407,6 +449,7 @@ def run_row(job, row, out, root, env, server, variants):
     args = shlex.split(row["args"].replace("$GITHUB_WORKSPACE", str(root)))
     configure = ([row["wrapper"]] if row["wrapper"] else []) + ["cmake", "--preset", row["preset"], "-B", tree] + args
     place = ["cd %s" % shlex.quote(job["directory"])] if job["directory"] != "." else []
+    chosen = row["build-targets"].split() or preset_targets(cwd, row["preset"])
 
     def step(one, phase, command, log, extra=()):
         one["commands"].append(shown(row, command))
@@ -433,8 +476,8 @@ def run_row(job, row, out, root, env, server, variants):
                 continue
             one["logs"].append("%s/%s.log" % (name, config))
             build = ["cmake", "--build", tree, "--config", config]
-            if row["build-targets"]:
-                build += ["--target"] + row["build-targets"].split()
+            if chosen:
+                build += ["--target"] + chosen
             test = ["ctest", "--test-dir", tree, "-C", config]
             if row["test-targets"]:
                 test += ["-R", row["test-targets"]]

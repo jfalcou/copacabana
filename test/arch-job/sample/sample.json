@@ -13,6 +13,7 @@
       "job": "broken", "memcheck": false },
     { "name": "no link"     , "preset": "sample", "args": "-DSAMPLE_UNLINK=ON", "job": "broken", "memcheck": false },
     { "name": "no project"  , "preset": "sample", "args": "-DSAMPLE_STOP=ON" , "job": "broken", "memcheck": false },
-    { "name": "leak"        , "preset": "sample", "args": "-DSAMPLE_LEAK=ON" }
+    { "name": "leak"        , "preset": "sample", "args": "-DSAMPLE_LEAK=ON" },
+    { "name": "preset targets", "preset": "chosen", "memcheck": false }
   ]
 }

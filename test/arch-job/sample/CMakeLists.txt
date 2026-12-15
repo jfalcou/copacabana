@@ -13,6 +13,7 @@ option(SAMPLE_BREAK "Break the build of the test" OFF)
 option(SAMPLE_UNLINK "Break the link of the test" OFF)
 option(SAMPLE_FAIL "Fail the test" OFF)
 option(SAMPLE_LEAK "Leak memory in the test" OFF)
+option(SAMPLE_EXTRA "Add a target to all that fails" OFF)
 
 if(SAMPLE_PREPARED AND NOT ("$ENV{SAMPLE_SETUP}" AND "$ENV{SAMPLE_WRAPPED}"))
   message(FATAL_ERROR "[sample] - the configure ran without the setup script or the wrapper of its row")
@@ -32,3 +33,7 @@ foreach(stage BREAK UNLINK FAIL LEAK)
 endforeach()
 
 add_test(NAME answer COMMAND answer)
+
+if(SAMPLE_EXTRA)
+  add_custom_target(extra ALL COMMAND "${CMAKE_COMMAND}" -E false COMMENT "Fail the build of all")
+endif()
