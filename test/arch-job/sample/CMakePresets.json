@@ -1,6 +1,11 @@
 {
   "version": 4,
+  "include": ["build-presets.json"],
   "configurePresets": [
-    { "name": "sample", "generator": "Ninja Multi-Config", "binaryDir": "${sourceDir}/build/${presetName}" }
+    { "name": "sample", "generator": "Ninja Multi-Config", "binaryDir": "${sourceDir}/build/${presetName}" },
+    { "name": "chosen", "inherits": "sample", "cacheVariables": { "SAMPLE_EXTRA": "ON" } }
+  ],
+  "buildPresets": [
+    { "name": "chosen", "configurePreset": "chosen", "inherits": "answer-only" }
   ]
 }

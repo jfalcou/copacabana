@@ -31,9 +31,9 @@
 ##     - { name: "aarch64", preset: "gcc-aarch64", job: "arm", runs-on: ubuntu-latest }
 ##
 ## job is the job of a row, and the name of the file without it. slots is the number of processes a job runs at once,
-## and every core of the runner without it. The build and the test presets are not read: the file names its
-## build-targets. The rows with memcheck run again under valgrind in a second job, and in their own job when the file
-## says valgrind-job: false.
+## and every core of the runner without it. A row without build-targets builds the targets of the build preset of its
+## name, and the test presets are not read. The rows with memcheck run again under valgrind in a second job, and in
+## their own job when the file says valgrind-job: false.
 ##======================================================================================================================
 name: Architectures
 on:

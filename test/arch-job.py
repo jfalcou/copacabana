@@ -123,9 +123,12 @@ def main(root: str = ".") -> int:
         done, read, passing = job(tool, sample, "sample")
         expect("a job whose variants all pass exits 0", done.returncode == 0, said(done))
         expect("a row built and tested passes, a leak included, and a row with test: false is built",
-               {key: status for key, status in statuses(read).items() if key[0] != "prepared"}
+               {key: status for key, status in statuses(read).items() if key[0] not in ("prepared", "preset targets")}
                == {**{(row, config): "passed" for row in ("sound", "leak") for config in both},
                    **{("built only", config): "built" for config in both}}, statuses(read))
+        expect("a row without build-targets builds the targets of its build preset, through an inherits and an include",
+               [statuses(read).get(("preset targets", config)) for config in both] == ["passed", "passed"],
+               causes(read, "preset targets") or statuses(read))
         expect("a row configures behind its wrapper, after its setup script sourced by bash without arguments",
                [statuses(read).get(("prepared", config)) for config in both] == ["passed", "passed"],
                causes(read, "prepared") or statuses(read))
@@ -200,7 +203,7 @@ def main(root: str = ".") -> int:
         jobs = dict(line.split("=", 1) for line in planned.stdout.splitlines()).get("jobs", "[]")
         comment = run(sys.executable, str(tool), "comment", str(passing), str(failing), "--jobs", jobs).stdout
         expect("the comment opens on its marker and the tally of every job",
-               comment.startswith("<!-- arch-jobs -->\n### ❌ 8 of 22 variants pass\n"), comment[:120])
+               comment.startswith("<!-- arch-jobs -->\n### ❌ 10 of 24 variants pass\n"), comment[:120])
         expect("the comment names the one job without a report",
                re.findall(r"\*\*(.+)\*\*: no report", comment) == ["sample valgrind"], comment[:600])
 
