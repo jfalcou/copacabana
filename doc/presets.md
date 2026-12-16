@@ -9,9 +9,9 @@ list.
 
 | Preset | Kinds | Used by | Requirement |
 |---|---|---|---|
-| `gcc-sanitize`, `clang-sanitize` | configure, build, test | `sanitizers.yml` | sets the option under which the project calls `copa_setup_sanitizers` with `ENABLE_ASAN` and `ENABLE_UBSAN` |
-| `gcc-coverage` | configure, build | `coverage.yml`, and [`documentation.yml`](@ref documentation-workflow) with `coverage: true` | sets the option under which the project calls `copa_setup_coverage`, in `Debug` |
-| `clang-compile-cost` | configure, build | `compile-cost.yml`, unless its `preset` input gives another | sets the option under which the project calls `copa_setup_compile_cost`, configured like the other CI jobs |
+| `gcc-sanitize`, `clang-sanitize` | configure, build, test | [`sanitizers.yml`](@ref sanitizers-workflow) | sets the option under which the project calls `copa_setup_sanitizers` with `ENABLE_ASAN` and `ENABLE_UBSAN` |
+| `gcc-coverage` | configure, build | [`coverage.yml`](@ref coverage-workflow), and [`documentation.yml`](@ref documentation-workflow) with `coverage: true` | sets the option under which the project calls `copa_setup_coverage`, in `Debug` |
+| `clang-compile-cost` | configure, build | [`compile-cost.yml`](@ref compile-cost-workflow), unless its `preset` input gives another | sets the option under which the project calls `copa_setup_compile_cost`, configured like the other CI jobs |
 | each preset of a matrix file | configure, build, test | [`matrix.yml`](@ref matrix-workflow), for the file in its `file` input | exists as a test preset unless its row sets `test: false` |
 | each preset of a matrix file | configure, and build when present | [`architectures.yml`](@ref architectures-workflow), for the files in its `files` input | for a row without `build-targets`, a build preset of the same name gives the targets. Without one, the row builds the default target |
 
@@ -23,8 +23,8 @@ Three workflows configure without a preset, pass `-D<PROJECT>_BUILD_TEST=OFF`, a
 | Workflow | Targets |
 |---|---|
 | `documentation.yml`, except for its coverage report | `<project>-doxygen` |
-| `integration.yml` | `install`, then the test projects of `test/integration/` |
-| `package-standalone.yml` | `<project>-standalone` |
+| [`integration.yml`](@ref integration-workflow) | `install`, then the test projects of `test/integration/` |
+| [`package-standalone.yml`](@ref standalone-workflow) | `<project>-standalone` |
 
 ## Example
 
