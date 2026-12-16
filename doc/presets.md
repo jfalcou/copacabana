@@ -56,7 +56,7 @@ When `compile-cost.yml` measures a project named `mylib`, it uses four presets:
 
 ## Presets of a new project
 
-The template that `tools/new-project.py` copies uses version 4 of the presets format. It
+The template that [`tools/new-project.py`](@ref starting-a-project) copies uses version 4 of the presets format. It
 declares 27 configure presets, 7 of them hidden, and 21 build and 21 test presets, with `base-build` and `base-test`
 hidden.
 

@@ -1,35 +1,39 @@
 @mainpage Common CMake Package Tools
 
-**COPACABANA** gathers the CMake functions and the GitHub workflows that each repository of a C++ library would
-otherwise hold:
+**COPACABANA** contains the CMake functions and GitHub workflows that each C++ library repository would otherwise
+copy:
 
 - install rules and the package configuration that `find_package` reads
 - test targets, sanitizers, and coverage
 - a Doxygen site
 - a single-header form of the library, and `.deb`, `.rpm`, and `.tar.gz` packages
-- reusable workflows and composite actions for the continuous integration
+- reusable workflows and composite actions for CI
 
-The [CMake functions](@ref cmake-functions), named `copa_*`, need CMake 3.24 and work with any continuous integration.
+The [CMake functions](@ref cmake-functions), named `copa_*`, need CMake 3.24 and work with any CI system.
 The matrix, sanitizer, coverage, and compile cost workflows build a project through its CMake presets.
+`tools/new-project.py` [creates a new project](@ref starting-a-project) from the **COPACABANA** template.
 
 ## CMake functions
 
-A project fetches **COPACABANA** with [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake), from a copy of `CPM.cmake` in
-its `cmake/` directory, and includes one file of **COPACABANA**, which declares every function:
+A project keeps a copy of [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake) in `cmake/`, fetches **COPACABANA** with
+it, and includes the file that declares every function:
 
 @snippet mylib/cmake/dependencies.cmake cpm
 
-CPM sets `COPACABANA_SOURCE_DIR`, the directory of **COPACABANA**. If the project uses `FetchContent` or a copy of its
-own, it must set this variable before the `include`:
+The `include` stops an in-source build with an error.
+
+CPM sets `COPACABANA_SOURCE_DIR` to the **COPACABANA** source directory. A project that uses `FetchContent` or a
+vendored copy must set it before the `include`:
 
 @snippet fetch-content/cmake/dependencies.cmake fetch-content
 
-An in-source build is an error.
-
 ## Workflows
 
-A job calls a reusable workflow by `uses:`, on a tag, a branch, or a commit of **COPACABANA**. A full commit, labeled
-by its tag, stays fixed where a tag or a branch can move. This job calls the
+`uses:` accepts a **COPACABANA** tag, branch, or commit. A project pins the full commit SHA, with the tag in a comment,
+since a tag or a branch can move.
+
+A project's `GIT_TAG` and `uses:` lines point to the same commit and move together, so the functions and the workflows
+come from one version. This job calls the
 [documentation workflow](@ref documentation-workflow):
 
 ```yaml
@@ -40,6 +44,3 @@ jobs:
       project: mylib
       image: ghcr.io/jfalcou/compilers:doc-v1
 ```
-
-The `GIT_TAG` of the CMake side and every `uses:` of a project point to one commit, so that the functions and the
-workflows come from the same version, and are moved to the next one together.

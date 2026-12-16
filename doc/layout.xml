@@ -3,6 +3,13 @@
   <!-- Navigation index tabs for HTML output -->
   <navindex>
     <tab type="mainpage" visible="yes" title=""/>
+    <tab type="usergroup" visible="yes" title="Guides" url="@ref starting-a-project">
+      <tab type="user" url="@ref starting-a-project" title="Starting a project"/>
+      <tab type="user" url="@ref project-anatomy" title="Anatomy of a project"/>
+      <tab type="user" url="@ref doxyfile" title="Doxyfile"/>
+      <tab type="user" url="@ref cards-and-unfurling" title="Cards and unfurling"/>
+      <tab type="user" url="@ref troubleshooting" title="Troubleshooting"/>
+    </tab>
     <tab type="usergroup" visible="yes" title="CMake functions" url="@ref cmake-functions">
       <tab type="usergroup" visible="yes" title="Packaging and install" url="@ref packaging-and-install">
         <tab type="user" url="@ref copa_project_version" title="copa_project_version"/>
