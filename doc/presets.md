@@ -1,7 +1,7 @@
 # Presets {#presets}
 
 Several reusable workflows run CMake and CTest with `--preset`, as do the `config` and `test`
-composite actions. The workflows use fixed preset names. `compile-cost.yml` takes
+[composite actions](@ref composite-actions). The workflows use fixed preset names. `compile-cost.yml` takes
 another through its `preset` input, and `matrix.yml` and `architectures.yml` build the presets that their matrix files
 list.
 
