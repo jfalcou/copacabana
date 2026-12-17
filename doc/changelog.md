@@ -28,7 +28,7 @@ Change Log {#changelog}
 **Upgrading**:
 
 1. Pin each `uses:` line on the commit of v10.0.0, by its full SHA, with the tag as a comment. The command
-   `git ls-remote https://github.com/jfalcou/copacabana refs/tags/v10.0.0` prints this SHA.
+   `git ls-remote https://github.com/jfalcou/copacabana refs/tags/v10.1.0` prints this SHA.
 2. Replace `GIT_TAG v9.0.0` with `GIT_TAG v10.0.0` in `cmake/dependencies.cmake`.
 3. List in `GODBOLT_LIBRARIES` every library that the documentation examples include, the test framework among them.
 4. Name the directory of the sources in each call of a failure function made outside `test/` of the top-level project:
