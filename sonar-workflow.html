@@ -125,7 +125,7 @@ $(function(){initNavTree('sonar-workflow.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2sonar-workflow"></a></p>
-<p><span class="tt">sonar.yml</span> analyzes a project on <a href="https://www.sonarsource.com/products/sonarqube/cloud/">SonarQube Cloud</a> after a push and for each pull request, without a secret stored in the repository.</p>
+<p><span class="tt">sonar.yml</span> analyzes a project on <a href="https://www.sonarsource.com/products/sonarqube/cloud/">SonarQube Cloud</a> after a push and for each pull request, without a secret stored in the repository. With <span class="tt">--sonar</span>, <span class="tt">tools/new-project.py</span> writes this call and the analysis settings:</p>
 <div data-language="yaml"></div><div class="fragment"><div class="line">on:</div>
 <div class="line">  push:         { branches: [main] }   # analyzes the branch</div>
 <div class="line">  pull_request: { branches: [main] }   # analyzes the changed lines</div>
@@ -137,9 +137,8 @@ $(function(){initNavTree('sonar-workflow.html','',''); });
 <div class="line">      contents: read</div>
 <div class="line">      id-token: write                  # exchanged for a token of SonarQube Cloud</div>
 <div class="line">    uses: jfalcou/copacabana/.github/workflows/sonar.yml@main</div>
-</div><!-- fragment --><p><span class="tt">tools/new-project.py</span> writes this call and the settings of the analysis if <span class="tt">--sonar</span> is passed.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
-Inputs</h1>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
+Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Effect  </th></tr>
@@ -148,43 +147,31 @@ Inputs</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">30</span>  </td><td class="markdownTableBodyNone">minutes the job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
-Requirements</h1>
-<p>On SonarQube Cloud:</p>
-<ul>
-<li>the repository is imported as a project, from GitHub</li>
-<li>Secretless analysis for GitHub Actions is enabled in the settings of the organization</li>
-<li>Automatic Analysis is turned off in the Analysis Method of the project, since an analysis by a workflow is refused while it is on</li>
-</ul>
-<p>In the repository:</p>
-<ul>
-<li><span class="tt">contents: read</span> and <span class="tt">id-token: write</span> are in the permissions of the calling job</li>
-<li><span class="tt">sonar-project.properties</span>, in the root directory, has the settings of the analysis</li>
-</ul>
-<p>These settings leave out images, which are read as text, and the coverage, for which the workflow sends no report:</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
+Preconditions</h1>
+<p>On SonarQube Cloud, the repository is imported as a project from GitHub, and Secretless analysis for GitHub Actions is enabled in the organization settings. Automatic Analysis is turned off in the Analysis Method of the project, since SonarQube Cloud refuses an analysis from a workflow while it is on.</p>
+<p>In the repository, the calling job grants <span class="tt">contents: read</span> and <span class="tt">id-token: write</span>. A <span class="tt">sonar-project.properties</span> file in the root directory contains the analysis settings, without the organization and the project key, which come with the token. The settings exclude images, which SonarQube Cloud would read as text, and coverage, since the workflow sends no report:</p>
 <div class="fragment"><div class="line">sonar.sources=.</div>
 <div class="line">sonar.exclusions=**/*.png</div>
 <div class="line">sonar.coverage.exclusions=**/*</div>
-</div><!-- fragment --><p>The organization and the key of the project come with the token, and are not needed in this file.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
 Results</h1>
 <ul>
-<li>After a push, the findings of the whole branch are updated on SonarQube Cloud.</li>
-<li>For a pull request, SonarQube Cloud adds its own check, <span class="tt">SonarCloud Code Analysis</span>, which fails if the quality gate does. The job <span class="tt">Analysis</span> fails only if the analysis cannot run.</li>
-<li>For a pull request from a fork, <span class="tt">Analysis</span> is skipped, since GitHub gives no token to it.</li>
-<li>Each pull request of a stack is analyzed, whatever its position.</li>
+<li>After a push, SonarQube Cloud updates the findings of the branch.</li>
+<li>For a pull request, SonarQube Cloud adds a separate check named <span class="tt">SonarCloud Code Analysis</span>, which fails with the quality gate. The <span class="tt">Analysis</span> job fails only if the analysis cannot run.</li>
+<li>For a pull request from a fork, <span class="tt">Analysis</span> is skipped, since GitHub gives it no token.</li>
+<li>Every pull request of a stack is analyzed, the lower ones included.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
 Notes</h1>
 <ul>
-<li>A rule can be ignored in some files by a filter in <span class="tt">sonar-project.properties</span>. This one ignores the rule <span class="tt">cpp:S5945</span> in one header:</li>
-</ul>
+<li>C++ files are analyzed without a build, so the job needs no compiler.</li>
+<li>The workflow has no <span class="tt">concurrency</span> group. A calling workflow may declare one.</li>
+<li><p class="startli">To ignore a rule in some files, add a filter to <span class="tt">sonar-project.properties</span>. The following filter ignores <span class="tt">cpp:S5945</span> in one header:</p>
 <div class="fragment"><div class="line">sonar.issue.ignore.multicriteria=array</div>
 <div class="line">sonar.issue.ignore.multicriteria.array.ruleKey=cpp:S5945</div>
 <div class="line">sonar.issue.ignore.multicriteria.array.resourceKey=include/mylib/literals.hpp</div>
-</div><!-- fragment --><ul>
-<li>C++ files are analyzed without a build, so the job needs no compiler.</li>
-<li>The workflow has no <span class="tt">concurrency</span> group. A calling workflow may declare one. </li>
+</div><!-- fragment --> </li>
 </ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

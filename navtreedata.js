@@ -26,6 +26,13 @@ var NAVTREE =
 [
   [ "copacabana", "index.html", [
     [ "Common CMake Package Tools", "index.html", null ],
+    [ "Guides", "starting-a-project.html", [
+      [ "Starting a project", "starting-a-project.html", null ],
+      [ "Anatomy of a project", "project-anatomy.html", null ],
+      [ "Doxyfile", "doxyfile.html", null ],
+      [ "Cards and unfurling", "cards-and-unfurling.html", null ],
+      [ "Troubleshooting", "troubleshooting.html", null ]
+    ] ],
     [ "CMake functions", "cmake-functions.html", [
       [ "Packaging and install", "packaging-and-install.html", [
         [ "copa_project_version", "packaging-and-install.html#copa_project_version", null ],
@@ -58,9 +65,22 @@ var NAVTREE =
         [ "copa_setup_precommit_hooks", "documentation-and-tooling.html#copa_setup_precommit_hooks", null ]
       ] ]
     ] ],
-    [ "Reusable workflows", "documentation-workflow.html", [
+    [ "Reusable workflows", "reusable-workflows.html", [
+      [ "Architectures", "architectures-workflow.html", null ],
+      [ "Compile cost", "compile-cost-workflow.html", null ],
+      [ "Coverage", "coverage-workflow.html", null ],
       [ "Documentation", "documentation-workflow.html", null ],
-      [ "Sonar", "sonar-workflow.html", null ]
+      [ "Integration", "integration-workflow.html", null ],
+      [ "Matrix", "matrix-workflow.html", null ],
+      [ "Pre-commit", "precommit-workflow.html", null ],
+      [ "Sanitizers", "sanitizers-workflow.html", null ],
+      [ "Sonar", "sonar-workflow.html", null ],
+      [ "Standalone", "standalone-workflow.html", null ],
+      [ "Presets", "presets.html", null ]
+    ] ],
+    [ "Composite actions", "composite-actions.html", [
+      [ "CI cycle", "ci-cycle-action.html", null ],
+      [ "Image", "image-action.html", null ]
     ] ],
     [ "Change log", "changelog.html", null ]
   ] ]
@@ -68,7 +88,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"changelog.html"
+"architectures-workflow.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

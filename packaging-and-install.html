@@ -125,10 +125,10 @@ $(function(){initNavTree('packaging-and-install.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2packaging-and-install"></a></p>
-<p>Six functions of <b>COPACABANA</b> set a version and options for a project, then turn its source tree into an installed and packaged library.</p>
+<p>Six <b>COPACABANA</b> functions set a project's version and options, install the project, and package it.</p>
 <h1 class="doxsection"><a class="anchor" id="copa_project_version"></a>
 copa_project_version</h1>
-<p><span class="tt">copa_project_version</span> sets the version of a project, with the URL of its repository.</p>
+<p><span class="tt">copa_project_version</span> sets the project version and, optionally, its repository URL.</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_project_version([MAJOR &lt;n&gt;] [MINOR &lt;n&gt;] [PATCH &lt;n&gt;] [REPOSITORY &lt;url&gt;] [QUIET])</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
@@ -147,21 +147,16 @@ copa_project_version</h1>
 </table>
 <p><b>Sets</b></p>
 <ul>
-<li><span class="tt">PROJECT_VERSION</span> in the calling scope, with its parts under names that <span class="tt">project(VERSION)</span> uses:<ul>
-<li><span class="tt">PROJECT_VERSION_MAJOR</span></li>
-<li><span class="tt">PROJECT_VERSION_MINOR</span></li>
-<li><span class="tt">PROJECT_VERSION_PATCH</span></li>
-</ul>
-</li>
+<li><span class="tt">PROJECT_VERSION</span> in the calling scope, with its parts in <span class="tt">PROJECT_VERSION_MAJOR</span>, <span class="tt">PROJECT_VERSION_MINOR</span>, and <span class="tt">PROJECT_VERSION_PATCH</span>, the names that <span class="tt">project(VERSION)</span> uses</li>
 <li><span class="tt">COPA_PROJECT_REPOSITORY</span>, from <span class="tt">REPOSITORY</span></li>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li><span class="tt">project()</span> and <span class="tt">find_package</span> accept digits only. Version <span class="tt">1.2.3a</span> must thus be set by this function, and requested as <span class="tt">1.2.3</span> by consumers.</li>
+<li><span class="tt">project()</span> and <span class="tt">find_package</span> accept only digits. Set a version such as <span class="tt">1.2.3a</span> with this function. Consumers request it as <span class="tt">1.2.3</span>.</li>
 <li>Pages built by <a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> link to <span class="tt">REPOSITORY</span> from a GitHub corner. If no repository is given, they have no corner.</li>
 </ul>
 <p><b>Example</b></p>
-<p>Version <span class="tt">1.2.3a</span> is set for a project hosted on GitHub. The configure prints <span class="tt">[mylib] - Setup for version 1.2.3a</span>:</p>
+<p>A project hosted on GitHub sets version <span class="tt">1.2.3a</span>, and its configure step prints <span class="tt">[mylib] - Setup for version 1.2.3a</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_project_version(</div>
 <div class="line">  MAJOR 1</div>
 <div class="line">  MINOR 2</div>
@@ -179,7 +174,7 @@ copa_add_option and copa_show_options</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">&lt;name&gt;</span>, <span class="tt">&lt;help&gt;</span>, <span class="tt">&lt;default&gt;</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">arguments passed to <span class="tt">option()</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">LABEL</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;name&gt;</span> without its prefix <span class="tt">&lt;PROJECT&gt;_</span>, in words  </td><td class="markdownTableBodyNone">label in the summary: <span class="tt">MYLIB_COMPILE_COST</span> gives <span class="tt">Compile cost</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">LABEL</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;name&gt;</span> without the <span class="tt">&lt;PROJECT&gt;_</span> prefix, as separate words  </td><td class="markdownTableBodyNone">label in the summary: <span class="tt">MYLIB_COMPILE_COST</span> becomes <span class="tt">Compile cost</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">QUIET</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">no summary, as if <span class="tt">&lt;PROJECT&gt;_QUIET</span> were <span class="tt">ON</span>  </td></tr>
 </table>
@@ -187,22 +182,22 @@ copa_add_option and copa_show_options</h1>
 <ul>
 <li>an option, as <span class="tt">option()</span> does</li>
 <li>a list of options declared in the project, in order, each with its label</li>
-<li><span class="tt">&lt;PROJECT&gt;_QUIET</span>, declared by <span class="tt">copa_show_options</span> with a default of <span class="tt">OFF</span>. If it is <span class="tt">ON</span>, no summary is printed. The summary does not list it.</li>
+<li><span class="tt">&lt;PROJECT&gt;_QUIET</span>, declared by <span class="tt">copa_show_options</span> with a default of <span class="tt">OFF</span>. With <span class="tt">ON</span>, no summary is printed. The summary leaves this option out.</li>
 </ul>
 <p><b>Creates</b></p>
 <ul>
-<li>with <span class="tt">copa_show_options</span>, a summary that gives the build type if <span class="tt">CMAKE_BUILD_TYPE</span> is set, then one aligned line per option</li>
+<li>a summary printed by <span class="tt">copa_show_options</span>, with the build type if <span class="tt">CMAKE_BUILD_TYPE</span> is set, then one aligned line per option</li>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li>An existing call to <span class="tt">option()</span> can be converted by changing its name. All options are then listed, while a summary written by hand, with a <span class="tt">message()</span> per option, can miss the last option added.</li>
-<li>Lists are kept per project. If a build contains two projects, for example a library and its test framework, options of each project are printed under the corresponding name.</li>
-<li><span class="tt">copacabana.cmake</span> must be included before an option is declared, and an option must be declared before it is read. <span class="tt">if(MYLIB_BUILD_TEST)</span> is false before that declaration, unless a preset or the command line sets this option.</li>
-<li>With <span class="tt">${PROJECT_IS_TOP_LEVEL}</span> as <span class="tt">&lt;default&gt;</span>, an option is <span class="tt">ON</span> in the main project of a build, and <span class="tt">OFF</span> in a project included by another. The tests of a library are then not built in a project that uses it.</li>
+<li>To convert an <span class="tt">option()</span> call, rename the command. Unlike a <span class="tt">message()</span> per option written by hand, the summary cannot miss the last option added.</li>
+<li>Lists are kept per project. If a build contains two projects, for example a library and its test framework, each project's options are printed under its name.</li>
+<li>Include <span class="tt">copacabana.cmake</span> before declaring the options. <span class="tt">if(MYLIB_BUILD_TEST)</span> is false before the option is declared, unless a preset or the command line sets it.</li>
+<li>When a library's test option has <span class="tt">${PROJECT_IS_TOP_LEVEL}</span> as <span class="tt">&lt;default&gt;</span>, its tests are not built in a project that uses the library.</li>
 <li>A variable derived from <span class="tt">&lt;PROJECT&gt;_QUIET</span> can pass <span class="tt">QUIET</span> to <a class="el" href="cmake-functions.html#cmake-functions-shared-behavior" title="Shared behavior">other calls</a>.</li>
 </ul>
 <p><b>Example</b></p>
-<p>If two options of <span class="tt">mylib</span> are configured in <span class="tt">Debug</span>, their summary is as shown in these comments:</p>
+<p>A <span class="tt">Debug</span> configuration of <span class="tt">mylib</span> with two options prints the summary given in the comments:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_add_option(MYLIB_BUILD_TEST &quot;Build the tests of MYLIB&quot; ${PROJECT_IS_TOP_LEVEL} LABEL &quot;Unit tests&quot;)</div>
 <div class="line">copa_add_option(MYLIB_COMPILE_COST &quot;Measure what every test unit costs to compile&quot; OFF)</div>
 <div class="line">copa_show_options()</div>
@@ -222,7 +217,7 @@ copa_setup_install</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Effect  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">LIBRARY</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">name of both target and package  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">LIBRARY</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">name of the target and the package  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">NAMESPACE</span>  </td><td class="markdownTableBodyNone"><span class="tt">LIBRARY</span>  </td><td class="markdownTableBodyNone">prefix of the alias  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -234,20 +229,20 @@ copa_setup_install</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">LIB</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">files installed into <span class="tt">${CMAKE_INSTALL_LIBDIR}/&lt;name&gt;</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">COMPATIBILITY</span>  </td><td class="markdownTableBodyNone"><span class="tt">SameMajorVersion</span>  </td><td class="markdownTableBodyNone">a mode of <a href="https://cmake.org/cmake/help/latest/module/CMakePackageConfigHelpers.html">write_basic_package_version_file</a>: by default, 4.1 satisfies a request for 4.0  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">COMPATIBILITY</span>  </td><td class="markdownTableBodyNone"><span class="tt">SameMajorVersion</span>  </td><td class="markdownTableBodyNone">mode of <a href="https://cmake.org/cmake/help/latest/module/CMakePackageConfigHelpers.html">write_basic_package_version_file</a>: by default, 4.1 satisfies a request for 4.0  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">ARCH_INDEPENDENT</span>  </td><td class="markdownTableBodyNone"><span class="tt">YES</span>  </td><td class="markdownTableBodyNone">package configuration in <span class="tt">share/&lt;name&gt;</span> rather than <span class="tt">lib/cmake/&lt;name&gt;</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">DESTINATION</span>  </td><td class="markdownTableBodyNone">derived from <span class="tt">ARCH_INDEPENDENT</span>  </td><td class="markdownTableBodyNone">directory of the package configuration  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">DESTINATION</span>  </td><td class="markdownTableBodyNone">derived from <span class="tt">ARCH_INDEPENDENT</span>  </td><td class="markdownTableBodyNone">package configuration directory  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">CONFIG</span>  </td><td class="markdownTableBodyNone"><span class="tt">copacabana/cmake/asset/package-config.cmake.in</span>  </td><td class="markdownTableBodyNone">template of <span class="tt">&lt;name&gt;-config.cmake</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">CONFIG</span>  </td><td class="markdownTableBodyNone"><span class="tt">copacabana/cmake/asset/package-config.cmake.in</span>  </td><td class="markdownTableBodyNone">template for <span class="tt">&lt;name&gt;-config.cmake</span>  </td></tr>
 </table>
 <p><b>Creates</b></p>
 <ul>
 <li>an <span class="tt">INTERFACE</span> target <span class="tt">&lt;name&gt;_lib</span>, with an alias <span class="tt">&lt;ns&gt;::&lt;name&gt;</span>. The alias is the name to link against, both in the project and in a consumer.</li>
 <li>under the install prefix:<ul>
-<li>directories of <span class="tt">INCLUDE</span>, with files of <span class="tt">DOC</span> and <span class="tt">LIB</span></li>
-<li><span class="tt">&lt;name&gt;-config.cmake</span>, which sets <span class="tt">&lt;NAME&gt;_LIBRARIES</span> to the alias, <span class="tt">&lt;NAME&gt;</span> being the name in uppercase</li>
+<li>the <span class="tt">INCLUDE</span> directories, with the <span class="tt">DOC</span> and <span class="tt">LIB</span> files</li>
+<li><span class="tt">&lt;name&gt;-config.cmake</span>, which sets <span class="tt">&lt;NAME&gt;_LIBRARIES</span> (the name in uppercase) to the alias</li>
 <li><span class="tt">&lt;name&gt;-config-version.cmake</span></li>
 <li><span class="tt">&lt;name&gt;-targets.cmake</span></li>
 </ul>
@@ -255,18 +250,18 @@ copa_setup_install</h1>
 </ul>
 <p><b>Requires</b></p>
 <ul>
-<li>a project version, set by <a class="el" href="#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a> or <span class="tt">project(VERSION)</span>. Without it, the configure fails on the message <span class="tt">No VERSION specified</span>.</li>
-<li>headers under <span class="tt">include/</span> of the project, which is the include directory of the target during a build. If that directory is missing, no error is reported during configure or install.</li>
+<li>a project version, set by <a class="el" href="#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a> or <span class="tt">project(VERSION)</span>. Without it, the configure step fails with the message <span class="tt">No VERSION specified</span>.</li>
+<li>headers under the project's <span class="tt">include/</span> directory, which the target uses as its include directory during a build. If that directory is missing, neither the configure step nor the install reports an error.</li>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li><span class="tt">&lt;name&gt;-config.cmake</span> is generated with <span class="tt">@PACKAGE_INIT@</span> and its <span class="tt">set_and_check</span> helpers, so its paths remain valid if the prefix is moved. Packages with additional requirements, for example <span class="tt">find_dependency</span> calls, should provide another template as <span class="tt">CONFIG</span>, written from a copy of the default template.</li>
-<li>As the target is an <span class="tt">INTERFACE</span> library, a compiled library must add its own <span class="tt">install(TARGETS ...)</span>.</li>
-<li>If <span class="tt">ARCH_INDEPENDENT</span> is <span class="tt">NO</span>, the package is installed next to its binaries, with a version file that checks pointer width. <span class="tt">find_package</span> searches both directories, so the package is found in either case.</li>
+<li><span class="tt">&lt;name&gt;-config.cmake</span> is generated with <span class="tt">@PACKAGE_INIT@</span> and its <span class="tt">set_and_check</span> helpers, so its paths remain valid if the prefix is moved. A package that needs <span class="tt">find_dependency</span> calls passes another template as <span class="tt">CONFIG</span>, started from a copy of the default one.</li>
+<li>The target is an <span class="tt">INTERFACE</span> library, so a compiled library must add an <span class="tt">install(TARGETS ...)</span> call.</li>
+<li>If <span class="tt">ARCH_INDEPENDENT</span> is <span class="tt">NO</span>, the package is installed next to its binaries, with a version file that checks pointer width. <span class="tt">find_package</span> searches both directories.</li>
 <li><span class="tt">DOC</span> files of nested projects, for example dependencies added by CPM, are installed into <span class="tt">share/doc/&lt;PROJECT_NAME&gt;</span>, because <span class="tt">CMAKE_INSTALL_DOCDIR</span> is then inherited from the outer project.</li>
 </ul>
 <p><b>Example</b></p>
-<p>Headers of a library <span class="tt">mylib</span> are installed with its license:</p>
+<p>A library <span class="tt">mylib</span> installs its headers with its license:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_install(</div>
 <div class="line">  LIBRARY mylib</div>
 <div class="line">  FEATURES cxx_std_20</div>
@@ -279,7 +274,7 @@ copa_setup_install</h1>
 <div class="line">cmake -S consumer -B consumer/build -DCMAKE_PREFIX_PATH=/opt/mylib</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_standalone"></a>
 copa_setup_standalone</h1>
-<p><span class="tt">copa_setup_standalone</span> adds a target that flattens a library into a single header. Each <span class="tt">#include</span> of a library header is replaced by the content of that header.</p>
+<p><span class="tt">copa_setup_standalone</span> adds a target that flattens a library into a single header. Each <span class="tt">#include</span> of a library header is replaced by that header's content.</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_standalone(FILE &lt;header&gt; SOURCE &lt;dir&gt; ROOT &lt;subdir&gt;</div>
 <div class="line">                      [TARGET &lt;name&gt;] [OUTPUT &lt;abs-dir&gt; | DESTINATION &lt;rel-dir&gt;] [QUIET])</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
@@ -299,11 +294,11 @@ copa_setup_standalone</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">DESTINATION</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">output directory, relative to the current source directory, to which <span class="tt">ROOT</span> is appended  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">QUIET</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">no status message, with a quiet search for Python  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">QUIET</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">no status message, and a quiet search for Python  </td></tr>
 </table>
 <p><b>Creates</b></p>
 <ul>
-<li>a target that writes <span class="tt">&lt;FILE&gt;</span> into <span class="tt">OUTPUT</span> or <span class="tt">&lt;DESTINATION&gt;/&lt;ROOT&gt;</span>, and writes it again if one of the headers in it changes. The header is removed by <span class="tt">clean</span>.</li>
+<li>a target that writes <span class="tt">&lt;FILE&gt;</span> into <span class="tt">OUTPUT</span> or <span class="tt">&lt;DESTINATION&gt;/&lt;ROOT&gt;</span>, and writes the file again when one of the inlined headers changes. <span class="tt">clean</span> removes the header.</li>
 </ul>
 <p><b>Sets</b></p>
 <ul>
@@ -312,18 +307,18 @@ copa_setup_standalone</h1>
 <p><b>Requires</b></p>
 <ul>
 <li>a Python interpreter, which runs <span class="tt">embed.py</span>. Without Python, the target is not created, and a status message is printed unless <span class="tt">QUIET</span> is given.</li>
-<li><span class="tt">OUTPUT</span> or <span class="tt">DESTINATION</span>. If both are missing, the configure fails.</li>
+<li><span class="tt">OUTPUT</span> or <span class="tt">DESTINATION</span>. If both are missing, the configure step fails.</li>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li>If both are given, <span class="tt">OUTPUT</span> is used. <span class="tt">OUTPUT "${PROJECT_BINARY_DIR}"</span> keeps a generated header out of the source tree, while <span class="tt">DESTINATION standalone</span> writes it into <span class="tt">standalone/&lt;ROOT&gt;</span> of that tree.</li>
-<li>The <a href="https://github.com/jfalcou/copacabana/wiki/Standalone-Workflow">standalone workflow</a> builds the target under its default name.</li>
-<li>An <span class="tt">#include</span> is replaced only if it names a header under <span class="tt">ROOT</span>. Headers of a dependency stay as <span class="tt">#include</span> directives.</li>
-<li>An inlined header appears once. Its <span class="tt">#pragma once</span> is removed, as is an include guard if its macro ends in <span class="tt">_INCLUDED</span>. The guard of <span class="tt">FILE</span> is kept.</li>
-<li>Comments above the first preprocessor line of <span class="tt">FILE</span>, including the license, are kept. All other comments are removed. String and character literals are copied unchanged, including raw strings.</li>
+<li>If both are given, <span class="tt">OUTPUT</span> is used. <span class="tt">OUTPUT "${PROJECT_BINARY_DIR}"</span> keeps a generated header out of the source tree, while <span class="tt">DESTINATION standalone</span> writes it into <span class="tt">standalone/&lt;ROOT&gt;</span> in that tree.</li>
+<li>The <a class="el" href="standalone-workflow.html" title="Standalone workflow">standalone workflow</a> builds the target by its default name, <span class="tt">&lt;project&gt;-standalone</span>.</li>
+<li>An <span class="tt">#include</span> is replaced only if it refers to a header under <span class="tt">ROOT</span>. Headers of a dependency stay as <span class="tt">#include</span> directives.</li>
+<li>An inlined header appears once. Its <span class="tt">#pragma once</span> is removed, as is an include guard if its macro ends in <span class="tt">_INCLUDED</span>. <span class="tt">FILE</span> keeps its guard.</li>
+<li>Comments above the first preprocessor line in <span class="tt">FILE</span>, including the license, are kept. All other comments are removed. String and character literals are copied unchanged, including raw strings.</li>
 </ul>
 <p><b>Example</b></p>
-<p>A target <span class="tt">mylib-standalone</span> flattens <span class="tt">include/mylib/mylib.hpp</span> into <span class="tt">mylib.hpp</span> of the build directory:</p>
+<p>A target <span class="tt">mylib-standalone</span> flattens <span class="tt">include/mylib/mylib.hpp</span> into <span class="tt">mylib.hpp</span> in the build directory:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_standalone(</div>
 <div class="line">  FILE mylib.hpp</div>
 <div class="line">  SOURCE include</div>
@@ -331,7 +326,7 @@ copa_setup_standalone</h1>
 <div class="line">  OUTPUT &quot;${PROJECT_BINARY_DIR}&quot;)</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_cpack"></a>
 copa_setup_cpack</h1>
-<p><span class="tt">copa_setup_cpack</span> configures CPack, so that <span class="tt">cpack</span> can build packages from an install tree.</p>
+<p><span class="tt">copa_setup_cpack</span> configures CPack to build packages from the install tree.</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_cpack([VENDOR &lt;name&gt;] [DESCRIPTION &lt;text&gt;] [MAINTAINER &lt;who&gt;] [LICENSE_FILE &lt;file&gt;]</div>
 <div class="line">                 [DEB_DEPENDENCIES &lt;dep&gt;...] [RPM_DEPENDENCIES &lt;dep&gt;...] [QUIET])</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
@@ -347,9 +342,9 @@ copa_setup_cpack</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">LICENSE_FILE</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">license file  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">DEB_DEPENDENCIES</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">dependencies of a <span class="tt">.deb</span>, in dpkg syntax  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">DEB_DEPENDENCIES</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone"><span class="tt">.deb</span> dependencies, in dpkg syntax  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">RPM_DEPENDENCIES</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">dependencies of an <span class="tt">.rpm</span>, in rpm syntax  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">RPM_DEPENDENCIES</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone"><span class="tt">.rpm</span> dependencies, in rpm syntax  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">QUIET</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">no status message  </td></tr>
 </table>
@@ -378,19 +373,19 @@ copa_setup_cpack</h1>
 </table>
 <p><b>Requires</b></p>
 <ul>
-<li>a project version, set by <a class="el" href="#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a> or <span class="tt">project(VERSION)</span>. Without it, the configure prints no error, and <span class="tt">cpack</span> fails.</li>
+<li>a project version, set by <a class="el" href="#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a> or <span class="tt">project(VERSION)</span>. Without it, the configure step reports no error, and <span class="tt">cpack</span> fails.</li>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li><span class="tt">cpack</span> must be run in a build directory, where it builds a package for each entry of <span class="tt">CPACK_GENERATOR</span>. An <span class="tt">.rpm</span> cannot be built without <span class="tt">rpmbuild</span>.</li>
-<li>A package contains the files that <a class="el" href="#copa_setup_install" title="copa_setup_install"><span class="tt">copa_setup_install</span></a> installs. A file left out of the install is missing from every package.</li>
+<li>Run <span class="tt">cpack</span> in the build directory. It builds one package per entry of <span class="tt">CPACK_GENERATOR</span>, and an <span class="tt">.rpm</span> needs <span class="tt">rpmbuild</span>.</li>
+<li>A package contains exactly the files that <a class="el" href="#copa_setup_install" title="copa_setup_install"><span class="tt">copa_setup_install</span></a> installs.</li>
 <li>Dependencies are passed to dpkg or rpm as written: <span class="tt">libc6 (&gt;= 2.28)</span> for dpkg, <span class="tt">glibc &gt;= 2.28</span> for rpm.</li>
-<li>CPack is included by this function after its variables are set, so projects should not include CPack again. Other <span class="tt">CPACK_</span> variables, for example <span class="tt">CPACK_PACKAGE_HOMEPAGE_URL</span>, can be set before the call.</li>
-<li>If <span class="tt">CPACK_GENERATOR</span> is set before the call, its value is replaced. Other generators can be selected by <span class="tt">cpack -G</span>.</li>
+<li>This function includes CPack after setting its variables, so a project should not include CPack again. Other <span class="tt">CPACK_</span> variables, for example <span class="tt">CPACK_PACKAGE_HOMEPAGE_URL</span>, can be set before the call.</li>
+<li>The call replaces an earlier value of <span class="tt">CPACK_GENERATOR</span>. Select other generators with <span class="tt">cpack -G</span>.</li>
 <li>A <span class="tt">.deb</span> has the architecture of the machine that builds it, even for a header-only library, unless <span class="tt">CPACK_DEBIAN_PACKAGE_ARCHITECTURE</span> is set to <span class="tt">all</span> before the call.</li>
 </ul>
 <p><b>Example</b></p>
-<p>Packages of <span class="tt">mylib</span> have a vendor, a license, and a dependency on the C library:</p>
+<p>The <span class="tt">mylib</span> packages have a vendor, a license, and a dependency on the C library:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_cpack(</div>
 <div class="line">  VENDOR &quot;MYLIB Project Contributors&quot;</div>
 <div class="line">  DESCRIPTION &quot;A header-only C++ library&quot;</div>

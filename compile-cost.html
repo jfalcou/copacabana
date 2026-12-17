@@ -125,70 +125,70 @@ $(function(){initNavTree('compile-cost.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2compile-cost"></a></p>
-<p><span class="tt">copa_setup_compile_cost</span> measures what each translation unit costs to compile. <span class="tt">copa_setup_time_trace</span> measures where that cost goes.</p>
-<p>Both add a Clang flag to an <span class="tt">INTERFACE</span> target, given as their first argument (every target linking against that interface target is measured, and no other).</p>
+<p><span class="tt">copa_setup_compile_cost</span> measures peak memory and CPU time per translation unit. <span class="tt">copa_setup_time_trace</span> breaks the compile time of a unit down by header, template, and function.</p>
+<p>Both add a Clang flag to the <span class="tt">INTERFACE</span> target given as their first argument (only the targets that link against it are measured).</p>
 <p>If the compiler is not Clang, both stop the configure step (GCC provides neither <span class="tt">-fproc-stat-report</span> nor <span class="tt">-ftime-trace</span>).</p>
 <p><span class="tt">copa_setup_heavy_pool</span> restricts the heaviest measured units to a Ninja pool.</p>
 <h1 class="doxsection"><a class="anchor" id="copa_setup_compile_cost"></a>
 copa_setup_compile_cost</h1>
-<p><span class="tt">copa_setup_compile_cost</span> records the peak memory and the CPU time of each compilation and each link of the measured units, and adds the targets that measure and report.</p>
+<p><span class="tt">copa_setup_compile_cost</span> records peak memory and CPU time for each compilation and link of the measured units, and adds targets that run the measurement and write a report.</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_compile_cost( &lt;target&gt; [PREFIX &lt;name&gt;] [DEPENDS &lt;target&gt;] [BASELINE &lt;csv&gt;] [EXCLUDE &lt;regex&gt;] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Effect  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">&lt;target&gt;</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">interface target to which the flag is added  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">&lt;target&gt;</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">interface target that receives the flag  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">PREFIX</span>  </td><td class="markdownTableBodyNone">the project name in lowercase  </td><td class="markdownTableBodyNone">prefix of the generated targets, also used by the default of <span class="tt">DEPENDS</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">PREFIX</span>  </td><td class="markdownTableBodyNone">project name in lowercase  </td><td class="markdownTableBodyNone">prefix of the generated targets, also used in the default <span class="tt">DEPENDS</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">DEPENDS</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;prefix&gt;-test</span>  </td><td class="markdownTableBodyNone">the target that builds the units to measure  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">DEPENDS</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;prefix&gt;-test</span>  </td><td class="markdownTableBodyNone">target that builds the units to measure  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">BASELINE</span>  </td><td class="markdownTableBodyNone"><span class="tt">COPA_COMPILE_COST_BASELINE</span>, else none  </td><td class="markdownTableBodyNone">an earlier CSV, for a delta column  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">BASELINE</span>  </td><td class="markdownTableBodyNone"><span class="tt">COPA_COMPILE_COST_BASELINE</span>, else none  </td><td class="markdownTableBodyNone">earlier CSV, for a delta column  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">EXCLUDE</span>  </td><td class="markdownTableBodyNone"><span class="tt">COPA_COMPILE_COST_EXCLUDE</span>, else none  </td><td class="markdownTableBodyNone">regular expression on the names of the direct dependencies of <span class="tt">DEPENDS</span>, for those left out of the measurement  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">EXCLUDE</span>  </td><td class="markdownTableBodyNone"><span class="tt">COPA_COMPILE_COST_EXCLUDE</span>, else none  </td><td class="markdownTableBodyNone">regular expression matching the direct dependencies of <span class="tt">DEPENDS</span> to leave out of the measurement  </td></tr>
 </table>
 <p><b>Creates</b></p>
 <ul>
 <li><span class="tt">&lt;prefix&gt;-compile-cost</span>, which deletes the CSV, cleans the build tree, then rebuilds <span class="tt">DEPENDS</span> (<span class="tt">--clean-first</span>)</li>
-<li><span class="tt">&lt;prefix&gt;-compile-cost-report</span>, which runs <span class="tt">&lt;prefix&gt;-compile-cost</span>, then writes three files to <span class="tt">compile-cost/</span> under the build tree:<ul>
-<li><span class="tt">summary.md</span>, written for a job summary</li>
+<li><span class="tt">&lt;prefix&gt;-compile-cost-report</span>, which runs <span class="tt">&lt;prefix&gt;-compile-cost</span> and then writes three files to <span class="tt">compile-cost/</span> in the build tree:<ul>
+<li><span class="tt">summary.md</span>, for a job summary</li>
 <li><span class="tt">&lt;prefix&gt;-compile-cost.md</span>, a table of every unit</li>
-<li><span class="tt">&lt;prefix&gt;-compile-cost.json</span>, the totals and the figures of each module, for a series of measurements</li>
+<li><span class="tt">&lt;prefix&gt;-compile-cost.json</span>, totals and per-module figures, for a series of measurements</li>
 </ul>
 </li>
-<li>with <span class="tt">EXCLUDE</span>, <span class="tt">&lt;prefix&gt;-compile-cost-units</span>, which builds the units of <span class="tt">DEPENDS</span> that the expression does not match, and which the measurement rebuilds in place of <span class="tt">DEPENDS</span></li>
+<li>with <span class="tt">EXCLUDE</span>, <span class="tt">&lt;prefix&gt;-compile-cost-units</span>, which builds the units of <span class="tt">DEPENDS</span> that the expression does not match. The measurement rebuilds it instead of <span class="tt">DEPENDS</span>.</li>
 </ul>
 <p><b>Sets</b></p>
 <ul>
-<li><span class="tt">-fproc-stat-report=&lt;build&gt;/compile-cost/&lt;prefix&gt;-compile-cost.csv</span> as an <span class="tt">INTERFACE</span> compile option, and the same as an <span class="tt">INTERFACE</span> link option (<span class="tt">&lt;build&gt;</span> is the binary directory of the project)</li>
+<li><span class="tt">-fproc-stat-report=&lt;build&gt;/compile-cost/&lt;prefix&gt;-compile-cost.csv</span> as an <span class="tt">INTERFACE</span> compile option and as an <span class="tt">INTERFACE</span> link option, where <span class="tt">&lt;build&gt;</span> is the binary directory of the project</li>
 </ul>
 <p><b>Requires</b></p>
 <ul>
-<li>the target <span class="tt">DEPENDS</span>, which the unit functions create under its default name</li>
-<li><span class="tt">python3</span>, which writes the report</li>
+<li>the <span class="tt">DEPENDS</span> target, which the unit functions create as <span class="tt">&lt;prefix&gt;-test</span></li>
+<li><span class="tt">python3</span>, to write the report</li>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li>Clang appends a line for each compiler process: its wall time, CPU time, and peak resident memory.</li>
-<li>The figures are per process, so they are independent of <span class="tt">-j</span>. Recording them has no measurable cost.</li>
-<li>The flag also records the linker, under its own name in the first column. Such a line is the measure of an executable rather than of a unit.</li>
+<li>Clang appends one line per compiler process: its wall time, CPU time, and peak resident memory.</li>
+<li>Figures are per process, so they do not depend on <span class="tt">-j</span>. Recording them has no measurable cost.</li>
+<li>The flag also records each link, with the linker's name in the first column. These lines measure executables, not units.</li>
 <li>The report leaves executables out of the unit count and the totals, and lists them in a separate table.</li>
-<li>The measurement rebuilds what it measures. Clang appends to the CSV, so an earlier line would be added to the new ones, and an up-to-date unit would write no line.</li>
-<li>The rebuild runs with the parallelism of <span class="tt">CMAKE_BUILD_PARALLEL_LEVEL</span>, as any <span class="tt">cmake --build</span> does.</li>
-<li>Peak memory is never summed, since the peaks belong to processes that do not run simultaneously. The report lists the heaviest unit, the median, and the ninth decile instead (the peak exceeded by a tenth of the units).</li>
-<li>CPU time is summed, as compiling two units costs the sum of the two.</li>
+<li>The measurement rebuilds every unit it measures. Clang appends to the CSV, so earlier lines would add to the new ones, and an up-to-date unit would write no line.</li>
+<li>The rebuild runs with the parallelism of <span class="tt">CMAKE_BUILD_PARALLEL_LEVEL</span>.</li>
+<li>Peak memory is never summed, since peaks belong to processes that do not run simultaneously. The report lists the heaviest unit, the median, and the ninth decile instead (the peak exceeded by a tenth of the units).</li>
+<li>CPU time is summed.</li>
 <li>The delta flags a unit whose peak grew by more than 5 % and 16 MiB.</li>
-<li>Across two runs of identical code in a hosted runner, peak memory is reproducible to the MiB, while CPU time varies by a fifth. A memory delta is a signal, and a time delta of that order is noise.</li>
-<li>If <span class="tt">EXCLUDE</span> or <span class="tt">COPA_COMPILE_COST_EXCLUDE</span> is set, the call must follow the declaration of the units, since a unit added to <span class="tt">DEPENDS</span> afterward is not measured. If no unit is declared before the call, or if the expression matches every unit, the configure step fails.</li>
-<li>If another aggregate is a dependency of <span class="tt">DEPENDS</span>, <span class="tt">EXCLUDE</span> can leave it out as a whole, and cannot select its units.</li>
-<li>The <a href="https://github.com/jfalcou/copacabana/wiki/Compile-Cost-Workflow">compile cost workflow</a> sets <span class="tt">COPA_COMPILE_COST_BASELINE</span> to its downloaded reference, and <span class="tt">COPA_COMPILE_COST_EXCLUDE</span> to its input <span class="tt">exclude</span>.</li>
-<li><a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> publishes <span class="tt">compile-cost.html</span> beside the documentation, a reader for the CSV attached to a run.</li>
-<li>If a measurement (and optionally a baseline) is dropped into <span class="tt">compile-cost.html</span>, the page displays the distribution, the modules, the links, and every unit. Each chart can be saved as a PNG. The file is processed in the browser, and is never transmitted.</li>
-<li>If the project declares its GitHub repository through <a class="el" href="packaging-and-install.html#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a>, the page also draws the series of measurements stored in the branch <span class="tt">ct-measures</span>.</li>
+<li>Across two runs of identical code on a hosted runner, peak memory matches to the MiB and CPU time varies by a fifth, so a time delta of that order is noise.</li>
+<li>If <span class="tt">EXCLUDE</span> or <span class="tt">COPA_COMPILE_COST_EXCLUDE</span> is set, the call must come after the units are declared: a unit added to <span class="tt">DEPENDS</span> afterward is not measured. The configure step fails if no unit is declared before the call or if the expression matches every unit.</li>
+<li>If another aggregate target is a dependency of <span class="tt">DEPENDS</span>, <span class="tt">EXCLUDE</span> leaves it out as a whole. Its units cannot be excluded separately.</li>
+<li>The <a class="el" href="compile-cost-workflow.html" title="Compile cost workflow">compile cost workflow</a> sets <span class="tt">COPA_COMPILE_COST_BASELINE</span> to its downloaded reference and <span class="tt">COPA_COMPILE_COST_EXCLUDE</span> to its <span class="tt">exclude</span> input.</li>
+<li><a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> writes <span class="tt">compile-cost.html</span> beside the documentation. The page displays the CSV attached to a run.</li>
+<li>Drop a measurement, and optionally a baseline, onto <span class="tt">compile-cost.html</span> to see the distribution, modules, link steps, and every unit. Each chart can be saved as a PNG. The browser reads the file and uploads nothing.</li>
+<li>If the project declares its GitHub repository with <a class="el" href="packaging-and-install.html#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a>, the page also draws the measurement series stored on the <span class="tt">ct-measures</span> branch.</li>
 </ul>
 <p><b>Example</b></p>
-<p>The measurement is enabled by an option of the project. It leaves out the units of the directory <span class="tt">doc/</span>, whose names start with <span class="tt">doc.</span>:</p>
+<p>The measurement is enabled by a project option, and leaves out the <span class="tt">doc/</span> units, whose target names start with <span class="tt">doc.</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">add_library(mylib_tests INTERFACE)</div>
 <div class="line">target_link_libraries(mylib_tests INTERFACE mylib::mylib)</div>
 <div class="line"> </div>
@@ -203,24 +203,24 @@ copa_setup_compile_cost</h1>
 <div class="line">cat build/compile-cost/summary.md</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_time_trace"></a>
 copa_setup_time_trace</h1>
-<p><span class="tt">copa_setup_time_trace</span> breaks the compile time of each unit down by phase, template, and function. The results are ranked across the build.</p>
+<p><span class="tt">copa_setup_time_trace</span> breaks down the compile time of each unit by phase, template, and function, and ranks the results across the build.</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_time_trace( &lt;target&gt; [PREFIX &lt;name&gt;] [DEPENDS &lt;target&gt;] [SCAN &lt;dir&gt;] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Effect  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">&lt;target&gt;</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">interface target to which the flag is added  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">&lt;target&gt;</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">interface target that receives the flag  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">PREFIX</span>  </td><td class="markdownTableBodyNone">the project name in lowercase  </td><td class="markdownTableBodyNone">prefix of the generated target, also used by the default of <span class="tt">DEPENDS</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">PREFIX</span>  </td><td class="markdownTableBodyNone">project name in lowercase  </td><td class="markdownTableBodyNone">prefix of the generated target, also used in the default <span class="tt">DEPENDS</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">DEPENDS</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;prefix&gt;-test</span>  </td><td class="markdownTableBodyNone">the target that builds the units to trace  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">DEPENDS</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;prefix&gt;-test</span>  </td><td class="markdownTableBodyNone">target that builds the units to trace  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">SCAN</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;build&gt;/test</span>  </td><td class="markdownTableBodyNone">the tree the traces are collected from  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">SCAN</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;build&gt;/test</span>  </td><td class="markdownTableBodyNone">tree the traces are collected from  </td></tr>
 </table>
 <p><b>Creates</b></p>
 <ul>
-<li><span class="tt">&lt;prefix&gt;-time-trace</span>, which deletes the traces and the object files of an earlier build under <span class="tt">SCAN</span>, rebuilds <span class="tt">DEPENDS</span>, collects the traces into <span class="tt">time-trace/capture.bin</span> under the build tree, and prints the ranking of ClangBuildAnalyzer</li>
+<li><span class="tt">&lt;prefix&gt;-time-trace</span>, which deletes traces and object files left by an earlier build under <span class="tt">SCAN</span>, rebuilds <span class="tt">DEPENDS</span>, collects traces into <span class="tt">time-trace/capture.bin</span> in the build tree, and prints the ClangBuildAnalyzer ranking</li>
 </ul>
 <p><b>Sets</b></p>
 <ul>
@@ -228,58 +228,57 @@ copa_setup_time_trace</h1>
 </ul>
 <p><b>Requires</b></p>
 <ul>
-<li>the target <span class="tt">DEPENDS</span>, which the unit functions create under its default name</li>
-<li><a href="https://github.com/aras-p/ClangBuildAnalyzer">ClangBuildAnalyzer</a>, found in the <span class="tt">PATH</span> if it is installed, built from source at 1.6.0 otherwise</li>
+<li>the <span class="tt">DEPENDS</span> target, which the unit functions create as <span class="tt">&lt;prefix&gt;-test</span></li>
+<li><a href="https://github.com/aras-p/ClangBuildAnalyzer">ClangBuildAnalyzer</a>, found in <span class="tt">PATH</span> if installed, or else built from source at 1.6.0</li>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li>The time trace measures what the compile cost does not: the headers, templates, and functions that consume the time inside a unit.</li>
-<li>Tracing slows the compilation and writes about a megabyte for each unit, so no reusable workflow of <b>COPACABANA</b> runs the time trace.</li>
-<li>The default <span class="tt">SCAN</span> is the test tree rather than the whole build directory. ClangBuildAnalyzer built from source puts its own sources under <span class="tt">_deps</span>, including about thirty JSON fixtures that the aggregation would count as traces.</li>
-<li>The object files are deleted with the traces, since a trace is written only when its unit compiles.</li>
-<li>The cleanup is a step of the target rather than a separate target, because no custom target can be ordered before the build of another. A tree where half of the traces come from an earlier build would aggregate two states.</li>
+<li>Tracing slows compilation and writes about a megabyte per unit, so no <b>COPACABANA</b> reusable workflow runs the time trace.</li>
+<li>The default <span class="tt">SCAN</span> is the test tree, not the build directory, because ClangBuildAnalyzer built from source puts its sources under <span class="tt">_deps</span>, with about thirty JSON fixtures that the aggregation would count as traces.</li>
+<li>Object files are deleted along with traces, since a trace is written only when its unit compiles.</li>
+<li>The cleanup is a step of the target, because CMake cannot order a custom target before another target's build. Without it, traces of an earlier build would mix with the new ones.</li>
 </ul>
 <p><b>Example</b></p>
-<p>The ranking of the units that link against <span class="tt">mylib_tests</span> is printed by one target:</p>
+<p>One target prints the ranking of the units that link against <span class="tt">mylib_tests</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_time_trace(mylib_tests)</div>
 </div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake --build build --target mylib-time-trace</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_heavy_pool"></a>
 copa_setup_heavy_pool</h1>
-<p><span class="tt">copa_setup_heavy_pool</span> puts the heaviest units of a measurement in a Ninja pool. A build compiles no more of them at once than the depth of the pool, which is the value of the cache variable <span class="tt">&lt;PROJECT&gt;_HEAVY_POOL</span>. By default, the depth is <span class="tt">0</span>, and no pool is declared.</p>
+<p><span class="tt">copa_setup_heavy_pool</span> puts the heaviest units of a measurement in a Ninja pool. Ninja compiles at most <span class="tt">&lt;PROJECT&gt;_HEAVY_POOL</span> of them in parallel. That cache variable is the pool depth. Its default, <span class="tt">0</span>, declares no pool.</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_heavy_pool( LIST &lt;file&gt; [POOL &lt;name&gt;] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Effect  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">LIST</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">file of the targets to hold back, one per line, a line that opens on <span class="tt">#</span> being a comment  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">LIST</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">file of the targets to hold back, one per line, where a line that starts with <span class="tt">#</span> is a comment  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">POOL</span>  </td><td class="markdownTableBodyNone"><span class="tt">heavy</span>  </td><td class="markdownTableBodyNone">name of the Ninja pool  </td></tr>
 </table>
 <p><b>Sets</b></p>
 <ul>
-<li><span class="tt">&lt;PROJECT&gt;_HEAVY_POOL</span>, if it is not set already</li>
-<li>if the depth is not <span class="tt">0</span>, the <span class="tt">JOB_POOLS</span> global property, and <span class="tt">JOB_POOL_COMPILE</span> on each target of the list</li>
+<li><span class="tt">&lt;PROJECT&gt;_HEAVY_POOL</span>, if it is not already set</li>
+<li>if the depth is not <span class="tt">0</span>, the <span class="tt">JOB_POOLS</span> global property, and <span class="tt">JOB_POOL_COMPILE</span> on each listed target</li>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li><p class="startli"><span class="tt">compile_cost.py</span>, in <span class="tt">copacabana/cmake/asset/</span>, writes the list. Its input is the CSV of a measurement by <span class="tt">copa_setup_compile_cost</span>, and its output is every target with a unit peaking at 1.5 GiB or more. The option <span class="tt">--heavy-gib</span> changes the threshold. If CPM fetched <b>COPACABANA</b> into the build tree, the command is:</p>
+<li><p class="startli"><span class="tt">copacabana/cmake/asset/compile_cost.py</span> writes the list. It reads the CSV of a <span class="tt">copa_setup_compile_cost</span> measurement and writes every target with a unit peaking at 1.5 GiB or more. The <span class="tt">--heavy-gib</span> option changes the threshold. If CPM fetched <b>COPACABANA</b> into the build tree, the command is:</p>
 <div data-language="sh"></div><div class="fragment"><div class="line">python3 build/_deps/copacabana-src/copacabana/cmake/asset/compile_cost.py \</div>
 <div class="line">        build/compile-cost/mylib-compile-cost.csv --heavy cmake/heavy-units.txt</div>
 </div><!-- fragment --></li>
-<li><p class="startli">The file contains a comment line, then a target name per line:</p>
+<li><p class="startli">The file contains a comment line, then one target name per line:</p>
 <div class="fragment"><div class="line"># Targets peaking at 1.5 GiB or more, written by compile_cost.py --heavy</div>
 <div class="line">unit.algorithm.sort.exe</div>
 <div class="line">unit.algorithm.transform.exe</div>
 </div><!-- fragment --></li>
-<li>The depth depends on the machine, so the job sets the variable: <span class="tt">3</span> for a runner whose memory accommodates three such units simultaneously.</li>
-<li>The call can be placed anywhere in the project. The pool is applied to the targets at the end of the top directory of the project, after their declaration by the test directory.</li>
-<li>The file is read only if the depth is not <span class="tt">0</span>. The configure step then fails if the file is missing.</li>
+<li>The depth depends on the machine, so the CI job sets it, for example to <span class="tt">3</span> on a runner with enough memory for three heavy units in parallel.</li>
+<li>The call can appear anywhere in the project. It assigns the pool to the listed targets at the end of the top-level directory, after the test directory declares them.</li>
+<li>The file is read only if the depth is not <span class="tt">0</span>, and the configure step then fails if the file is missing.</li>
 <li>A listed target that the configure step never declares is skipped.</li>
-<li>Job pools apply to the Ninja generators alone.</li>
+<li>Job pools apply only to the Ninja generators.</li>
 </ul>
 <p><b>Example</b></p>
-<p>The units of a list are compiled three at a time at most:</p>
+<p>No more than three listed units are compiled simultaneously:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_heavy_pool(LIST ${PROJECT_SOURCE_DIR}/cmake/heavy-units.txt)</div>
 </div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja -DMYLIB_HEAVY_POOL=3</div>
 </div><!-- fragment --> </div></div><!-- contents -->

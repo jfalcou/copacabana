@@ -1,5 +1,30 @@
 var searchData=
 [
   ['package_20tools_0',['Common CMake Package Tools',['../index.html',1,'']]],
-  ['packaging_20and_20install_1',['Packaging and install',['../packaging-and-install.html',1,'']]]
+  ['packages_1',['Packages',['../project-anatomy.html#autotoc_md136',1,'']]],
+  ['packaging_20and_20install_2',['Packaging and install',['../packaging-and-install.html',1,'']]],
+  ['page_3',['Half a comment missing from the page',['../troubleshooting.html#autotoc_md189',1,'']]],
+  ['page_20content_4',['Page content',['../doxyfile.html#autotoc_md99',1,'']]],
+  ['pages_5',['Pages',['../starting-a-project.html#autotoc_md173',1,'']]],
+  ['pages_6',['No GitHub corner on the pages',['../troubleshooting.html#autotoc_md187',1,'']]],
+  ['parameters_7',['Parameters',['../architectures-workflow.html#autotoc_md0',1,'Parameters'],['../ci-cycle-action.html#autotoc_md66',1,'Parameters'],['../compile-cost-workflow.html#autotoc_md71',1,'Parameters'],['../composite-actions.html#autotoc_md81',1,'Parameters'],['../coverage-workflow.html#autotoc_md86',1,'Parameters'],['../documentation-workflow.html#autotoc_md91',1,'Parameters'],['../image-action.html#autotoc_md102',1,'Parameters'],['../integration-workflow.html#autotoc_md109',1,'Parameters'],['../matrix-workflow.html#autotoc_md114',1,'Parameters'],['../precommit-workflow.html#autotoc_md124',1,'Parameters'],['../reusable-workflows.html#autotoc_md138',1,'Parameters'],['../sanitizers-workflow.html#autotoc_md145',1,'Parameters'],['../sonar-workflow.html#autotoc_md150',1,'Parameters'],['../standalone-workflow.html#autotoc_md154',1,'Parameters']]],
+  ['permissions_8',['Permissions',['../reusable-workflows.html#autotoc_md140',1,'']]],
+  ['pins_9',['Pins',['../reusable-workflows.html#autotoc_md141',1,'Pins'],['../starting-a-project.html#autotoc_md164',1,'Pins']]],
+  ['pins_10',['New pins',['../starting-a-project.html#autotoc_md176',1,'']]],
+  ['pins_20on_20two_20commits_11',['COPACABANA pins on two commits',['../troubleshooting.html#autotoc_md178',1,'']]],
+  ['pip_12',['&lt;span class=&quot;tt&quot;&gt;pip: not found&lt;/span&gt;, &lt;span class=&quot;tt&quot;&gt;python3: No module named pip&lt;/span&gt;',['../troubleshooting.html#autotoc_md179',1,'']]],
+  ['pip_3a_20not_20found_20python3_3a_20no_20module_20named_20pip_13',['&lt;span class=&quot;tt&quot;&gt;pip: not found&lt;/span&gt;, &lt;span class=&quot;tt&quot;&gt;python3: No module named pip&lt;/span&gt;',['../troubleshooting.html#autotoc_md179',1,'']]],
+  ['pointing_20to_20the_20wrong_20code_14',['Godbolt button pointing to the wrong code',['../troubleshooting.html#autotoc_md190',1,'']]],
+  ['pre_20commit_20workflow_15',['Pre-commit workflow',['../precommit-workflow.html',1,'']]],
+  ['preconditions_16',['Preconditions',['../architectures-workflow.html#autotoc_md4',1,'Preconditions'],['../ci-cycle-action.html#autotoc_md68',1,'Preconditions'],['../compile-cost-workflow.html#autotoc_md78',1,'Preconditions'],['../composite-actions.html#autotoc_md84',1,'Preconditions'],['../coverage-workflow.html#autotoc_md88',1,'Preconditions'],['../documentation-workflow.html#autotoc_md92',1,'Preconditions'],['../image-action.html#autotoc_md104',1,'Preconditions'],['../integration-workflow.html#autotoc_md111',1,'Preconditions'],['../matrix-workflow.html#autotoc_md121',1,'Preconditions'],['../precommit-workflow.html#autotoc_md126',1,'Preconditions'],['../sanitizers-workflow.html#autotoc_md147',1,'Preconditions'],['../sonar-workflow.html#autotoc_md151',1,'Preconditions'],['../standalone-workflow.html#autotoc_md156',1,'Preconditions']]],
+  ['prerequisites_17',['Prerequisites',['../starting-a-project.html#autotoc_md159',1,'']]],
+  ['presets_18',['Presets',['../presets.html',1,'Presets'],['../starting-a-project.html#autotoc_md163',1,'Presets']]],
+  ['presets_19',['Workflow presets',['../presets.html#autotoc_md129',1,'']]],
+  ['presets_20of_20a_20new_20project_20',['Presets of a new project',['../presets.html#autotoc_md131',1,'']]],
+  ['project_21',['project',['../project-anatomy.html',1,'Anatomy of a project'],['../starting-a-project.html#autotoc_md168',1,'Continuous integration of a GitHub project'],['../starting-a-project.html#autotoc_md167',1,'Files of a new project'],['../presets.html#autotoc_md131',1,'Presets of a new project'],['../starting-a-project.html',1,'Starting a project']]],
+  ['project_20values_22',['Project values',['../doxyfile.html#autotoc_md97',1,'']]],
+  ['pull_20request_20that_20cannot_20be_20merged_23',['Green pull request that cannot be merged',['../troubleshooting.html#troubleshooting-ruleset',1,'']]],
+  ['pull_20requests_24',['Pull requests',['../starting-a-project.html#autotoc_md172',1,'']]],
+  ['push_25',['First push',['../starting-a-project.html#autotoc_md171',1,'']]],
+  ['python3_3a_20no_20module_20named_20pip_26',['&lt;span class=&quot;tt&quot;&gt;pip: not found&lt;/span&gt;, &lt;span class=&quot;tt&quot;&gt;python3: No module named pip&lt;/span&gt;',['../troubleshooting.html#autotoc_md179',1,'']]]
 ];

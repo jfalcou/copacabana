@@ -24,6 +24,12 @@
 */
 var menudata={children:[
 {text:"Main Page",url:"index.html"},
+{text:"Guides",url:"starting-a-project.html",children:[
+{text:"Starting a project",url:"starting-a-project.html"},
+{text:"Anatomy of a project",url:"project-anatomy.html"},
+{text:"Doxyfile",url:"doxyfile.html"},
+{text:"Cards and unfurling",url:"cards-and-unfurling.html"},
+{text:"Troubleshooting",url:"troubleshooting.html"}]},
 {text:"CMake functions",url:"cmake-functions.html",children:[
 {text:"Packaging and install",url:"packaging-and-install.html",children:[
 {text:"copa_project_version",url:"packaging-and-install.html#copa_project_version"},
@@ -50,7 +56,19 @@ var menudata={children:[
 {text:"copa_setup_doxygen",url:"documentation-and-tooling.html#copa_setup_doxygen"},
 {text:"copa_setup_pch",url:"documentation-and-tooling.html#copa_setup_pch"},
 {text:"copa_setup_precommit_hooks",url:"documentation-and-tooling.html#copa_setup_precommit_hooks"}]}]},
-{text:"Reusable workflows",url:"documentation-workflow.html",children:[
+{text:"Reusable workflows",url:"reusable-workflows.html",children:[
+{text:"Architectures",url:"architectures-workflow.html"},
+{text:"Compile cost",url:"compile-cost-workflow.html"},
+{text:"Coverage",url:"coverage-workflow.html"},
 {text:"Documentation",url:"documentation-workflow.html"},
-{text:"Sonar",url:"sonar-workflow.html"}]},
+{text:"Integration",url:"integration-workflow.html"},
+{text:"Matrix",url:"matrix-workflow.html"},
+{text:"Pre-commit",url:"precommit-workflow.html"},
+{text:"Sanitizers",url:"sanitizers-workflow.html"},
+{text:"Sonar",url:"sonar-workflow.html"},
+{text:"Standalone",url:"standalone-workflow.html"},
+{text:"Presets",url:"presets.html"}]},
+{text:"Composite actions",url:"composite-actions.html",children:[
+{text:"CI cycle",url:"ci-cycle-action.html"},
+{text:"Image",url:"image-action.html"}]},
 {text:"Change log",url:"changelog.html"}]}

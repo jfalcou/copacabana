@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['lá_0',['Version 8 - Ho-Ba-La-Lá',['../changelog.html#autotoc_md16',1,'']]],
-  ['la_20lá_1',['Version 8 - Ho-Ba-La-Lá',['../changelog.html#autotoc_md16',1,'']]],
-  ['log_2',['Change Log',['../changelog.html',1,'']]]
+  ['lá_0',['Version 8 - Ho-Ba-La-Lá',['../changelog.html#autotoc_md27',1,'']]],
+  ['la_20lá_1',['Version 8 - Ho-Ba-La-Lá',['../changelog.html#autotoc_md27',1,'']]],
+  ['line_20was_20measured_2',['Coverage job failing on &lt;span class=&quot;tt&quot;&gt;No line was measured.&lt;/span&gt;',['../troubleshooting.html#autotoc_md183',1,'']]],
+  ['log_3',['Change Log',['../changelog.html',1,'']]]
 ];

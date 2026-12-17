@@ -125,7 +125,7 @@ $(function(){initNavTree('documentation-and-tooling.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2documentation-and-tooling"></a></p>
-<p>Three functions of <b>COPACABANA</b> add a Doxygen site, a precompiled header for test units, and a target that installs git hooks.</p>
+<p><span class="tt">copa_setup_doxygen</span>, <span class="tt">copa_setup_pch</span>, and <span class="tt">copa_setup_precommit_hooks</span> add a Doxygen site, a precompiled header for the test units, and a target that installs the git hooks.</p>
 <h1 class="doxsection"><a class="anchor" id="copa_setup_doxygen"></a>
 copa_setup_doxygen</h1>
 <p><span class="tt">copa_setup_doxygen</span> adds a target that builds a Doxygen site, styled by <a href="https://github.com/jothepro/doxygen-awesome-css">doxygen-awesome-css</a>.</p>
@@ -140,27 +140,27 @@ copa_setup_doxygen</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Name  </th><th class="markdownTableHeadNone">Default  </th><th class="markdownTableHeadNone">Effect  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">SOURCE</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;source&gt;/doc</span>  </td><td class="markdownTableBodyNone">directory of the <span class="tt">Doxyfile</span>, in which Doxygen runs  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">SOURCE</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;source&gt;/doc</span>  </td><td class="markdownTableBodyNone">directory of the <span class="tt">Doxyfile</span>, where Doxygen runs  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">DESTINATION</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;build&gt;/docs</span>  </td><td class="markdownTableBodyNone">directory of the generated pages  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">DESTINATION</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;build&gt;/docs</span>  </td><td class="markdownTableBodyNone">directory for the generated pages  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">TARGET</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;project&gt;-doxygen</span>  </td><td class="markdownTableBodyNone">name of the target  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">TARGET</span>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;project&gt;-doxygen</span>  </td><td class="markdownTableBodyNone">target name  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">TAGFILES</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">other Doxygen sites to link to, each given as <span class="tt">&lt;name&gt;=&lt;url&gt;</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">GODBOLT_LIBRARIES</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">libraries loaded by Compiler Explorer, at <span class="tt">trunk</span> unless a version follows an <span class="tt">@</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">GODBOLT_COMPILER</span>  </td><td class="markdownTableBodyNone"><span class="tt">clang1600</span>  </td><td class="markdownTableBodyNone">Compiler Explorer identifier of a compiler  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">GODBOLT_COMPILER</span>  </td><td class="markdownTableBodyNone"><span class="tt">clang1600</span>  </td><td class="markdownTableBodyNone">Compiler Explorer identifier of the compiler  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">GODBOLT_OPTIONS</span>  </td><td class="markdownTableBodyNone"><span class="tt">-O3 -std=c++20 -DNDEBUG</span>  </td><td class="markdownTableBodyNone">options passed to that compiler  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">COLOR_HUE</span>  </td><td class="markdownTableBodyNone"><span class="tt">220</span>  </td><td class="markdownTableBodyNone">hue of the theme, in degrees  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">COLOR_HUE</span>  </td><td class="markdownTableBodyNone"><span class="tt">220</span>  </td><td class="markdownTableBodyNone">theme hue, in degrees  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">COLOR_SATURATION</span>  </td><td class="markdownTableBodyNone"><span class="tt">39</span>  </td><td class="markdownTableBodyNone">saturation of the theme, as a percentage  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">COLOR_SATURATION</span>  </td><td class="markdownTableBodyNone"><span class="tt">39</span>  </td><td class="markdownTableBodyNone">theme saturation, as a percentage  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">COLOR_LIGHTNESS</span>  </td><td class="markdownTableBodyNone"><span class="tt">45</span>  </td><td class="markdownTableBodyNone">lightness of the theme, as a percentage  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">COLOR_LIGHTNESS</span>  </td><td class="markdownTableBodyNone"><span class="tt">45</span>  </td><td class="markdownTableBodyNone">theme lightness, as a percentage  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">COLOR_GAMMA</span>  </td><td class="markdownTableBodyNone"><span class="tt">80</span>  </td><td class="markdownTableBodyNone"><span class="tt">HTML_COLORSTYLE_GAMMA</span> of Doxygen  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">COLOR_GAMMA</span>  </td><td class="markdownTableBodyNone"><span class="tt">80</span>  </td><td class="markdownTableBodyNone">Doxygen's <span class="tt">HTML_COLORSTYLE_GAMMA</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">QUIET</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">no status message  </td></tr>
 </table>
@@ -169,7 +169,7 @@ copa_setup_doxygen</h1>
 <li>the target, which runs Doxygen on <span class="tt">&lt;SOURCE&gt;/Doxyfile</span></li>
 <li>in <span class="tt">DESTINATION</span>, next to the pages:<ul>
 <li><span class="tt">&lt;project&gt;.tag</span>, a tag file that other projects can pass to <span class="tt">TAGFILES</span></li>
-<li><span class="tt">compile-cost.html</span>, which displays a measurement of <a class="el" href="compile-cost.html#copa_setup_compile_cost" title="copa_setup_compile_cost"><span class="tt">copa_setup_compile_cost</span></a></li>
+<li><span class="tt">compile-cost.html</span>, which displays a measurement taken by <a class="el" href="compile-cost.html#copa_setup_compile_cost" title="copa_setup_compile_cost"><span class="tt">copa_setup_compile_cost</span></a></li>
 </ul>
 </li>
 </ul>
@@ -180,8 +180,8 @@ copa_setup_doxygen</h1>
 <p><b>Requires</b></p>
 <ul>
 <li>Doxygen. If it is not found, no target is created, and a status message is printed.</li>
-<li><span class="tt">python3</span>, which runs the input filter of the shared settings</li>
-<li>network access during the first configure, which downloads doxygen-awesome-css 2.4.2 and highlight.js 11.12.0</li>
+<li><span class="tt">python3</span>, which runs the input filter that the shared settings declare</li>
+<li>network access the first time the project is configured, to download doxygen-awesome-css 2.4.2 and highlight.js 11.12.0</li>
 <li><p class="startli">a <span class="tt">Doxyfile</span> that includes the shared settings. If it is missing, the target fails.</p>
 <div class="fragment"><div class="line">INPUT                  = ../include .</div>
 <div class="line">GENERATE_LATEX         = NO</div>
@@ -190,20 +190,20 @@ copa_setup_doxygen</h1>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li>If a site is deployed by the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a>, <span class="tt">TARGET</span> must keep its default value and <span class="tt">DESTINATION</span> must be <span class="tt">${PROJECT_BINARY_DIR}/doc</span>.</li>
-<li>If a setting belongs to the <a href="https://github.com/jfalcou/copacabana/wiki/The-Doxyfile">shared settings</a>, a project can change it only after the <span class="tt">@INCLUDE</span> line.</li>
-<li>The main page of a site is a Markdown file of <span class="tt">INPUT</span> that starts with <span class="tt">@mainpage</span> and a title. Without one, the main page is empty.</li>
-<li>For each entry of <span class="tt">TAGFILES</span>, <span class="tt">&lt;url&gt;/&lt;name&gt;.tag</span> is downloaded during a configure. If a download fails, a warning is printed, and a copy from an earlier configure is used if there is one.</li>
-<li>Symbols of <span class="tt">TAGFILES</span> can be linked to, but are removed from the search results of a site.</li>
-<li>A block that defines <span class="tt">main</span> is run on Compiler Explorer when the page loads, and its output is displayed below. A button opens it in Compiler Explorer.</li>
-<li>CMake, shell, YAML, and JSON blocks are highlighted by <a href="https://highlightjs.org">highlight.js</a>. The language of a block is the one given to its fence or to <span class="tt">@code</span>, or is found from the file name in <span class="tt">@snippet</span> and <span class="tt">@include</span>.</li>
-<li>A library may need a version if Compiler Explorer has no <span class="tt">trunk</span> for it, such as <span class="tt">nanobench@4311</span>.</li>
-<li>If the <span class="tt">Doxyfile</span> sets <span class="tt">PROJECT_LOGO</span>, the logo of every page links to the main page.</li>
+<li>If the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a> deploys a site, <span class="tt">TARGET</span> must keep its default value and <span class="tt">DESTINATION</span> must be <span class="tt">${PROJECT_BINARY_DIR}/doc</span>.</li>
+<li>A project can change one of the <a class="el" href="doxyfile.html" title="Doxyfile">shared settings</a> only after the <span class="tt">@INCLUDE</span> line.</li>
+<li>The main page of a site is a Markdown file listed in <span class="tt">INPUT</span> that starts with <span class="tt">@mainpage</span> and a title. Without one, the main page is empty.</li>
+<li>At configure time, the function downloads <span class="tt">&lt;url&gt;/&lt;name&gt;.tag</span> for each entry of <span class="tt">TAGFILES</span>. If a download fails, it prints a warning and uses the copy from an earlier run, if there is one.</li>
+<li>Symbols from <span class="tt">TAGFILES</span> sites can be linked to, but are removed from the site's search results.</li>
+<li>A block that defines <span class="tt">main</span> is run on Compiler Explorer when the page loads, and its output is displayed below it. A button opens it in Compiler Explorer.</li>
+<li><a href="https://highlightjs.org">highlight.js</a> highlights the CMake, shell, YAML, and JSON blocks. It takes the language from the fence or from <span class="tt">@code</span>, or from the file name in <span class="tt">@snippet</span> and <span class="tt">@include</span>.</li>
+<li>A library without a <span class="tt">trunk</span> on Compiler Explorer needs a version, such as <span class="tt">nanobench@4311</span>.</li>
+<li>If the <span class="tt">Doxyfile</span> sets <span class="tt">PROJECT_LOGO</span>, every page's logo links to the main page.</li>
 <li>If a repository was given to <a class="el" href="packaging-and-install.html#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a>, every page links to it from a GitHub corner.</li>
-<li>If <span class="tt">head.html</span> exists in <span class="tt">SOURCE</span>, its content is added to the <span class="tt">&lt;head&gt;</span> of every page. It can contain the tags of a <a href="https://github.com/jfalcou/copacabana/wiki/Cards-And-Unfurling">social card</a>.</li>
+<li>If <span class="tt">head.html</span> exists in <span class="tt">SOURCE</span>, its content is added to the <span class="tt">&lt;head&gt;</span> of every page. It can contain <a class="el" href="cards-and-unfurling.html" title="Cards and unfurling">social card</a> tags.</li>
 </ul>
 <p><b>Example</b></p>
-<p>A site links to the documentation of another library, <span class="tt">mathlib</span>, and is written to the directory that the documentation workflow deploys:</p>
+<p>The site of <span class="tt">mylib</span> links to the documentation of <span class="tt">mathlib</span> and is written to the directory that the documentation workflow deploys:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_doxygen(</div>
 <div class="line">  DESTINATION &quot;${PROJECT_BINARY_DIR}/doc&quot;</div>
 <div class="line">  TAGFILES mathlib=https://example.github.io/mathlib</div>
@@ -226,9 +226,9 @@ copa_setup_pch</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">INTERFACES</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">targets linked to <span class="tt">&lt;TARGET&gt;_pch</span>, whose flags apply to the headers  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">HEADERS</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">headers to precompile, relative to the source directory of the project  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">HEADERS</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">headers to precompile, relative to the project source directory  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">PROPERTIES</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">properties and their values, set on the target by <span class="tt">set_target_properties</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">PROPERTIES</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">properties and their values, set on the target with <span class="tt">set_target_properties</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">AUTONOMOUS</span>  </td><td class="markdownTableBodyNone">off  </td><td class="markdownTableBodyNone">no <span class="tt">main</span> in the generated source, for headers that define one  </td></tr>
 </table>
@@ -242,12 +242,12 @@ copa_setup_pch</h1>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li>A unit reuses the headers if the target is its argument <span class="tt">PCH</span>. It must be declared after the target.</li>
-<li>A unit must be compiled with the same flags as the headers, so <span class="tt">INTERFACES</span> should name the target that units link against. If flags differ, Clang stops with an error, while GCC prints a warning and parses the headers again.</li>
-<li>If <a class="el" href="packaging-and-install.html#copa_setup_standalone" title="copa_setup_standalone"><span class="tt">copa_setup_standalone</span></a> was called earlier, its header is generated before the precompilation. That header must be in the source directory, by the argument <span class="tt">DESTINATION</span>, since <span class="tt">HEADERS</span> accepts no absolute path.</li>
+<li>A unit reuses the headers if its <span class="tt">PCH</span> argument is the target. The unit must be declared after the target.</li>
+<li>A unit must be compiled with the same flags as the headers, so <span class="tt">INTERFACES</span> should list the target that units link against. If flags differ, Clang stops with an error, while GCC prints a warning and parses the headers again.</li>
+<li>If <a class="el" href="packaging-and-install.html#copa_setup_standalone" title="copa_setup_standalone"><span class="tt">copa_setup_standalone</span></a> was called earlier, its header is generated before the headers are precompiled. Write that header into the source directory with <span class="tt">DESTINATION</span>, since <span class="tt">HEADERS</span> accepts no absolute path.</li>
 </ul>
 <p><b>Example</b></p>
-<p>Two calls in the <span class="tt">CMakeLists.txt</span> of a test directory precompile <span class="tt">mylib.hpp</span> and build every unit with it:</p>
+<p>Two calls in a test directory's <span class="tt">CMakeLists.txt</span> precompile <span class="tt">mylib.hpp</span> and build every unit with it:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_pch(TARGET mylib INTERFACES mylib_tests HEADERS include/mylib/mylib.hpp)</div>
 <div class="line">copa_glob_unit(</div>
 <div class="line">  QUIET</div>
@@ -256,7 +256,7 @@ copa_setup_pch</h1>
 <div class="line">  PCH ${PROJECT_PCH_TARGET})</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="copa_setup_precommit_hooks"></a>
 copa_setup_precommit_hooks</h1>
-<p><span class="tt">copa_setup_precommit_hooks</span> adds a target that installs the <a href="https://pre-commit.com">pre-commit</a> hooks of a project.</p>
+<p><span class="tt">copa_setup_precommit_hooks</span> adds a target that installs a project's <a href="https://pre-commit.com">pre-commit</a> hooks.</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_precommit_hooks( [QUIET] )</div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <table class="markdownTable">
@@ -267,22 +267,22 @@ copa_setup_precommit_hooks</h1>
 </table>
 <p><b>Creates</b></p>
 <ul>
-<li><span class="tt">&lt;project&gt;-setup-hooks</span>, which runs <span class="tt">pre-commit install</span> in the source directory of the project</li>
+<li><span class="tt">&lt;project&gt;-setup-hooks</span>, which runs <span class="tt">pre-commit install</span> in the project source directory</li>
 </ul>
 <p><b>Requires</b></p>
 <ul>
 <li><span class="tt">pre-commit</span>. If it is not found, no target is created.</li>
-<li><span class="tt">.pre-commit-config.yaml</span> at the root of the repository. If it is missing, the configure prints no message, and the installed hook refuses every commit.</li>
+<li><span class="tt">.pre-commit-config.yaml</span> at the repository root. If it is missing, the configure step prints no message, and the installed hook rejects every commit.</li>
 </ul>
 <p><b>Notes</b></p>
 <ul>
-<li>If the hooks are not installed or <span class="tt">pre-commit</span> is missing, each configure prints a reminder, which gives the command to run.</li>
+<li>If the hooks are not installed or <span class="tt">pre-commit</span> is missing, every configure prints a reminder with the command to run.</li>
 <li>No reminder is printed if the environment variable <span class="tt">CI</span> is defined, as it is on a GitHub runner.</li>
-<li>The call has no effect in a source directory without <span class="tt">.git</span>, such as a release archive, or in a project added by another one.</li>
-<li>Hooks are found in a worktree, and in the directory that <span class="tt">core.hooksPath</span> names. <span class="tt">pre-commit</span> does not install hooks if <span class="tt">core.hooksPath</span> is set, so they must be installed there by other means.</li>
+<li>The call has no effect in a source directory without <span class="tt">.git</span>, such as a release archive, or in a subproject.</li>
+<li>The function finds the hooks in a worktree and in the <span class="tt">core.hooksPath</span> directory. <span class="tt">pre-commit</span> does not install hooks while <span class="tt">core.hooksPath</span> is set: install them in that directory another way.</li>
 </ul>
 <p><b>Example</b></p>
-<p>The call takes no argument, and the hooks are installed by one build:</p>
+<p>The call takes no argument. Building the target once installs the hooks:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_setup_precommit_hooks()</div>
 </div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">cmake --build build --target mylib-setup-hooks</div>
 </div><!-- fragment --> </div></div><!-- contents -->

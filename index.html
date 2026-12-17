@@ -124,18 +124,18 @@ $(function(){initNavTree('index.html','',''); });
   <div class="headertitle"><div class="title">Common CMake Package Tools </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><b>COPACABANA</b> gathers the CMake functions and the GitHub workflows that each repository of a C++ library would otherwise hold:</p>
+<div class="textblock"><p><b>COPACABANA</b> contains the CMake functions and GitHub workflows that each C++ library repository would otherwise copy:</p>
 <ul>
 <li>install rules and the package configuration that <span class="tt">find_package</span> reads</li>
 <li>test targets, sanitizers, and coverage</li>
 <li>a Doxygen site</li>
 <li>a single-header form of the library, and <span class="tt">.deb</span>, <span class="tt">.rpm</span>, and <span class="tt">.tar.gz</span> packages</li>
-<li>reusable workflows and composite actions for the continuous integration</li>
+<li>reusable workflows and composite actions for CI</li>
 </ul>
-<p>The <a class="el" href="cmake-functions.html" title="CMake functions">CMake functions</a>, named <span class="tt">copa_*</span>, need CMake 3.24 and work with any continuous integration. The matrix, sanitizer, coverage, and compile cost workflows build a project through its CMake presets.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
+<p>The <a class="el" href="cmake-functions.html" title="CMake functions">CMake functions</a>, named <span class="tt">copa_*</span>, need CMake 3.24 and work with any CI system. The matrix, sanitizer, coverage, and compile cost workflows build a project through its CMake presets. <span class="tt">tools/new-project.py</span> <a class="el" href="starting-a-project.html" title="Starting a project">creates a new project</a> from the <b>COPACABANA</b> template.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
 CMake functions</h2>
-<p>A project fetches <b>COPACABANA</b> with <a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a>, from a copy of <span class="tt">CPM.cmake</span> in its <span class="tt">cmake/</span> directory, and includes one file of <b>COPACABANA</b>, which declares every function:</p>
+<p>A project keeps a copy of <a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a> in <span class="tt">cmake/</span>, fetches <b>COPACABANA</b> with it, and includes the file that declares every function:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">include(cmake/CPM.cmake)</div>
 <div class="line"> </div>
 <div class="line">CPMAddPackage(</div>
@@ -145,21 +145,21 @@ CMake functions</h2>
 <div class="line">)</div>
 <div class="line"> </div>
 <div class="line">include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)</div>
-</div><!-- fragment --><p>CPM sets <span class="tt">COPACABANA_SOURCE_DIR</span>, the directory of <b>COPACABANA</b>. If the project uses <span class="tt">FetchContent</span> or a copy of its own, it must set this variable before the <span class="tt">include</span>:</p>
+</div><!-- fragment --><p>The <span class="tt">include</span> stops an in-source build with an error.</p>
+<p>CPM sets <span class="tt">COPACABANA_SOURCE_DIR</span> to the <b>COPACABANA</b> source directory. A project that uses <span class="tt">FetchContent</span> or a vendored copy must set it before the <span class="tt">include</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">FetchContent_MakeAvailable(copacabana)</div>
 <div class="line">set(COPACABANA_SOURCE_DIR ${copacabana_SOURCE_DIR})</div>
-</div><!-- fragment --><p>An in-source build is an error.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
 Workflows</h2>
-<p>A job calls a reusable workflow by <span class="tt">uses:</span>, on a tag, a branch, or a commit of <b>COPACABANA</b>. A full commit, labeled by its tag, stays fixed where a tag or a branch can move. This job calls the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a>:</p>
+<p><span class="tt">uses:</span> accepts a <b>COPACABANA</b> tag, branch, or commit. A project pins the full commit SHA, with the tag in a comment, since a tag or a branch can move.</p>
+<p>A project's <span class="tt">GIT_TAG</span> and <span class="tt">uses:</span> lines point to the same commit and move together, so the functions and the workflows come from one version. This job calls the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a>:</p>
 <div data-language="yaml"></div><div class="fragment"><div class="line">jobs:</div>
 <div class="line">  documentation:</div>
 <div class="line">    uses: jfalcou/copacabana/.github/workflows/documentation.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:doc-v1</div>
-</div><!-- fragment --><p>The <span class="tt">GIT_TAG</span> of the CMake side and every <span class="tt">uses:</span> of a project point to one commit, so that the functions and the workflows come from the same version, and are moved to the next one together. </p>
-</div></div><!-- PageDoc -->
+</div><!-- fragment --> </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->

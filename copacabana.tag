@@ -1,10 +1,28 @@
 <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
 <tagfile doxygen_version="1.16.1" doxygen_gitid="669aeeefca743c148e2d935b3d3c69535c7491e6">
   <compound kind="page">
+    <name>architectures-workflow</name>
+    <title>Architectures workflow</title>
+    <filename>architectures-workflow.html</filename>
+    <docanchor file="architectures-workflow.html" title="/__w/copacabana/copacabana/doc/architectures-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2architectures-workflow</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>cards-and-unfurling</name>
+    <title>Cards and unfurling</title>
+    <filename>cards-and-unfurling.html</filename>
+    <docanchor file="cards-and-unfurling.html" title="/__w/copacabana/copacabana/doc/cards-and-unfurling.md">md__2____w_2copacabana_2copacabana_2doc_2cards-and-unfurling</docanchor>
+  </compound>
+  <compound kind="page">
     <name>changelog</name>
     <title>Change Log</title>
     <filename>changelog.html</filename>
     <docanchor file="changelog.html" title="/__w/copacabana/copacabana/doc/changelog.md">md__2____w_2copacabana_2copacabana_2doc_2changelog</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>ci-cycle-action</name>
+    <title>CI cycle action</title>
+    <filename>ci-cycle-action.html</filename>
+    <docanchor file="ci-cycle-action.html" title="/__w/copacabana/copacabana/doc/ci-cycle-action.md">md__2____w_2copacabana_2copacabana_2doc_2ci-cycle-action</docanchor>
   </compound>
   <compound kind="page">
     <name>cmake-functions</name>
@@ -16,6 +34,12 @@
     <docanchor file="cmake-functions.html" title="Example">cmake-functions-example</docanchor>
   </compound>
   <compound kind="page">
+    <name>compile-cost-workflow</name>
+    <title>Compile cost workflow</title>
+    <filename>compile-cost-workflow.html</filename>
+    <docanchor file="compile-cost-workflow.html" title="/__w/copacabana/copacabana/doc/compile-cost-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2compile-cost-workflow</docanchor>
+  </compound>
+  <compound kind="page">
     <name>compile-cost</name>
     <title>Compile cost</title>
     <filename>compile-cost.html</filename>
@@ -23,6 +47,18 @@
     <docanchor file="compile-cost.html" title="copa_setup_compile_cost">copa_setup_compile_cost</docanchor>
     <docanchor file="compile-cost.html" title="copa_setup_time_trace">copa_setup_time_trace</docanchor>
     <docanchor file="compile-cost.html" title="copa_setup_heavy_pool">copa_setup_heavy_pool</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>composite-actions</name>
+    <title>Composite actions</title>
+    <filename>composite-actions.html</filename>
+    <docanchor file="composite-actions.html" title="/__w/copacabana/copacabana/doc/composite-actions.md">md__2____w_2copacabana_2copacabana_2doc_2composite-actions</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>coverage-workflow</name>
+    <title>Coverage workflow</title>
+    <filename>coverage-workflow.html</filename>
+    <docanchor file="coverage-workflow.html" title="/__w/copacabana/copacabana/doc/coverage-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2coverage-workflow</docanchor>
   </compound>
   <compound kind="page">
     <name>documentation-and-tooling</name>
@@ -40,6 +76,30 @@
     <docanchor file="documentation-workflow.html" title="/__w/copacabana/copacabana/doc/documentation-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2documentation-workflow</docanchor>
   </compound>
   <compound kind="page">
+    <name>doxyfile</name>
+    <title>Doxyfile</title>
+    <filename>doxyfile.html</filename>
+    <docanchor file="doxyfile.html" title="/__w/copacabana/copacabana/doc/doxyfile.md">md__2____w_2copacabana_2copacabana_2doc_2doxyfile</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>image-action</name>
+    <title>Image action</title>
+    <filename>image-action.html</filename>
+    <docanchor file="image-action.html" title="/__w/copacabana/copacabana/doc/image-action.md">md__2____w_2copacabana_2copacabana_2doc_2image-action</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>integration-workflow</name>
+    <title>Integration workflow</title>
+    <filename>integration-workflow.html</filename>
+    <docanchor file="integration-workflow.html" title="/__w/copacabana/copacabana/doc/integration-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2integration-workflow</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>matrix-workflow</name>
+    <title>Matrix workflow</title>
+    <filename>matrix-workflow.html</filename>
+    <docanchor file="matrix-workflow.html" title="/__w/copacabana/copacabana/doc/matrix-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2matrix-workflow</docanchor>
+  </compound>
+  <compound kind="page">
     <name>packaging-and-install</name>
     <title>Packaging and install</title>
     <filename>packaging-and-install.html</filename>
@@ -51,6 +111,32 @@
     <docanchor file="packaging-and-install.html" title="copa_setup_cpack">copa_setup_cpack</docanchor>
   </compound>
   <compound kind="page">
+    <name>precommit-workflow</name>
+    <title>Pre-commit workflow</title>
+    <filename>precommit-workflow.html</filename>
+    <docanchor file="precommit-workflow.html" title="/__w/copacabana/copacabana/doc/precommit-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2precommit-workflow</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>presets</name>
+    <title>Presets</title>
+    <filename>presets.html</filename>
+    <docanchor file="presets.html" title="/__w/copacabana/copacabana/doc/presets.md">md__2____w_2copacabana_2copacabana_2doc_2presets</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>project-anatomy</name>
+    <title>Anatomy of a project</title>
+    <filename>project-anatomy.html</filename>
+    <docanchor file="project-anatomy.html" title="/__w/copacabana/copacabana/doc/project-anatomy.md">md__2____w_2copacabana_2copacabana_2doc_2project-anatomy</docanchor>
+    <docanchor file="project-anatomy.html" title="Dependencies and options">project-anatomy-options</docanchor>
+    <docanchor file="project-anatomy.html" title="Dependencies from the environment">project-anatomy-dependencies</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>reusable-workflows</name>
+    <title>Reusable workflows</title>
+    <filename>reusable-workflows.html</filename>
+    <docanchor file="reusable-workflows.html" title="/__w/copacabana/copacabana/doc/reusable-workflows.md">md__2____w_2copacabana_2copacabana_2doc_2reusable-workflows</docanchor>
+  </compound>
+  <compound kind="page">
     <name>sanitizers-and-coverage</name>
     <title>Sanitizers and coverage</title>
     <filename>sanitizers-and-coverage.html</filename>
@@ -59,10 +145,28 @@
     <docanchor file="sanitizers-and-coverage.html" title="copa_setup_coverage">copa_setup_coverage</docanchor>
   </compound>
   <compound kind="page">
+    <name>sanitizers-workflow</name>
+    <title>Sanitizers workflow</title>
+    <filename>sanitizers-workflow.html</filename>
+    <docanchor file="sanitizers-workflow.html" title="/__w/copacabana/copacabana/doc/sanitizers-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2sanitizers-workflow</docanchor>
+  </compound>
+  <compound kind="page">
     <name>sonar-workflow</name>
     <title>Sonar workflow</title>
     <filename>sonar-workflow.html</filename>
     <docanchor file="sonar-workflow.html" title="/__w/copacabana/copacabana/doc/sonar-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2sonar-workflow</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>standalone-workflow</name>
+    <title>Standalone workflow</title>
+    <filename>standalone-workflow.html</filename>
+    <docanchor file="standalone-workflow.html" title="/__w/copacabana/copacabana/doc/standalone-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2standalone-workflow</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>starting-a-project</name>
+    <title>Starting a project</title>
+    <filename>starting-a-project.html</filename>
+    <docanchor file="starting-a-project.html" title="/__w/copacabana/copacabana/doc/starting-a-project.md">md__2____w_2copacabana_2copacabana_2doc_2starting-a-project</docanchor>
   </compound>
   <compound kind="page">
     <name>test-targets</name>
@@ -74,6 +178,14 @@
     <docanchor file="test-targets.html" title="copa_make_unit">copa_make_unit</docanchor>
     <docanchor file="test-targets.html" title="copa_make_single_unit">copa_make_single_unit</docanchor>
     <docanchor file="test-targets.html" title="copa_glob_failure_unit and copa_make_failure_unit">copa_glob_failure_unit</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>troubleshooting</name>
+    <title>Troubleshooting</title>
+    <filename>troubleshooting.html</filename>
+    <docanchor file="troubleshooting.html" title="/__w/copacabana/copacabana/doc/troubleshooting.md">md__2____w_2copacabana_2copacabana_2doc_2troubleshooting</docanchor>
+    <docanchor file="troubleshooting.html" title="Green pull request that cannot be merged">troubleshooting-ruleset</docanchor>
+    <docanchor file="troubleshooting.html" title="Dependency missing at the first configure of a clone">troubleshooting-dependency</docanchor>
   </compound>
   <compound kind="page">
     <name>index</name>

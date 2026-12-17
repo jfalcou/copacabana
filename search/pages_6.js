@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['6_20fotografia_0',['Version 6 - Fotografia',['../changelog.html#autotoc_md26',1,'']]]
+  ['6_20fotografia_0',['Version 6 - Fotografia',['../changelog.html#autotoc_md37',1,'']]]
 ];

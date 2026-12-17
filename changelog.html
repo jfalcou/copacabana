@@ -125,9 +125,9 @@ $(function(){initNavTree('changelog.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2changelog"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Upcoming version</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Changes</h2>
 <ul>
 <li>Fail a test when UBSan reports an error in it (<a href="https://github.com/jfalcou/copacabana/pull/200">#200</a>)</li>
@@ -142,11 +142,11 @@ Changes</h2>
 <li>Add <span class="tt">sonar.yml</span>, for analyzing a project on SonarQube Cloud, and the option <span class="tt">--sonar</span> of <span class="tt">new-project.py</span> (<a href="https://github.com/jfalcou/copacabana/pull/208">#208</a>)</li>
 <li>Build the targets of the build preset of a row without <span class="tt">build-targets</span> in <span class="tt">architectures.yml</span> (<a href="https://github.com/jfalcou/copacabana/pull/209">#209</a>)</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Version 10.0.0 - Janelas Abertas</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 Changes</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Breaking Changes</h3>
 <ul>
 <li>Load only <span class="tt">GODBOLT_LIBRARIES</span> in Compiler Explorer requests, with no fixed library: list there every library the examples include (<a href="https://github.com/jfalcou/copacabana/pull/182">#182</a>)</li>
@@ -164,7 +164,7 @@ Breaking Changes</h3>
 </li>
 <li>If a test comes from <span class="tt">copa_make_single_unit</span>, build the test target before <span class="tt">ctest</span>: <span class="tt">cmake --build build --target mylib-test</span>.</li>
 </ol>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Features</h3>
 <ul>
 <li>Add <span class="tt">architectures.yml</span>, for running platform matrices as one job per architecture, with the results of every row in one comment of the pull request (<a href="https://github.com/jfalcou/copacabana/pull/189">#189</a>, <a href="https://github.com/jfalcou/copacabana/pull/190">#190</a>)</li>
@@ -176,7 +176,7 @@ Features</h3>
 <li>Add <span class="tt">directory</span> to <span class="tt">documentation.yml</span>, for a documentation project outside the root of the repository (<a href="https://github.com/jfalcou/copacabana/pull/192">#192</a>)</li>
 <li>Run the reusable workflows on the top pull request of a stack alone, or on every pull request of the stack with the <span class="tt">ci:full</span> label (<a href="https://github.com/jfalcou/copacabana/pull/188">#188</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Fixes</h3>
 <ul>
 <li>Count the Markdown pages among the files <span class="tt">documentation.yml</span> checks against <span class="tt">min-parsed-files</span>, in place of the line that opens the list (<a href="https://github.com/jfalcou/copacabana/pull/192">#192</a>)</li>
@@ -187,7 +187,7 @@ Fixes</h3>
 <li>Keep only the main header license in standalone headers, and copy literals holding <span class="tt">//</span> or <span class="tt">/*</span> whole (<a href="https://github.com/jfalcou/copacabana/pull/183">#183</a>)</li>
 <li>Post the CI cycle comment of a pull request whose unit workflow has two runs created in the same second (<a href="https://github.com/jfalcou/copacabana/pull/191">#191</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 Template</h3>
 <ul>
 <li>Add nightly runs, <span class="tt">compile-cost.yml</span>, <span class="tt">package-standalone.yml</span>, the <span class="tt">external-dependencies</span> job, a <span class="tt">gcc16</span> row, and dispatch triggers on <span class="tt">ci.yml</span>, <span class="tt">documentation.yml</span>, and <span class="tt">package-standalone.yml</span> to scaffolds (<a href="https://github.com/jfalcou/copacabana/pull/160">#160</a>, <a href="https://github.com/jfalcou/copacabana/pull/165">#165</a>, <a href="https://github.com/jfalcou/copacabana/pull/177">#177</a>)</li>
@@ -196,12 +196,12 @@ Template</h3>
 <li>Set the processor of cross toolchains, write wasm and rvv128 test scripts with their toolchains, and let long project names pass the hooks (<a href="https://github.com/jfalcou/copacabana/pull/177">#177</a>, <a href="https://github.com/jfalcou/copacabana/pull/185">#185</a>)</li>
 <li>Run each job of scaffolds on the smallest image that has its tools, <span class="tt">minimal-v1</span>, <span class="tt">cross-v1</span>, <span class="tt">wasm-v1</span>, or <span class="tt">doc-v1</span> (<a href="https://github.com/jfalcou/copacabana/pull/189">#189</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/Can%C3%A7%C3%A3o_do_Amor_Demais">Janelas Abertas</a>, Antônio Carlos Jobim and Vinícius de Moraes, 1958.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Version 9.0.0 - Insensatez</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Changes</h2>
 <p>v9 brings four changes to the reusable workflows:</p>
 <ul>
@@ -211,7 +211,7 @@ Changes</h2>
 <li>a new action reports how long the CI of a pull request took.</li>
 </ul>
 <p>A project calls a reusable workflow from one of its jobs: <span class="tt">uses: jfalcou/copacabana/.github/workflows/&lt;name&gt;.yml@&lt;sha&gt; # &lt;tag&gt;</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Breaking changes</h3>
 <ul>
 <li>Six workflows require the <span class="tt">image</span> input, which v8 set to <span class="tt">ghcr.io/jfalcou/compilers:v10</span> when the caller left it out (<a href="https://github.com/jfalcou/copacabana/pull/152">#152</a>):<ul>
@@ -254,7 +254,7 @@ Breaking changes</h3>
 <div class="line">  with:</div>
 <div class="line">    project: mylib</div>
 <div class="line">    image: ghcr.io/jfalcou/compilers:v11</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 Features</h3>
 <ul>
 <li>The action <span class="tt">jfalcou/copacabana/.github/actions/ci-cycle</span> posts one comment on a pull request, once every unit workflow of its last commit has ended (<a href="https://github.com/jfalcou/copacabana/pull/156">#156</a>):<ul>
@@ -306,7 +306,7 @@ Features</h3>
 <li>The compile cost includes the link step, so its figures are higher than in v8 (<a href="https://github.com/jfalcou/copacabana/pull/112">#112</a>).</li>
 <li><span class="tt">compile-cost.yml</span> takes <span class="tt">series</span>, a boolean, false by default. Set to <span class="tt">true</span>, it publishes the figures of every push to <span class="tt">main</span> on the branch <span class="tt">ct-measures</span>, one file per commit (<a href="https://github.com/jfalcou/copacabana/pull/112">#112</a>).</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
 Fixes</h3>
 <ul>
 <li>Coverage builds use <span class="tt">-fprofile-update=atomic</span>. The threads of a test no longer corrupt the coverage counters. In v8, a corrupted counter went negative, and gcovr failed on it (<a href="https://github.com/jfalcou/copacabana/pull/155">#155</a>, <a href="https://github.com/jfalcou/copacabana/pull/157">#157</a>).</li>
@@ -318,7 +318,7 @@ Fixes</h3>
 </li>
 <li><span class="tt">copa_setup_precommit_hooks</span> prints no banner when the variable <span class="tt">CI</span> is set (<a href="https://github.com/jfalcou/copacabana/pull/118">#118</a>).</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 Template</h3>
 <ul>
 <li>A project made from the template runs its CI on <span class="tt">ghcr.io/jfalcou/compilers:v11</span> (<a href="https://github.com/jfalcou/copacabana/pull/149">#149</a>).</li>
@@ -329,44 +329,44 @@ Template</h3>
 </ul>
 </li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/Insensatez">Insensatez</a>, Antônio Carlos Jobim and Vinícius de Moraes, 1961.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 Version 8 - Ho-Ba-La-Lá</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
 Changes</h2>
 <p>v8 makes the shared checks fail when they check nothing. The platform matrix had run no test since v7, and six more checks were passing on an empty result.</p>
 <p><b>Upgrading</b>: a project repinning to v8 gets its matrix jobs running their tests again, for the first time since v7, so expect red where something broke unnoticed. Three new keys are available: <span class="tt">test-timeout</span> and <span class="tt">timeout</span> in a matrix file, <span class="tt">min-coverage</span> in the coverage workflow.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 Fixes</h3>
 <ul>
 <li>Stop the shared workflows from passing on nothing (<a href="https://github.com/jfalcou/copacabana/pull/116">#116</a>)</li>
 <li>Let a scaffolded project build with the clang macOS ships (<a href="https://github.com/jfalcou/copacabana/pull/111">#111</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 Infrastructure</h3>
 <ul>
 <li>Test the example through the hosted matrix workflow (<a href="https://github.com/jfalcou/copacabana/pull/109">#109</a>)</li>
 <li>Move the template to v7 (<a href="https://github.com/jfalcou/copacabana/pull/108">#108</a>)</li>
 <li>Say what the README says, and point at the current release</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/Jo%C3%A3o_Gilberto">Ho-Ba-La-Lá</a>, João Gilberto, 1958.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Version 7 - Garota de Ipanema</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Changes</h2>
 <p>v7 hosts the platform matrix, the rows read from a file of the caller's, adds compile cost measurement, and <span class="tt">copa_add_option</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 New Features</h3>
 <ul>
 <li>Host the platform matrix, the rows staying in a file of the caller's (<a href="https://github.com/jfalcou/copacabana/pull/104">#104</a>)</li>
 <li>Measure what every translation unit costs to compile, <span class="tt">copa_setup_compile_cost</span> and <span class="tt">copa_setup_time_trace</span> (<a href="https://github.com/jfalcou/copacabana/pull/102">#102</a>)</li>
 <li>Declare an option and its summary line in one call, <span class="tt">copa_add_option</span> and <span class="tt">copa_show_options</span> (<a href="https://github.com/jfalcou/copacabana/pull/105">#105</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
 Infrastructure</h3>
 <ul>
 <li>Scaffold the platform matrices as files <span class="tt">matrix.yml</span> reads (<a href="https://github.com/jfalcou/copacabana/pull/107">#107</a>)</li>
@@ -375,15 +375,15 @@ Infrastructure</h3>
 <li>Name the compile cost files after the project (<a href="https://github.com/jfalcou/copacabana/pull/106">#106</a>)</li>
 <li>Bump actions/upload-artifact from 4 to 7 (<a href="https://github.com/jfalcou/copacabana/pull/101">#101</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/The_Girl_from_Ipanema">Garota de Ipanema</a>, Antônio Carlos Jobim and Vinícius de Moraes, 1962.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 Version 6 - Fotografia</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 Changes</h2>
 <p>v6 hosts the Doxygen tagfile machinery, extends the generated header, and adds a social card generator.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 New Features</h3>
 <ul>
 <li>Fix #28 and #56 - Host the tagfile machinery, so a project links to its neighbours' documentation (<a href="https://github.com/jfalcou/copacabana/pull/86">#86</a>)</li>
@@ -392,7 +392,7 @@ New Features</h3>
 <li>Add the script that draws a project's social card, <span class="tt">tools/make-card.py</span> (<a href="https://github.com/jfalcou/copacabana/pull/94">#94</a>)</li>
 <li>Fix #80 - Count the warnings Doxygen writes about the configuration (<a href="https://github.com/jfalcou/copacabana/pull/83">#83</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 Infrastructure</h3>
 <ul>
 <li>Say the CMake version the code actually needs (<a href="https://github.com/jfalcou/copacabana/pull/95">#95</a>)</li>
@@ -400,20 +400,20 @@ Infrastructure</h3>
 <li>Stop the scaffolder guessing an account, and warning about what it accepts (<a href="https://github.com/jfalcou/copacabana/pull/90">#90</a>)</li>
 <li>Point the README at the pages that exist, and list what it enumerated (<a href="https://github.com/jfalcou/copacabana/pull/91">#91</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
 Bug Fixes</h3>
 <ul>
 <li>Fix #92 - Keep <span class="tt">PROPERTIES</span> out of the exclusion branch (<a href="https://github.com/jfalcou/copacabana/pull/93">#93</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/Ant%C3%B4nio_Carlos_Jobim">Fotografia</a>, Antônio Carlos Jobim, 1959.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
 Version 5 - Estrada do Sol</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Changes</h2>
 <p>v5 adds a project scaffolder and a test for what must not compile, and hosts the Doxygen setup and the pre-commit gate.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 New Features</h3>
 <ul>
 <li>Fix #8 - Test that what must not compile does not compile, with <span class="tt">copa_glob_failure_unit</span> (<a href="https://github.com/jfalcou/copacabana/pull/74">#74</a>)</li>
@@ -422,7 +422,7 @@ New Features</h3>
 <li>Fix #65 - Let the <span class="tt">config</span> action take extra configure arguments (<a href="https://github.com/jfalcou/copacabana/pull/67">#67</a>)</li>
 <li>Fix #50 - Report what Doxygen said on every pull request (<a href="https://github.com/jfalcou/copacabana/pull/55">#55</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
 Infrastructure</h3>
 <ul>
 <li>Host the pre-commit gate as a reusable workflow, <span class="tt">precommit.yml</span> (<a href="https://github.com/jfalcou/copacabana/pull/72">#72</a>)</li>
@@ -431,7 +431,7 @@ Infrastructure</h3>
 <li>Fix #48 - Move the example under <span class="tt">test/</span>, where it has always belonged (<a href="https://github.com/jfalcou/copacabana/pull/57">#57</a>)</li>
 <li>Fix #49 - Run cmake-lint over the modules (<a href="https://github.com/jfalcou/copacabana/pull/58">#58</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
 Bug Fixes</h3>
 <ul>
 <li>Fix #62 - Guard <span class="tt">copacabana.cmake</span> per directory, not globally (<a href="https://github.com/jfalcou/copacabana/pull/63">#63</a>)</li>
@@ -442,57 +442,57 @@ Bug Fixes</h3>
 <li>Declare the commands in the case the rest of the project calls them (<a href="https://github.com/jfalcou/copacabana/pull/61">#61</a>)</li>
 <li>Fix the defects found auditing the CMake modules (<a href="https://github.com/jfalcou/copacabana/pull/52">#52</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/Ant%C3%B4nio_Carlos_Jobim">Estrada do Sol</a>, Antônio Carlos Jobim and Dolores Duran, 1958.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
 Version 4 - Desafinado</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
 Changes</h2>
 <p>v4 hosts the composite actions and the sanitizers and coverage workflows the libraries were duplicating.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
 Infrastructure</h3>
 <ul>
 <li>Host the shared composite actions <span class="tt">config</span> and <span class="tt">test</span>, and the <span class="tt">sanitizers.yml</span> and <span class="tt">coverage.yml</span> workflows (<a href="https://github.com/jfalcou/copacabana/pull/27">#27</a>)</li>
 <li>Vendor CPM.cmake in the example, at v0.43.1 (<a href="https://github.com/jfalcou/copacabana/pull/26">#26</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/Desafinado">Desafinado</a>, Antônio Carlos Jobim and Newton Mendonça, 1959.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
 Version 3 - Chega de Saudade</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 Changes</h2>
 <p>v3 lets a unit choose which aggregate target it joins.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 New Features</h3>
 <ul>
 <li>Let a unit choose which aggregate it joins (<a href="https://github.com/jfalcou/copacabana/pull/25">#25</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/Chega_de_Saudade">Chega de Saudade</a>, Antônio Carlos Jobim and Vinícius de Moraes, 1958.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 Version 2 - Bim Bom</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 Changes</h2>
 <p>v2 adds a Dependabot configuration and fixes the container checkout.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Infrastructure</h3>
 <ul>
 <li>Add a Dependabot configuration for the <span class="tt">github-actions</span> ecosystem (<a href="https://github.com/jfalcou/copacabana/pull/22">#22</a>)</li>
 <li>Bump actions/checkout from 6 to 7 (<a href="https://github.com/jfalcou/copacabana/pull/23">#23</a>)</li>
 <li>Use <span class="tt">GITHUB_WORKSPACE</span> for <span class="tt">safe.directory</span>, not the expression (<a href="https://github.com/jfalcou/copacabana/pull/24">#24</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/Jo%C3%A3o_Gilberto">Bim Bom</a>, João Gilberto, 1958.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 Version 1 - Água de Beber</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
 Changes</h2>
 <p>v1 is the first tag. It provides the CMake modules a header-only library is built, tested, documented and packaged with, and three reusable workflows for its CI.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
 CMake modules</h3>
 <ul>
 <li><span class="tt">copa_setup_install</span> writes the config, the version file and the export a consumer's <span class="tt">find_package</span> reads</li>
@@ -502,12 +502,12 @@ CMake modules</h3>
 <li><span class="tt">copa_setup_coverage</span>, <span class="tt">copa_setup_sanitizers</span> and <span class="tt">copa_setup_pch</span>, with the MSVC ASan runtime path handled</li>
 <li><span class="tt">copa_setup_precommit_hooks</span> installs the project's pre-commit gate</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
 Reusable workflows</h3>
 <ul>
 <li><span class="tt">documentation.yml</span>, <span class="tt">integration.yml</span> and <span class="tt">package-standalone.yml</span>, called by SHA from a consumer</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
 Bossa who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/%C3%81gua_de_Beber">Água de Beber</a>, Antônio Carlos Jobim and Vinícius de Moraes, 1961. </p>
 </div></div><!-- contents -->

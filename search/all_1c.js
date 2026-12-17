@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['upcoming_20version_0',['Upcoming version',['../changelog.html#autotoc_md0',1,'']]]
+  ['unable_20to_20infer_20a_20working_20directory_0',['&lt;span class=&quot;tt&quot;&gt;gcovr&lt;/span&gt; unable to infer a working directory',['../troubleshooting.html#autotoc_md182',1,'']]],
+  ['unfurling_1',['Cards and unfurling',['../cards-and-unfurling.html',1,'']]],
+  ['upcoming_20version_2',['Upcoming version',['../changelog.html#autotoc_md11',1,'']]]
 ];
