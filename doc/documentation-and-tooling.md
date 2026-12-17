@@ -1,7 +1,7 @@
 # Documentation and tooling {#documentation-and-tooling}
 
-Three functions of **COPACABANA** add a Doxygen site, a precompiled header for test units, and a target that installs
-git hooks.
+`copa_setup_doxygen`, `copa_setup_pch`, and `copa_setup_precommit_hooks` add a Doxygen site, a precompiled header for
+the test units, and a target that installs the git hooks.
 
 ## copa_setup_doxygen {#copa_setup_doxygen}
 
@@ -21,17 +21,17 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 
 | Name | Default | Effect |
 |---|---|---|
-| `SOURCE` | `<source>/doc` | directory of the `Doxyfile`, in which Doxygen runs |
-| `DESTINATION` | `<build>/docs` | directory of the generated pages |
-| `TARGET` | `<project>-doxygen` | name of the target |
+| `SOURCE` | `<source>/doc` | directory of the `Doxyfile`, where Doxygen runs |
+| `DESTINATION` | `<build>/docs` | directory for the generated pages |
+| `TARGET` | `<project>-doxygen` | target name |
 | `TAGFILES` | none | other Doxygen sites to link to, each given as `<name>=<url>` |
 | `GODBOLT_LIBRARIES` | none | libraries loaded by Compiler Explorer, at `trunk` unless a version follows an `@` |
-| `GODBOLT_COMPILER` | `clang1600` | Compiler Explorer identifier of a compiler |
+| `GODBOLT_COMPILER` | `clang1600` | Compiler Explorer identifier of the compiler |
 | `GODBOLT_OPTIONS` | `-O3 -std=c++20 -DNDEBUG` | options passed to that compiler |
-| `COLOR_HUE` | `220` | hue of the theme, in degrees |
-| `COLOR_SATURATION` | `39` | saturation of the theme, as a percentage |
-| `COLOR_LIGHTNESS` | `45` | lightness of the theme, as a percentage |
-| `COLOR_GAMMA` | `80` | `HTML_COLORSTYLE_GAMMA` of Doxygen |
+| `COLOR_HUE` | `220` | theme hue, in degrees |
+| `COLOR_SATURATION` | `39` | theme saturation, as a percentage |
+| `COLOR_LIGHTNESS` | `45` | theme lightness, as a percentage |
+| `COLOR_GAMMA` | `80` | Doxygen's `HTML_COLORSTYLE_GAMMA` |
 | `QUIET` | off | no status message |
 
 **Creates**
@@ -39,7 +39,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - the target, which runs Doxygen on `<SOURCE>/Doxyfile`
 - in `DESTINATION`, next to the pages:
   - `<project>.tag`, a tag file that other projects can pass to `TAGFILES`
-  - `compile-cost.html`, which displays a measurement of [`copa_setup_compile_cost`](@ref copa_setup_compile_cost)
+  - `compile-cost.html`, which displays a measurement taken by [`copa_setup_compile_cost`](@ref copa_setup_compile_cost)
 
 **Sets**
 
@@ -48,37 +48,37 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 **Requires**
 
 - Doxygen. If it is not found, no target is created, and a status message is printed.
-- `python3`, which runs the input filter of the shared settings
-- network access during the first configure, which downloads doxygen-awesome-css 2.4.2 and highlight.js 11.12.0
+- `python3`, which runs the input filter that the shared settings declare
+- network access the first time the project is configured, to download doxygen-awesome-css 2.4.2 and highlight.js
+  11.12.0
 - a `Doxyfile` that includes the shared settings. If it is missing, the target fails.
 
   @snippet mylib/doc/Doxyfile doxyfile
 
 **Notes**
 
-- If a site is deployed by the [documentation workflow](@ref documentation-workflow), `TARGET` must keep its default
-  value and `DESTINATION` must be `${PROJECT_BINARY_DIR}/doc`.
-- If a setting belongs to the [shared settings](https://github.com/jfalcou/copacabana/wiki/The-Doxyfile), a project can
-  change it only after the `@INCLUDE` line.
-- The main page of a site is a Markdown file of `INPUT` that starts with `@mainpage` and a title. Without one, the main
-  page is empty.
-- For each entry of `TAGFILES`, `<url>/<name>.tag` is downloaded during a configure. If a download fails, a warning is
-  printed, and a copy from an earlier configure is used if there is one.
-- Symbols of `TAGFILES` can be linked to, but are removed from the search results of a site.
-- A block that defines `main` is run on Compiler Explorer when the page loads, and its output is displayed below. A
+- If the [documentation workflow](@ref documentation-workflow) deploys a site, `TARGET` must keep its default value and
+  `DESTINATION` must be `${PROJECT_BINARY_DIR}/doc`.
+- A project can change one of the [shared settings](@ref doxyfile) only after the `@INCLUDE` line.
+- The main page of a site is a Markdown file listed in `INPUT` that starts with `@mainpage` and a title. Without one,
+  the main page is empty.
+- At configure time, the function downloads `<url>/<name>.tag` for each entry of `TAGFILES`. If a download fails, it
+  prints a warning and uses the copy from an earlier run, if there is one.
+- Symbols from `TAGFILES` sites can be linked to, but are removed from the site's search results.
+- A block that defines `main` is run on Compiler Explorer when the page loads, and its output is displayed below it. A
   button opens it in Compiler Explorer.
-- CMake, shell, YAML, and JSON blocks are highlighted by [highlight.js](https://highlightjs.org). The language of a block
-  is the one given to its fence or to `@code`, or is found from the file name in `@snippet` and `@include`.
-- A library may need a version if Compiler Explorer has no `trunk` for it, such as `nanobench@4311`.
-- If the `Doxyfile` sets `PROJECT_LOGO`, the logo of every page links to the main page.
+- [highlight.js](https://highlightjs.org) highlights the CMake, shell, YAML, and JSON blocks. It takes the language
+  from the fence or from `@code`, or from the file name in `@snippet` and `@include`.
+- A library without a `trunk` on Compiler Explorer needs a version, such as `nanobench@4311`.
+- If the `Doxyfile` sets `PROJECT_LOGO`, every page's logo links to the main page.
 - If a repository was given to [`copa_project_version`](@ref copa_project_version), every page links to it from a GitHub
   corner.
-- If `head.html` exists in `SOURCE`, its content is added to the `<head>` of every page. It can contain the tags of a
-  [social card](https://github.com/jfalcou/copacabana/wiki/Cards-And-Unfurling).
+- If `head.html` exists in `SOURCE`, its content is added to the `<head>` of every page. It can contain
+  [social card](@ref cards-and-unfurling) tags.
 
 **Example**
 
-A site links to the documentation of another library, `mathlib`, and is written to the directory that the documentation
+The site of `mylib` links to the documentation of `mathlib` and is written to the directory that the documentation
 workflow deploys:
 
 @snippet documentation/CMakeLists.txt doxygen
@@ -103,8 +103,8 @@ copa_setup_pch( TARGET <name> [INTERFACES <target>...] [HEADERS <file>...]
 |---|---|---|
 | `TARGET` | required | prefix of the target, named `<TARGET>_pch` |
 | `INTERFACES` | none | targets linked to `<TARGET>_pch`, whose flags apply to the headers |
-| `HEADERS` | none | headers to precompile, relative to the source directory of the project |
-| `PROPERTIES` | none | properties and their values, set on the target by `set_target_properties` |
+| `HEADERS` | none | headers to precompile, relative to the project source directory |
+| `PROPERTIES` | none | properties and their values, set on the target with `set_target_properties` |
 | `AUTONOMOUS` | off | no `main` in the generated source, for headers that define one |
 
 **Creates**
@@ -117,22 +117,22 @@ copa_setup_pch( TARGET <name> [INTERFACES <target>...] [HEADERS <file>...]
 
 **Notes**
 
-- A unit reuses the headers if the target is its argument `PCH`. It must be declared after the target.
-- A unit must be compiled with the same flags as the headers, so `INTERFACES` should name the target that units link
+- A unit reuses the headers if its `PCH` argument is the target. The unit must be declared after the target.
+- A unit must be compiled with the same flags as the headers, so `INTERFACES` should list the target that units link
   against. If flags differ, Clang stops with an error, while GCC prints a warning and parses the headers again.
 - If [`copa_setup_standalone`](@ref copa_setup_standalone) was called earlier, its header is generated before the
-  precompilation. That header must be in the source directory, by the argument `DESTINATION`, since `HEADERS` accepts no
+  headers are precompiled. Write that header into the source directory with `DESTINATION`, since `HEADERS` accepts no
   absolute path.
 
 **Example**
 
-Two calls in the `CMakeLists.txt` of a test directory precompile `mylib.hpp` and build every unit with it:
+Two calls in a test directory's `CMakeLists.txt` precompile `mylib.hpp` and build every unit with it:
 
 @snippet precompiled-header/test/CMakeLists.txt pch
 
 ## copa_setup_precommit_hooks {#copa_setup_precommit_hooks}
 
-`copa_setup_precommit_hooks` adds a target that installs the [pre-commit](https://pre-commit.com) hooks of a project.
+`copa_setup_precommit_hooks` adds a target that installs a project's [pre-commit](https://pre-commit.com) hooks.
 
 ```cmake
 copa_setup_precommit_hooks( [QUIET] )
@@ -146,27 +146,26 @@ copa_setup_precommit_hooks( [QUIET] )
 
 **Creates**
 
-- `<project>-setup-hooks`, which runs `pre-commit install` in the source directory of the project
+- `<project>-setup-hooks`, which runs `pre-commit install` in the project source directory
 
 **Requires**
 
 - `pre-commit`. If it is not found, no target is created.
-- `.pre-commit-config.yaml` at the root of the repository. If it is missing, the configure prints no message, and the
-  installed hook refuses every commit.
+- `.pre-commit-config.yaml` at the repository root. If it is missing, the configure step prints no message, and the installed
+  hook rejects every commit.
 
 **Notes**
 
-- If the hooks are not installed or `pre-commit` is missing, each configure prints a reminder, which gives the command
-  to run.
+- If the hooks are not installed or `pre-commit` is missing, every configure prints a reminder with the
+  command to run.
 - No reminder is printed if the environment variable `CI` is defined, as it is on a GitHub runner.
-- The call has no effect in a source directory without `.git`, such as a release archive, or in a project added by
-  another one.
-- Hooks are found in a worktree, and in the directory that `core.hooksPath` names. `pre-commit` does not install hooks
-  if `core.hooksPath` is set, so they must be installed there by other means.
+- The call has no effect in a source directory without `.git`, such as a release archive, or in a subproject.
+- The function finds the hooks in a worktree and in the `core.hooksPath` directory. `pre-commit` does not install hooks
+  while `core.hooksPath` is set: install them in that directory another way.
 
 **Example**
 
-The call takes no argument, and the hooks are installed by one build:
+The call takes no argument. Building the target once installs the hooks:
 
 @snippet hooks/CMakeLists.txt hooks
 

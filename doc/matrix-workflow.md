@@ -161,7 +161,7 @@ ctest --test-dir build/gcc --preset gcc --build-config Debug -T MemCheck -j 2 --
   `uses:` resolves in the tree of the caller, and a `uses:` naming `jfalcou/copacabana` would pin one
   **COPACABANA** version for every caller.
 - Renaming a row renames its context, and a ruleset that still requires the old context
-  blocks the merge.
+  [blocks the merge](@ref troubleshooting-ruleset).
 - A row that differs from its preset by a single flag can pass that flag in `args`, such as
   `-DCMAKE_CXX_FLAGS=-stdlib=libc++`.
 - The runner and the default image are set per file, so each platform has its file. A file can also have a single row,
