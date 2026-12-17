@@ -15,12 +15,12 @@ around the build, or a job on self-hosted runners in a repository that the **COP
 ```yaml
 steps:
   - uses: actions/checkout@v7
-  - uses: jfalcou/copacabana/.github/actions/config@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+  - uses: jfalcou/copacabana/.github/actions/config@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       preset: gcc
       config: Debug
       targets: mylib-test
-  - uses: jfalcou/copacabana/.github/actions/test@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+  - uses: jfalcou/copacabana/.github/actions/test@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       preset: gcc
       config: Debug
@@ -67,12 +67,12 @@ jobs:
           - { preset: "gcc-aarch64", image: "cross-v1"   }
     steps:
       - uses: actions/checkout@v7
-      - uses: jfalcou/copacabana/.github/actions/config@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+      - uses: jfalcou/copacabana/.github/actions/config@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
         with:
           preset: ${{ matrix.compiler.preset }}
           config: ${{ matrix.config }}
           targets: mylib-test
-      - uses: jfalcou/copacabana/.github/actions/test@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+      - uses: jfalcou/copacabana/.github/actions/test@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
         with:
           preset: ${{ matrix.compiler.preset }}
           config: ${{ matrix.config }}

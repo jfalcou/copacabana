@@ -30,7 +30,7 @@ jobs:
     if: github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     steps:
-      - uses: jfalcou/copacabana/.github/actions/ci-cycle@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+      - uses: jfalcou/copacabana/.github/actions/ci-cycle@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
         with:
           sha: ${{ github.event.workflow_run.head_sha }}
           pr: ${{ github.event.workflow_run.pull_requests[0].number }}

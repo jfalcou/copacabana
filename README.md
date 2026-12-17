@@ -52,7 +52,7 @@ wget -P cmake https://github.com/cpm-cmake/CPM.cmake/releases/latest/download/CP
 ```cmake
 include(cmake/CPM.cmake)
 
-CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG v10.0.0)
+CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG v10.1.0)
 include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)
 ```
 
@@ -166,7 +166,7 @@ on:
 jobs:
   linux:
     name: Linux
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       file: .github/matrices/linux.yml
 ```
@@ -214,7 +214,7 @@ Dependabot updates neither: a new project's Dependabot settings ignore `jfalcou/
 ecosystem reads `CPMAddPackage`. This command prints the commit of a tag:
 
 ```bash
-git ls-remote https://github.com/jfalcou/copacabana refs/tags/v10.0.0
+git ls-remote https://github.com/jfalcou/copacabana refs/tags/v10.1.0
 ```
 
 Without CPM, a project that uses `FetchContent` or a vendored copy sets `COPACABANA_SOURCE_DIR` to the **COPACABANA**

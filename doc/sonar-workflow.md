@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: read
       id-token: write                  # exchanged for a token of SonarQube Cloud
-    uses: jfalcou/copacabana/.github/workflows/sonar.yml@main
+    uses: jfalcou/copacabana/.github/workflows/sonar.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
 ```
 
 ## Parameters
