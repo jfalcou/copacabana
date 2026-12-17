@@ -122,9 +122,9 @@ runs:
       run: |
         cd "$RUNNER_TEMP/ci-cycle"
         sed -i "s|@CHART@|$CHART|g" ci-cycle.md
-        existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
-          --jq '[.[] | select(.body | startswith("<!-- ci-cycle -->"))][0].id')
-        if [ -n "$existing" ] && [ "$existing" != "null" ]; then
+        existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
+          --jq '.[] | select(.body | startswith("<!-- ci-cycle -->")) | .id' | sed -n 1p)
+        if [ -n "$existing" ]; then
           gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F body=@ci-cycle.md > /dev/null
         else
           gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@ci-cycle.md > /dev/null
