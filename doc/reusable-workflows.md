@@ -10,12 +10,12 @@ A job of a project's workflow calls one with `uses:`, and that workflow sets the
 | [`sonar.yml`](@ref sonar-workflow) | analyzes the project on SonarQube Cloud |
 | [`matrix.yml`](@ref matrix-workflow) | runs a platform matrix whose rows come from a project file |
 | [`architectures.yml`](@ref architectures-workflow) | runs the rows of platform matrices with one job per architecture |
-| `integration.yml` | builds and tests a consumer of the installed project, one that fetches it with `FetchContent`, and one that fetches it with CPM |
-| `package-standalone.yml` | generates the single header and pushes it to the `standalone` branch |
-| `sanitizers.yml` | runs the tests under ASan and UBSan, with gcc and with clang |
-| `coverage.yml` | runs the tests under coverage and writes the rates to the job summary |
-| `precommit.yml` | runs the pre-commit hooks on every file, without a container |
-| `compile-cost.yml` | measures the compile cost of each unit, and compares it to `main` for a pull request |
+| [`integration.yml`](@ref integration-workflow) | builds and tests a consumer of the installed project, one that fetches it with `FetchContent`, and one that fetches it with CPM |
+| [`package-standalone.yml`](@ref standalone-workflow) | generates the single header and pushes it to the `standalone` branch |
+| [`sanitizers.yml`](@ref sanitizers-workflow) | runs the tests under ASan and UBSan, with gcc and with clang |
+| [`coverage.yml`](@ref coverage-workflow) | runs the tests under coverage and writes the rates to the job summary |
+| [`precommit.yml`](@ref precommit-workflow) | runs the pre-commit hooks on every file, without a container |
+| [`compile-cost.yml`](@ref compile-cost-workflow) | measures the compile cost of each unit, and compares it to `main` for a pull request |
 
 ## Example
 
