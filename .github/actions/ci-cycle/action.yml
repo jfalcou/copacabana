@@ -98,7 +98,15 @@ runs:
         ## A run on a cycle already kept stages nothing, and an empty commit fails.
         if ! git diff --cached --quiet; then
           git -c user.name=github-actions -c user.email=github-actions@github.com commit -q -m "Cycle of $SHA"
-          git push -q "$remote" HEAD:ci-cycle
+          for attempt in 1 2 3 4 5; do
+            git push -q "$remote" HEAD:ci-cycle && break
+            [ "$attempt" -lt 5 ] || exit 1
+            sleep "$attempt"
+            chart=$(git rev-parse HEAD)
+            git fetch -q --depth 1 "$remote" ci-cycle
+            git reset -q --hard FETCH_HEAD
+            git -c user.name=github-actions -c user.email=github-actions@github.com cherry-pick "$chart" > /dev/null
+          done
         fi
         ## Do not name the chart by the branch: a rerun keeps the URL, and the caches serve the previous chart.
         echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

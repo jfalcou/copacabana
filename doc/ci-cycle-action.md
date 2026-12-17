@@ -94,8 +94,6 @@ The trigger lists every unit workflow by its full name, since `workflow_run` mat
   contains each chart, so a report after a rerun changes their URLs.
 - For a pull request from a fork, GitHub gives `workflow_run` no pull request, so `pr` is empty and the report has no
   comment.
-- Two callers that push their charts at the same time can conflict: the later push is refused, and its comment is not
-  written.
 - To report a cycle again, give the caller a `workflow_dispatch` trigger with the inputs `sha` and `pr`, and pass
   `github.event.workflow_run.head_sha || inputs.sha` as `sha` and in the concurrency group, with the matching
   expression for `pr`.
