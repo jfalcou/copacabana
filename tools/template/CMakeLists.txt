@@ -34,15 +34,8 @@ copa_add_option(SAMPLE_EXTERNAL_DEPENDENCIES "Take dependencies from the environ
 
 if(SAMPLE_BUILD_TEST)
   include(${PROJECT_SOURCE_DIR}/cmake/compiler.cmake)
-
-  ## Where a package declared in dependencies.cmake is fetched: the option exists here and not before.
-  ## sample_get_package(TTS)
 endif()
 
-##======================================================================================================================
-## Summary Display, which the QUIET option of the project silences on its own. QUIET_OPTION is for the calls
-## below.
-##======================================================================================================================
 copa_show_options()
 
 if(NOT SAMPLE_QUIET)
@@ -101,12 +94,10 @@ if(SAMPLE_BUILD_TEST)
   enable_testing()
   add_subdirectory(test)
 
-  # After the test targets exist, so the coverage targets can depend on them
   if(SAMPLE_ENABLE_COVERAGE)
     copa_setup_coverage(sample_tests)
   endif()
 
-  # clang only: -fproc-stat-report is its flag. After the test targets, as the measurement rebuilds them.
   if(SAMPLE_COMPILE_COST)
     copa_setup_compile_cost(sample_tests)
   endif()

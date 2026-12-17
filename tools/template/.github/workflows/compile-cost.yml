@@ -19,8 +19,6 @@ concurrency:
 
 jobs:
   compile-cost:
-    ## Reading the reference off another run asks more than the contents scope the token defaults to, and keeping the
-    ## series asks for a write: the job that publishes it is the only one that uses it.
     permissions:
       actions: read
       contents: write
