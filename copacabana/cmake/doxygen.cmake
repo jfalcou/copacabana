@@ -221,6 +221,7 @@ const GODBOLT_OPTIONS   = \"${OPT_GODBOLT_OPTIONS}\"\n")
     set(COPA_EXTRA_HEAD "")
     if(EXISTS "${OPT_SOURCE}/head.html")
       file(READ "${OPT_SOURCE}/head.html" COPA_EXTRA_HEAD)
+      set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${OPT_SOURCE}/head.html")
     endif()
     configure_file("${COPACABANA_SOURCE_DIR}/copacabana/cmake/asset/base.html.in" "${DOXYGEN_GENERATED}/base.html"
                    @ONLY)

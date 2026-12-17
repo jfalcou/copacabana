@@ -10,6 +10,7 @@ Change Log {#changelog}
   * Edit the comment of the `ci-cycle` action on a pull request with more than 100 comments ([#234](https://github.com/jfalcou/copacabana/pull/234))
   * Configure the memory check of `ctest -T MemCheck` in a project created by `new-project.py` ([#235](https://github.com/jfalcou/copacabana/pull/235))
   * Write no LaTeX output in the Doxygen documentation ([#236](https://github.com/jfalcou/copacabana/pull/236))
+  * Reconfigure the documentation when `head.html` changes ([#237](https://github.com/jfalcou/copacabana/pull/237))
 
 # Version 10.1.0 - Janelas Abertas
 
