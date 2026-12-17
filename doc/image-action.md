@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: jfalcou/copacabana/.github/actions/image@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+      - uses: jfalcou/copacabana/.github/actions/image@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
         with:
           project: mylib
           setup: docker/setup.sh

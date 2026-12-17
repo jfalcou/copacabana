@@ -7,7 +7,7 @@ and once with clang.
 jobs:
   sanitizers:
     name: Sanitizers
-    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       image: ghcr.io/jfalcou/compilers:minimal-v1
       build-targets: mylib-test        # optional, the targets of the build preset otherwise

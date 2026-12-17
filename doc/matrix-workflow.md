@@ -7,7 +7,7 @@ file in the calling repository. Each row names a CMake preset.
 jobs:
   linux:
     name: Linux
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       file: .github/matrices/linux.yml
 ```

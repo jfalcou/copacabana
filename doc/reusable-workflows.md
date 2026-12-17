@@ -28,17 +28,17 @@ on:
 jobs:
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
 
   sanitizers:
     name: Sanitizers
-    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       image: ghcr.io/jfalcou/compilers:minimal-v1
 
   coverage:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       project: mylib
       image: ghcr.io/jfalcou/compilers:doc-v1
@@ -102,7 +102,7 @@ jobs:
     permissions:
       actions: read
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
     with:
       project: mylib
       image: ghcr.io/jfalcou/compilers:minimal-v1
@@ -116,7 +116,7 @@ outside the trusted organizations.
 Each `uses:` pins the full SHA of a **COPACABANA** commit, with the release tag in a comment:
 
 ```yaml
-uses: jfalcou/copacabana/.github/workflows/coverage.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0
+uses: jfalcou/copacabana/.github/workflows/coverage.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
 ```
 
 The **COPACABANA** `GIT_TAG` in `cmake/dependencies.cmake` names the same commit, so the workflows and the CMake
