@@ -35,9 +35,12 @@
         <tab type="user" url="@ref copa_setup_precommit_hooks" title="copa_setup_precommit_hooks"/>
       </tab>
     </tab>
-    <tab type="usergroup" visible="yes" title="Reusable workflows" url="@ref documentation-workflow">
+    <tab type="usergroup" visible="yes" title="Reusable workflows" url="@ref reusable-workflows">
+      <tab type="user" url="@ref architectures-workflow" title="Architectures"/>
       <tab type="user" url="@ref documentation-workflow" title="Documentation"/>
+      <tab type="user" url="@ref matrix-workflow" title="Matrix"/>
       <tab type="user" url="@ref sonar-workflow" title="Sonar"/>
+      <tab type="user" url="@ref presets" title="Presets"/>
     </tab>
     <tab type="user" url="@ref changelog" title="Change log"/>
   </navindex>
