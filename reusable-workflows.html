@@ -160,17 +160,17 @@ Example</h1>
 <div class="line">jobs:</div>
 <div class="line">  precommit:</div>
 <div class="line">    name: Meta Checks</div>
-<div class="line">    uses: jfalcou/copacabana/.github/workflows/precommit.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">    uses: jfalcou/copacabana/.github/workflows/precommit.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line"> </div>
 <div class="line">  sanitizers:</div>
 <div class="line">    name: Sanitizers</div>
-<div class="line">    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">    with:</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:minimal-v1</div>
 <div class="line"> </div>
 <div class="line">  coverage:</div>
 <div class="line">    name: Coverage</div>
-<div class="line">    uses: jfalcou/copacabana/.github/workflows/coverage.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">    uses: jfalcou/copacabana/.github/workflows/coverage.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:doc-v1</div>
@@ -232,7 +232,7 @@ Permissions</h1>
 <div class="line">    permissions:</div>
 <div class="line">      actions: read</div>
 <div class="line">      contents: write</div>
-<div class="line">    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:minimal-v1</div>
@@ -240,20 +240,20 @@ Permissions</h1>
 Pins</h1>
 <p>The SonarQube Cloud rule <span class="tt">githubactions:S7637</span> fails the quality gate on an action pinned by a tag whose owner is outside the trusted organizations.</p>
 <p>Each <span class="tt">uses:</span> pins the full SHA of a <b>COPACABANA</b> commit, with the release tag in a comment:</p>
-<div data-language="yaml"></div><div class="fragment"><div class="line">uses: jfalcou/copacabana/.github/workflows/coverage.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div data-language="yaml"></div><div class="fragment"><div class="line">uses: jfalcou/copacabana/.github/workflows/coverage.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 </div><!-- fragment --><p>The <b>COPACABANA</b> <span class="tt">GIT_TAG</span> in <span class="tt">cmake/dependencies.cmake</span> names the same commit, so the workflows and the CMake functions come from one version:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">include(cmake/CPM.cmake)</div>
 <div class="line"> </div>
 <div class="line">CPMAddPackage(</div>
 <div class="line">  NAME COPACABANA</div>
 <div class="line">  GITHUB_REPOSITORY jfalcou/copacabana</div>
-<div class="line">  GIT_TAG 39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">  GIT_TAG b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">)</div>
 <div class="line"> </div>
 <div class="line">include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)</div>
 </div><!-- fragment --><p><span class="tt">tools/new-project.py</span> pins both to the head of the <span class="tt">main</span> branch of <b>COPACABANA</b>, or to the commit given with <span class="tt">--copacabana-ref</span>.</p>
 <p>To stay on a release, pin the commit of its tag, which <span class="tt">git ls-remote</span> prints:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">git ls-remote https://github.com/jfalcou/copacabana refs/tags/v10.0.0</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">git ls-remote https://github.com/jfalcou/copacabana refs/tags/v10.1.0</div>
 </div><!-- fragment --><p>In a new project, <span class="tt">.github/dependabot.yml</span> has Dependabot update the action pins and the pre-commit hooks once a week, with one grouped pull request per ecosystem. Dependabot updates both the SHA of a pin and its tag comment.</p>
 <p>The <span class="tt">ignore</span> entry excludes the <span class="tt">jfalcou/*</span> references:</p>
 <div data-language="yaml"></div><div class="fragment"><div class="line">version: 2</div>

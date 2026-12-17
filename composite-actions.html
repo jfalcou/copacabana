@@ -141,12 +141,12 @@ $(function(){initNavTree('composite-actions.html','',''); });
 <p>Use <span class="tt">config</span> and <span class="tt">test</span> in a job that <a class="el" href="matrix-workflow.html" title="Matrix workflow"><span class="tt">matrix.yml</span></a> cannot run, such as a job with extra steps around the build, or a job on self-hosted runners in a repository that the <b>COPACABANA</b> account does not own:</p>
 <div data-language="yaml"></div><div class="fragment"><div class="line">steps:</div>
 <div class="line">  - uses: actions/checkout@v7</div>
-<div class="line">  - uses: jfalcou/copacabana/.github/actions/config@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">  - uses: jfalcou/copacabana/.github/actions/config@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">    with:</div>
 <div class="line">      preset: gcc</div>
 <div class="line">      config: Debug</div>
 <div class="line">      targets: mylib-test</div>
-<div class="line">  - uses: jfalcou/copacabana/.github/actions/test@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">  - uses: jfalcou/copacabana/.github/actions/test@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">    with:</div>
 <div class="line">      preset: gcc</div>
 <div class="line">      config: Debug</div>
@@ -199,12 +199,12 @@ Example</h1>
 <div class="line">          - { preset: &quot;gcc-aarch64&quot;, image: &quot;cross-v1&quot;   }</div>
 <div class="line">    steps:</div>
 <div class="line">      - uses: actions/checkout@v7</div>
-<div class="line">      - uses: jfalcou/copacabana/.github/actions/config@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">      - uses: jfalcou/copacabana/.github/actions/config@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">        with:</div>
 <div class="line">          preset: ${{ matrix.compiler.preset }}</div>
 <div class="line">          config: ${{ matrix.config }}</div>
 <div class="line">          targets: mylib-test</div>
-<div class="line">      - uses: jfalcou/copacabana/.github/actions/test@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">      - uses: jfalcou/copacabana/.github/actions/test@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">        with:</div>
 <div class="line">          preset: ${{ matrix.compiler.preset }}</div>
 <div class="line">          config: ${{ matrix.config }}</div>

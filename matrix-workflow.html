@@ -129,7 +129,7 @@ $(function(){initNavTree('matrix-workflow.html','',''); });
 <div data-language="yaml"></div><div class="fragment"><div class="line">jobs:</div>
 <div class="line">  linux:</div>
 <div class="line">    name: Linux</div>
-<div class="line">    uses: jfalcou/copacabana/.github/workflows/matrix.yml@39bc073d522268fd195ba150b67787276d3554d2 # v10.0.0</div>
+<div class="line">    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">    with:</div>
 <div class="line">      file: .github/matrices/linux.yml</div>
 </div><!-- fragment --><p><a class="el" href="architectures-workflow.html" title="Architectures workflow"><span class="tt">architectures.yml</span></a> reads the same files and builds every row of an architecture in a single job. <span class="tt">matrix.yml</span> ignores the keys that only <span class="tt">architectures.yml</span> reads: <span class="tt">slots</span> and <span class="tt">valgrind-job</span> in a file, and <span class="tt">job</span> and <span class="tt">runs-on</span> in a row.</p>
