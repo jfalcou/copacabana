@@ -44,6 +44,7 @@ PROJECT_NAME           = $(DOXYGEN_PROJECT_NAME)
 PROJECT_NUMBER         = v$(DOXYGEN_PROJECT_VERSION)
 OUTPUT_DIRECTORY       = $(DOXYGEN_OUPUT)
 HTML_OUTPUT            = ./
+GENERATE_LATEX         = NO
 
 ## Derived from the project's name rather than written out: a Doxyfile copied from elsewhere otherwise keeps the
 ## guard of the project it came from, and documents nothing. The tagfile is what lets another project link here.

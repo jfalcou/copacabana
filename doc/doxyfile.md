@@ -12,9 +12,6 @@ runs in that directory, so the relative paths in the `Doxyfile` resolve against 
 gives the sources, `INCLUDE_PATH` the directories that `#include` searches, and `EXAMPLE_PATH` those that `@include` and
 `@godbolt` search. A project with a logo adds `PROJECT_LOGO = logo.svg`, with the file beside the `Doxyfile`.
 
-`GENERATE_LATEX` is in neither file and keeps its [Doxygen default](https://www.doxygen.nl/manual/config.html), so a
-project without `GENERATE_LATEX = NO` also gets LaTeX output in the `latex` directory of `DESTINATION`.
-
 The script writes these settings, shown without the comments:
 
 ```
