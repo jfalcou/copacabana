@@ -48,6 +48,10 @@
       <tab type="user" url="@ref standalone-workflow" title="Standalone"/>
       <tab type="user" url="@ref presets" title="Presets"/>
     </tab>
+    <tab type="usergroup" visible="yes" title="Composite actions" url="@ref composite-actions">
+      <tab type="user" url="@ref ci-cycle-action" title="CI cycle"/>
+      <tab type="user" url="@ref image-action" title="Image"/>
+    </tab>
     <tab type="user" url="@ref changelog" title="Change log"/>
   </navindex>
 

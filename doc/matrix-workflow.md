@@ -157,7 +157,7 @@ ctest --test-dir build/gcc --preset gcc --build-config Debug -T MemCheck -j 2 --
 
 - A reusable workflow takes no list input, so `Read <file>` checks out the matrix file from the calling repository
   and passes its rows to the matrix job as outputs. The rows stay in YAML, with their comments.
-- The workflow writes its steps inline instead of calling the composite actions. A relative
+- The workflow writes its steps inline instead of calling the [composite actions](@ref composite-actions). A relative
   `uses:` resolves in the tree of the caller, and a `uses:` naming `jfalcou/copacabana` would pin one
   **COPACABANA** version for every caller.
 - Renaming a row renames its context, and a ruleset that still requires the old context
