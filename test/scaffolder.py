@@ -184,6 +184,19 @@ def main(root: str = ".") -> int:
         expect("a remote ending in .git is cloned once with it",
                "dotgit.git.git" not in fetch and "dotgit.git" in fetch)
 
+        empty = pathlib.Path(tmp, "empty-path")
+        empty.mkdir()
+        nogit = {**os.environ, "PATH": str(empty)}
+        out = run(sys.executable, "tools/new-project.py", str(pathlib.Path(tmp, "nogit")), "--remote",
+                  "https://github.com/someone/nogit", "--copacabana-ref", PIN, cwd=root, env=nogit)
+        expect("the scaffolder writes a project without git, given --copacabana-ref",
+               out.returncode == 0 and pathlib.Path(tmp, "nogit/CMakeLists.txt").is_file(), out.stderr[-300:])
+        out = run(sys.executable, "tools/new-project.py", str(pathlib.Path(tmp, "nogitref")), "--remote",
+                  "https://github.com/someone/nogitref", cwd=root, env=nogit)
+        expect("without git and --copacabana-ref, the scaffolder asks for the option, without a traceback",
+               out.returncode != 0 and "--copacabana-ref" in out.stderr and "Traceback" not in out.stderr,
+               out.stderr[-300:])
+
         longer = "a" * 51
         out = scaffold(root, str(pathlib.Path(tmp, longer)), "--name", longer)
         expect("the scaffolder exits with an error on a name of 51 characters, and writes nothing", out.returncode != 0

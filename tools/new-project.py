@@ -191,9 +191,11 @@ def is_script(path: Path) -> bool:
 def template_files() -> list[Path]:
     """The files of the template git knows, untracked ones included and ignored ones left out, so that a build tree
     under the template never reaches a project. Outside a checkout, every file under it."""
-    listed = subprocess.run(["git", "-C", str(TEMPLATE), "ls-files", "-z", "--cached", "--others",
-                             "--exclude-standard"], capture_output=True, text=True)
-    if listed.returncode == 0 and listed.stdout:
+    listed = None
+    if shutil.which("git"):
+        listed = subprocess.run(["git", "-C", str(TEMPLATE), "ls-files", "-z", "--cached", "--others",
+                                 "--exclude-standard"], capture_output=True, text=True)
+    if listed and listed.returncode == 0 and listed.stdout:
         return sorted(p for p in (TEMPLATE / name for name in set(listed.stdout.split("\0")) if name) if p.is_file())
     return sorted(p for p in TEMPLATE.rglob("*") if p.is_file())
 
@@ -322,6 +324,8 @@ def reformat(directory: Path) -> None:
 
 def copacabana_head() -> str:
     """The head of copacabana's main, or of the checkout this script runs from when the remote cannot be read."""
+    if not shutil.which("git"):
+        return ""
     try:
         listed = subprocess.run(["git", "ls-remote", "https://github.com/jfalcou/copacabana", "refs/heads/main"],
                                 capture_output=True, text=True, timeout=60)
