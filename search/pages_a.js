@@ -9,7 +9,7 @@ var searchData=
   ['a_20new_20project_6',['a new project',['../starting-a-project.html#autotoc_md167',1,'Files of a new project'],['../presets.html#autotoc_md131',1,'Presets of a new project']]],
   ['a_20project_7',['a project',['../project-anatomy.html',1,'Anatomy of a project'],['../starting-a-project.html',1,'Starting a project']]],
   ['a_20working_20directory_8',['&lt;span class=&quot;tt&quot;&gt;gcovr&lt;/span&gt; unable to infer a working directory',['../troubleshooting.html#autotoc_md182',1,'']]],
-  ['abertas_9',['Version 10.0.0 - Janelas Abertas',['../changelog.html#autotoc_md13',1,'']]],
+  ['abertas_9',['Abertas',['../changelog.html#autotoc_md13',1,'Version 10.0.0 - Janelas Abertas'],['../changelog.html#autotoc_md11',1,'Version 10.1.0 - Janelas Abertas']]],
   ['action_10',['action',['../ci-cycle-action.html',1,'CI cycle action'],['../image-action.html',1,'Image action']]],
   ['actions_11',['Composite actions',['../composite-actions.html',1,'']]],
   ['aliases_12',['Aliases',['../doxyfile.html#autotoc_md100',1,'']]],

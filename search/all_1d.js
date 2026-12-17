@@ -1,9 +1,9 @@
 var searchData=
 [
   ['values_0',['Project values',['../doxyfile.html#autotoc_md97',1,'']]],
-  ['version_1',['Upcoming version',['../changelog.html#autotoc_md11',1,'']]],
-  ['version_201_20água_20de_20beber_2',['Version 1 - Água de Beber',['../changelog.html#autotoc_md61',1,'']]],
-  ['version_2010_200_200_20janelas_20abertas_3',['Version 10.0.0 - Janelas Abertas',['../changelog.html#autotoc_md13',1,'']]],
+  ['version_201_20água_20de_20beber_1',['Version 1 - Água de Beber',['../changelog.html#autotoc_md61',1,'']]],
+  ['version_2010_200_200_20janelas_20abertas_2',['Version 10.0.0 - Janelas Abertas',['../changelog.html#autotoc_md13',1,'']]],
+  ['version_2010_201_200_20janelas_20abertas_3',['Version 10.1.0 - Janelas Abertas',['../changelog.html#autotoc_md11',1,'']]],
   ['version_202_20bim_20bom_4',['Version 2 - Bim Bom',['../changelog.html#autotoc_md57',1,'']]],
   ['version_203_20chega_20de_20saudade_5',['Version 3 - Chega de Saudade',['../changelog.html#autotoc_md53',1,'']]],
   ['version_204_20desafinado_6',['Version 4 - Desafinado',['../changelog.html#autotoc_md49',1,'']]],
