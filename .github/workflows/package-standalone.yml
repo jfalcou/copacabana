@@ -28,6 +28,10 @@ on:
         description: 'CMake options added to the build the standalone branch receives'
         type: string
         default: ''
+      compile-options:
+        description: 'Options of the g++ call that compiles the header before it is published'
+        type: string
+        default: '-std=c++20'
       timeout:
         description: 'Minutes a job may take before the runner is taken back'
         type: number
@@ -63,6 +67,15 @@ jobs:
         env:
           PROJECT: ${{ inputs.project }}
         run: cmake --build build --target "${PROJECT}-standalone"
+
+      - name: Compile standalone ${{ inputs.project }} header
+        shell: bash
+        env:
+          PROJECT: ${{ inputs.project }}
+          COMPILE_OPTIONS: ${{ inputs.compile-options }}
+        run: |
+          # shellcheck disable=SC2086 # a whole argument list, split on purpose
+          printf '#include "%s.hpp"\n' "$PROJECT" | g++ $COMPILE_OPTIONS -fsyntax-only -I build -x c++ -
 
       - name: Update standalone branch
         shell: bash

@@ -27,13 +27,15 @@ jobs:
 | `project` | required | lowercase project name, used in the options `<PROJECT>_BUILD_TEST=OFF` and `<PROJECT>_BUILD_DOCUMENTATION=OFF`, the target `<project>-standalone`, and the header `<project>.hpp` |
 | `image` | required | full reference of the job's container image |
 | `deploy-options` | none | extra `-D` options for the configure step, separated by spaces |
+| `compile-options` | `-std=c++20` | options of the `g++` call that compiles the header, separated by spaces |
 | `timeout` | `120` | minutes the job may take |
 
 ## Description
 
 The job configures the project into `build` with Ninja, with the tests and documentation turned off, and builds the
-`<project>-standalone` target. It then checks out `standalone`, copies `build/<project>.hpp` to the root of that
-branch, and commits it with `--allow-empty`, so every run adds a commit, even when the header is unchanged.
+`<project>-standalone` target. If the header does not compile, the job fails. It then checks out `standalone`, copies
+`build/<project>.hpp` to the root of that branch, and commits it with `--allow-empty`, so every run adds a commit, even
+when the header is unchanged.
 
 The commit author is `<PROJECT> Standalone Generator`, with the email `<project>@nowhere.com`.
 [github-push-action](https://github.com/ad-m/github-push-action) pushes the commit with the run's `GITHUB_TOKEN`. For a
@@ -42,6 +44,7 @@ project named `mylib`, the commands before the push are:
 ```sh
 cmake -S . -B build -G Ninja -DMYLIB_BUILD_TEST=OFF -DMYLIB_BUILD_DOCUMENTATION=OFF
 cmake --build build --target mylib-standalone
+printf '#include "mylib.hpp"\n' | g++ -std=c++20 -fsyntax-only -I build -x c++ -
 git fetch origin
 git checkout standalone
 cp build/mylib.hpp mylib.hpp
@@ -69,7 +72,7 @@ git commit --allow-empty -m "Latest MYLIB standalone"
   ```
 
 - The calling job grants `contents: write` and `pull-requests: write`, which the workflow's job declares.
-- The image provides a C++ compiler, CMake, Ninja, Python 3, and git.
+- The image provides `g++`, CMake, Ninja, Python 3, and git.
 
 ## Results
 
