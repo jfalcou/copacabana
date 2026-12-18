@@ -89,9 +89,8 @@ The trigger lists every unit workflow by its full name, since `workflow_run` mat
 - The trigger is in the calling project, since `workflow_run` names the workflows of that project.
 - GitHub reads a `workflow_run` trigger only from the default branch, so a caller added in a pull request reports
   nothing before the merge.
-- A later report, for the same commit or a newer one, edits the existing comment if that comment is among the first
-  100 of the pull request, and posts a new comment otherwise. The images in the comment link to the `ci-cycle` commit that
-  contains each chart, so a report after a rerun changes their URLs.
+- A later report, for the same commit or a newer one, edits the existing comment. The images in the comment link to
+  the `ci-cycle` commit that contains each chart, so a report after a rerun changes their URLs.
 - For a pull request from a fork, GitHub gives `workflow_run` no pull request, so `pr` is empty and the report has no
   comment.
 - To report a cycle again, give the caller a `workflow_dispatch` trigger with the inputs `sha` and `pr`, and pass
