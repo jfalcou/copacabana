@@ -173,6 +173,15 @@ def main(root: str = ".") -> int:
                out.returncode == 0 and script.is_file() and os.access(script, os.X_OK), (out.stderr[-300:], script))
         expect("the runner of a preset left out is not written", not (toolchains / "run_rvv128.sh").exists())
         expect("nothing of GitHub's is written", not (runner / ".github").exists())
+        pipeline = (runner / ".gitlab-ci.yml").read_text(encoding="utf-8")
+        expect("the GitLab pipeline has the job of the clang preset alone",
+               "PRESET: clang" in pipeline and "PRESET: gcc" not in pipeline, pipeline[-300:])
+
+        cross = pathlib.Path(tmp, "cross")
+        out = scaffold(root, str(cross), "--name", "cross", "--presets", "cross",
+                       remote="https://gitlab.example.org/team/cross")
+        expect("without the gcc and clang presets, no GitLab pipeline is written",
+               out.returncode == 0 and not (cross / ".gitlab-ci.yml").exists(), out.stderr[-300:])
 
         cpm_test = runner / "test/integration/cpm-test"
         included = re.search(r"include\(\$\{CMAKE_CURRENT_LIST_DIR\}/(\S+)\)",

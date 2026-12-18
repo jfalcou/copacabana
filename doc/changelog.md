@@ -12,6 +12,7 @@ Change Log {#changelog}
   * Write no LaTeX output in the Doxygen documentation ([#236](https://github.com/jfalcou/copacabana/pull/236))
   * Reconfigure the documentation when `head.html` changes ([#237](https://github.com/jfalcou/copacabana/pull/237))
   * Install the packages that `cmake/dependencies.cmake` declares in the `external-dependencies` job of a project created by `new-project.py` ([#238](https://github.com/jfalcou/copacabana/pull/238))
+  * Build and test the `gcc` and `clang` presets in the GitLab pipeline of a project created by `new-project.py` ([#240](https://github.com/jfalcou/copacabana/pull/240))
 
 # Version 10.1.0 - Janelas Abertas
 
