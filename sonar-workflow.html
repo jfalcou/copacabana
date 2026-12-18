@@ -137,7 +137,7 @@ $(function(){initNavTree('sonar-workflow.html','',''); });
 <div class="line">      contents: read</div>
 <div class="line">      id-token: write                  # exchanged for a token of SonarQube Cloud</div>
 <div class="line">    uses: jfalcou/copacabana/.github/workflows/sonar.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -147,14 +147,14 @@ Parameters</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">30</span>  </td><td class="markdownTableBodyNone">minutes the job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
 Preconditions</h1>
 <p>On SonarQube Cloud, the repository is imported as a project from GitHub, and Secretless analysis for GitHub Actions is enabled in the organization settings. Automatic Analysis is turned off in the Analysis Method of the project, since SonarQube Cloud refuses an analysis from a workflow while it is on.</p>
 <p>In the repository, the calling job grants <span class="tt">contents: read</span> and <span class="tt">id-token: write</span>. A <span class="tt">sonar-project.properties</span> file in the root directory contains the analysis settings, without the organization and the project key, which come with the token. The settings exclude images, which SonarQube Cloud would read as text, and coverage, since the workflow sends no report:</p>
 <div class="fragment"><div class="line">sonar.sources=.</div>
 <div class="line">sonar.exclusions=**/*.png</div>
 <div class="line">sonar.coverage.exclusions=**/*</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md154"></a>
 Results</h1>
 <ul>
 <li>After a push, SonarQube Cloud updates the findings of the branch.</li>
@@ -162,7 +162,7 @@ Results</h1>
 <li>For a pull request from a fork, <span class="tt">Analysis</span> is skipped, since GitHub gives it no token.</li>
 <li>Every pull request of a stack is analyzed, the lower ones included.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md155"></a>
 Notes</h1>
 <ul>
 <li>C++ files are analyzed without a build, so the job needs no compiler.</li>

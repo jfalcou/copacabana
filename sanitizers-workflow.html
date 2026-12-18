@@ -133,7 +133,7 @@ $(function(){initNavTree('sanitizers-workflow.html','',''); });
 <div class="line">    with:</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:minimal-v1</div>
 <div class="line">      build-targets: mylib-test        # optional, the targets of the build preset otherwise</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md145"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -147,27 +147,27 @@ Parameters</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">minutes a job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md146"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
 Description</h1>
 <p>Each job configures its preset, then builds and tests its <span class="tt">Debug</span> configuration. A non-empty <span class="tt">build-targets</span> adds <span class="tt">--target</span> to the build, and a non-empty <span class="tt">test-targets</span> adds <span class="tt">-R</span> to <span class="tt">ctest</span>. Since <span class="tt">ctest</span> runs with <span class="tt">--no-tests=error</span>, a <span class="tt">test-targets</span> expression that matches no test fails the job. For the gcc job, with the default values, the commands are:</p>
 <div data-language="sh"></div><div class="fragment"><div class="line">cmake --preset gcc-sanitize</div>
 <div class="line">cmake --build --preset gcc-sanitize --config Debug --parallel 2</div>
 <div class="line">ctest --preset gcc-sanitize --build-config Debug -j 2 --output-on-failure --no-tests=error</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
 Preconditions</h1>
 <ul>
 <li>The project has configure, build, and test presets named <span class="tt">gcc-sanitize</span> and <span class="tt">clang-sanitize</span>, which <span class="tt">tools/new-project.py</span> writes among the <a class="el" href="presets.html" title="Presets">presets</a> of a new project.</li>
 <li>Each configure preset turns on the option that guards the project's call to <a class="el" href="sanitizers-and-coverage.html#copa_setup_sanitizers" title="copa_setup_sanitizers"><span class="tt">copa_setup_sanitizers</span></a> with <span class="tt">ENABLE_ASAN</span> and <span class="tt">ENABLE_UBSAN</span>.</li>
 <li>The image provides gcc, clang, CMake, and the generator of the presets.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
 Results</h1>
 <ul>
 <li>Two jobs, <span class="tt">gcc (ASan+UBSan)</span> and <span class="tt">clang (ASan+UBSan)</span>, on <span class="tt">ubuntu-latest</span>. When one job fails, the other goes on. A ruleset can require each as <span class="tt">&lt;calling job&gt; / &lt;job&gt;</span>, such as <span class="tt">Sanitizers / gcc (ASan+UBSan)</span>.</li>
 <li>A sanitizer error fails its test.</li>
 <li>On a pull request below the top of a stack, both jobs run without a container and skip their steps, unless the pull request has the <span class="tt">ci:full</span> label. Each check passes under the name a ruleset requires.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
 Notes</h1>
 <ul>
 <li>Under a single-config generator, <span class="tt">--config Debug</span> has no effect and the preset sets the build type. The presets of a new project use <span class="tt">Ninja Multi-Config</span>.</li>

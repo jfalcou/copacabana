@@ -126,7 +126,7 @@ $(function(){initNavTree('presets.html','',''); });
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2presets"></a></p>
 <p>Several reusable workflows run CMake and CTest with <span class="tt">--preset</span>, as do the <span class="tt">config</span> and <span class="tt">test</span> <a class="el" href="composite-actions.html" title="Composite actions">composite actions</a>. The workflows use fixed preset names. <span class="tt">compile-cost.yml</span> takes another through its <span class="tt">preset</span> input, and <span class="tt">matrix.yml</span> and <span class="tt">architectures.yml</span> build the presets that their matrix files list.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 Workflow presets</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -154,7 +154,7 @@ Workflow presets</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="standalone-workflow.html" title="Standalone workflow"><span class="tt">package-standalone.yml</span></a>  </td><td class="markdownTableBodyNone"><span class="tt">&lt;project&gt;-standalone</span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
 Example</h1>
 <p>When <span class="tt">compile-cost.yml</span> measures a project named <span class="tt">mylib</span>, it uses four presets:</p>
 <ul>
@@ -179,7 +179,7 @@ Example</h1>
 <div class="line">    { &quot;name&quot;: &quot;clang-compile-cost&quot;, &quot;configurePreset&quot;: &quot;clang-compile-cost&quot; }</div>
 <div class="line">  ]</div>
 <div class="line">}</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
 Presets of a new project</h1>
 <p>The template that <a class="el" href="starting-a-project.html" title="Starting a project"><span class="tt">tools/new-project.py</span></a> copies uses version 4 of the presets format. It declares 27 configure presets, 7 of them hidden, and 21 build and 21 test presets, with <span class="tt">base-build</span> and <span class="tt">base-test</span> hidden.</p>
 <p><span class="tt">tools/new-project.py</span> writes the groups or presets given to <span class="tt">--presets</span>, <span class="tt">native</span> by default:</p>
@@ -234,7 +234,7 @@ Presets of a new project</h1>
 <p>A toolchain file is written only when a selected preset uses it.</p>
 <p>The <span class="tt">cross</span> toolchain files use the compilers and emulators of the <span class="tt">cross-v1</span> and <span class="tt">wasm-v1</span> <a class="el" href="reusable-workflows.html" title="Reusable workflows">images</a>, and the <span class="tt">intel</span> ones those of <span class="tt">sycl-v1</span>. Any image with the same toolchains works.</p>
 <p>The <span class="tt">cross</span> toolchain files set <span class="tt">CMAKE_CROSSCOMPILING_CMD</span> to QEMU for the ARM and PowerPC presets, to <span class="tt">run_wasm.sh</span> for <span class="tt">wasm</span>, and to <span class="tt">run_rvv128.sh</span> for <span class="tt">rvv128</span>. Both scripts are written with their toolchain file, in the same directory.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
 Notes</h1>
 <p>A workflow preset must use the same toolchain, instruction set, flags, and defines as the other CI jobs.</p>
 <p>A <span class="tt">sanitizers.yml</span>, <span class="tt">coverage.yml</span>, or <span class="tt">compile-cost.yml</span> preset that sets only the compiler leaves <span class="tt">CMAKE_CXX_FLAGS</span> empty, and builds without the flags and defines that the matrix rows pass. </p>

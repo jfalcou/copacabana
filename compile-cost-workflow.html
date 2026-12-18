@@ -140,7 +140,7 @@ $(function(){initNavTree('compile-cost-workflow.html','',''); });
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:minimal-v1</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -160,7 +160,7 @@ Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">minutes a job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 Example</h1>
 <p>The following call leaves out the units whose target names start with <span class="tt">doc.</span> and records the series:</p>
 <div data-language="yaml"></div><div class="fragment"><div class="line">jobs:</div>
@@ -175,23 +175,23 @@ Example</h1>
 <div class="line">      image: ghcr.io/jfalcou/compilers:minimal-v1</div>
 <div class="line">      series: true</div>
 <div class="line">      exclude: &#39;^doc\.&#39;</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
 Description</h1>
 <p>The <span class="tt">Compile Cost</span> job configures the preset, then builds <span class="tt">&lt;project&gt;-compile-cost-report</span>, which rebuilds every measured unit from a clean tree with <span class="tt">jobs</span> concurrent compilations.</p>
 <p>These two commands reproduce the measurement of the example locally:</p>
 <div data-language="sh"></div><div class="fragment"><div class="line">cmake --preset clang-compile-cost -DCOPA_COMPILE_COST_EXCLUDE=&#39;^doc\.&#39;</div>
 <div class="line">CMAKE_BUILD_PARALLEL_LEVEL=2 cmake --build --preset clang-compile-cost --target mylib-compile-cost-report</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
 Reference</h2>
 <p>For a pull request, the reference is the <span class="tt">&lt;project&gt;-compile-cost-reference</span> artifact that the latest successful run of the calling workflow file left on <span class="tt">main</span>.</p>
 <p>Its CSV is passed at configure time as <span class="tt">COPA_COMPILE_COST_BASELINE</span>.</p>
 <p>Without that artifact, the pull request is measured without deltas. The artifact is missing before the first merge, after it expires, and when that run was not a push. The summary then starts with <span class="tt">No reference from main was found, so this run has no delta.</span></p>
 <p>Call <span class="tt">compile-cost.yml</span> from a dedicated workflow file. A failed job elsewhere in the same file fails the run, and the pull requests that follow take their reference from an older run.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 Exclusions</h2>
 <p>If <span class="tt">exclude</span> is set, its expression is passed at configure time as <span class="tt">COPA_COMPILE_COST_EXCLUDE</span> and printed at the top of the summary. The <span class="tt">EXCLUDE</span> and <span class="tt">BASELINE</span> arguments of <span class="tt">copa_setup_compile_cost</span> override these variables.</p>
 <p>The expression must leave at least one unit, or the configure step fails.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
 Summary</h2>
 <p>The job summary starts with these totals:</p>
 <ul>
@@ -208,11 +208,11 @@ Summary</h2>
 <li>with a reference, the units that grew the most, ten at most</li>
 <li>for each module, its three heaviest units, with modules sorted by decreasing CPU time</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
 Series</h2>
 <p>If <span class="tt">series</span> is <span class="tt">true</span>, each push also runs the <span class="tt">Compile Cost Series</span> job, which adds the CSV of its commit, <span class="tt">&lt;sha&gt;.csv</span>, to the <span class="tt">ct-measures</span> branch and its totals to <span class="tt">index.json</span>. The first such run creates the branch.</p>
 <p>A second run for the same commit replaces its entry in <span class="tt">index.json</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
 Preconditions</h1>
 <ul>
 <li>The preset must exist as both a configure and a build preset, with the binary directory <span class="tt">build/&lt;preset&gt;</span>.</li>
@@ -222,7 +222,7 @@ Preconditions</h1>
 <li>The image provides Clang, CMake, Python 3, the generator of the preset, and curl when <span class="tt">series</span> is set.</li>
 <li>The calling job must grant <span class="tt">actions: read</span>, to download artifacts across runs, and <span class="tt">contents: write</span>, for <span class="tt">Compile Cost Series</span>. GitHub checks the permissions of every job before starting any, so <span class="tt">contents: write</span> is required even when <span class="tt">series</span> is <span class="tt">false</span>.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 Results</h1>
 <ul>
 <li>The <span class="tt">Compile Cost</span> job, on an <span class="tt">ubuntu-latest</span> runner, and the <span class="tt">Compile Cost Series</span> job after a push with <span class="tt">series: true</span>.</li>
@@ -232,7 +232,7 @@ Results</h1>
 <li>The artifact is uploaded even if a previous step failed, provided its files exist.</li>
 <li>On a pull request below the top of a stack, <span class="tt">Compile Cost</span> is skipped unless the pull request has the <span class="tt">ci:full</span> label. A skipped job reports success to a ruleset.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
 Notes</h1>
 <ul>
 <li>Two runs of the same code give the same peak memory to the MiB, while their CPU time varies by a fifth, so a memory difference is significant and a time difference of that order is noise.</li>

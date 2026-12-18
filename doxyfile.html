@@ -127,10 +127,9 @@ $(function(){initNavTree('doxyfile.html','',''); });
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2doxyfile"></a></p>
 <p>A project's <span class="tt">Doxyfile</span> contains its Doxygen settings and includes the shared <b>COPACABANA</b> settings on its last line.</p>
 <p>The file is in the <span class="tt">SOURCE</span> directory of <a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a>, <span class="tt">doc/</span> by default. Doxygen runs in that directory, so the relative paths in the <span class="tt">Doxyfile</span> resolve against it.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 Example</h1>
 <p><a class="el" href="starting-a-project.html" title="Starting a project"><span class="tt">tools/new-project.py</span></a> writes six settings and the <span class="tt">@INCLUDE</span> of the shared settings. <span class="tt">INPUT</span> gives the sources, <span class="tt">INCLUDE_PATH</span> the directories that <span class="tt">#include</span> searches, and <span class="tt">EXAMPLE_PATH</span> those that <span class="tt">@include</span> and <span class="tt">@godbolt</span> search. A project with a logo adds <span class="tt">PROJECT_LOGO = logo.svg</span>, with the file beside the <span class="tt">Doxyfile</span>.</p>
-<p><span class="tt">GENERATE_LATEX</span> is in neither file and keeps its <a href="https://www.doxygen.nl/manual/config.html">Doxygen default</a>, so a project without <span class="tt">GENERATE_LATEX = NO</span> also gets LaTeX output in the <span class="tt">latex</span> directory of <span class="tt">DESTINATION</span>.</p>
 <p>The script writes these settings, shown without the comments:</p>
 <div class="fragment"><div class="line">PROJECT_BRIEF          = &quot;What the library does, in one line&quot;</div>
 <div class="line">INPUT                  = ../include .</div>
@@ -139,7 +138,7 @@ Example</h1>
 <div class="line">SEPARATE_MEMBER_PAGES  = YES</div>
 <div class="line">TOC_INCLUDE_HEADINGS   = 5</div>
 <div class="line">@INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 Order of settings</h1>
 <p>The <span class="tt">@INCLUDE</span> line comes after the project's settings. A shared setting that the project sets before the line takes the shared value, so the theme settings stay intact.</p>
 <p>A project overrides a shared value with a setting after the line. Leave <span class="tt">QUIET</span>, <span class="tt">WARNINGS</span>, <span class="tt">WARN_AS_ERROR</span>, and <span class="tt">WARN_LOGFILE</span> at their defaults: the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a> reads the warnings from Doxygen's output.</p>
@@ -149,7 +148,7 @@ Order of settings</h1>
 <div class="line">HTML_EXTRA_FILES      += card.png</div>
 <div class="line">PREDEFINED            += &quot;MYLIB_ABI=inline&quot;</div>
 <div class="line">HTML_EXTRA_STYLESHEET += mine.css</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
 Project values</h1>
 <p>The shared settings are in <span class="tt">copacabana/cmake/asset/base.doxyfile</span>, which the <span class="tt">Doxyfile</span> includes through <span class="tt">$(DOXYGEN_ASSETS)</span>. <a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> sets that variable, and the ones below, in Doxygen's environment.</p>
 <p>The project's values come from that environment and stay out of its <span class="tt">Doxyfile</span>:</p>
@@ -177,7 +176,7 @@ Project values</h1>
 </table>
 <p><span class="tt">color.css</span> is generated from the same arguments, so the widgets that Doxygen tints match the color of the theme stylesheet.</p>
 <p>The <span class="tt">&lt;PROJECT&gt;_DOXYGEN_INVOKED</span> guard is defined while Doxygen runs, and code can test it to hide an implementation from the pages.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
 Theme</h1>
 <p>The theme is doxygen-awesome, in its sidebar-only variant:</p>
 <table class="markdownTable">
@@ -201,7 +200,7 @@ Theme</h1>
 <td class="markdownTableBodyNone"><span class="tt">PAGE_OUTLINE_PANEL</span>  </td><td class="markdownTableBodyNone"><span class="tt">NO</span>  </td></tr>
 </table>
 <p>The four sidebar settings are set even where they equal the Doxygen default, so a project that turns the index off before the <span class="tt">@INCLUDE</span> still gets the theme value. A wrong value breaks the header without an error.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 Page content</h1>
 <p>A page shows only the documented interface:</p>
 <table class="markdownTable">
@@ -223,7 +222,7 @@ Page content</h1>
 <p>With <span class="tt">MACRO_EXPANSION</span> and <span class="tt">EXPAND_ONLY_PREDEF</span> at <span class="tt">YES</span>, Doxygen expands only the macros in <span class="tt">PREDEFINED</span>, and the other macros of an interface appear as written.</p>
 <p><span class="tt">INPUT_FILTER</span> runs <span class="tt">filter.py</span> on every source. Each name in a <span class="tt">_::</span> namespace is replaced by the token <span class="tt">&lt;project&gt;_implementation_defined</span>, which <span class="tt">copacabana.js</span> displays as <span class="tt">/*implementation defined*/</span>.</p>
 <p><span class="tt">USE_MATHJAX</span> renders the formulas with MathJax 2.7.1, loaded from cdnjs.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
 Aliases</h1>
 <p><span class="tt">ALIASES</span> adds these commands:</p>
 <table class="markdownTable">
@@ -242,7 +241,7 @@ Aliases</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">@regular</span>, <span class="tt">@semiregular</span>, <span class="tt">@swappable</span>, <span class="tt">@nullable</span>  </td><td class="markdownTableBodyNone">link to the concept or named requirement on cppreference  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 Extra files</h1>
 <p>The files in <span class="tt">HTML_EXTRA_FILES</span> are copied beside the pages:</p>
 <table class="markdownTable">

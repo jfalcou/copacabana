@@ -140,7 +140,7 @@ $(function(){initNavTree('standalone-workflow.html','',''); });
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:minimal-v1</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md154"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md156"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -154,7 +154,7 @@ Parameters</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">minutes the job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md155"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md157"></a>
 Description</h1>
 <p>The job configures the project into <span class="tt">build</span> with Ninja, with the tests and documentation turned off, and builds the <span class="tt">&lt;project&gt;-standalone</span> target. It then checks out <span class="tt">standalone</span>, copies <span class="tt">build/&lt;project&gt;.hpp</span> to the root of that branch, and commits it with <span class="tt">--allow-empty</span>, so every run adds a commit, even when the header is unchanged.</p>
 <p>The commit author is <span class="tt">&lt;PROJECT&gt; Standalone Generator</span>, with the email <span class="tt">&lt;project&gt;@nowhere.com</span>. <a href="https://github.com/ad-m/github-push-action">github-push-action</a> pushes the commit with the run's <span class="tt">GITHUB_TOKEN</span>. For a project named <span class="tt">mylib</span>, the commands before the push are:</p>
@@ -165,7 +165,7 @@ Description</h1>
 <div class="line">cp build/mylib.hpp mylib.hpp</div>
 <div class="line">git add mylib.hpp</div>
 <div class="line">git commit --allow-empty -m &quot;Latest MYLIB standalone&quot;</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md156"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md158"></a>
 Preconditions</h1>
 <ul>
 <li><p class="startli">The project has the target <span class="tt">&lt;project&gt;-standalone</span>, which is the default target name of <a class="el" href="packaging-and-install.html#copa_setup_standalone" title="copa_setup_standalone"><span class="tt">copa_setup_standalone</span></a>. With the arguments below, <span class="tt">copa_setup_standalone</span> generates <span class="tt">&lt;project&gt;.hpp</span> at the root of the build directory from <span class="tt">include/&lt;project&gt;/&lt;project&gt;.hpp</span>. The target exists only if CMake finds a Python interpreter at configure time:</p>
@@ -184,13 +184,13 @@ Preconditions</h1>
 <li>The calling job grants <span class="tt">contents: write</span> and <span class="tt">pull-requests: write</span>, which the workflow's job declares.</li>
 <li>The image provides a C++ compiler, CMake, Ninja, Python 3, and git.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md157"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md159"></a>
 Results</h1>
 <ul>
 <li>One job, <span class="tt">package-standalone</span>, on <span class="tt">ubuntu-latest</span>.</li>
 <li>One commit on <span class="tt">standalone</span> per run, with the message <span class="tt">Latest &lt;PROJECT&gt; standalone</span> and <span class="tt">&lt;project&gt;.hpp</span> at the root of the branch.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md158"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md160"></a>
 Notes</h1>
 <ul>
 <li>Since the header is generated with the tests and documentation turned off, a project whose tests or documentation fail to configure still publishes its header.</li>

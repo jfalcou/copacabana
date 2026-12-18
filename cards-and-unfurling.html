@@ -174,8 +174,7 @@ Notes</h1>
 <li>Every URL, including the image, must be absolute: the site that unfurls a link fetches each URL from its servers, which cannot resolve a relative path.</li>
 <li>Every page gets the same tags, with <span class="tt">canonical</span> and <span class="tt">og:url</span> set to the site root.</li>
 <li>Doxygen expands <span class="tt">$</span> keywords such as <span class="tt">$title</span> in the HTML header, so it alters any <span class="tt">$</span> in <span class="tt">head.html</span>.</li>
-<li><span class="tt">head.html</span> is read at configure time, and a build does not reconfigure: rerun <span class="tt">cmake</span> after changing it.</li>
-<li>The name on the card has the <span class="tt">--primary-dark-color</span> of the site, whose lightness is <span class="tt">COLOR_LIGHTNESS</span> minus 20. <span class="tt">make-card.py</span> raises that lightness to at least 25 and the site does not, so with a <span class="tt">COLOR_LIGHTNESS</span> below 45 the name is lighter on the card than on the site.</li>
+<li>The name on the card has the <span class="tt">--primary-dark-color</span> of the site, whose lightness is <span class="tt">COLOR_LIGHTNESS</span> minus 20.</li>
 <li>No build step regenerates the PNG or reads the SVG. </li>
 </ul>
 </div></div><!-- contents -->

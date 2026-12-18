@@ -133,7 +133,7 @@ $(function(){initNavTree('index.html','',''); });
 <li>reusable workflows and composite actions for CI</li>
 </ul>
 <p>The <a class="el" href="cmake-functions.html" title="CMake functions">CMake functions</a>, named <span class="tt">copa_*</span>, need CMake 3.24 and work with any CI system. The matrix, sanitizer, coverage, and compile cost workflows build a project through its CMake presets. <span class="tt">tools/new-project.py</span> <a class="el" href="starting-a-project.html" title="Starting a project">creates a new project</a> from the <b>COPACABANA</b> template.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 CMake functions</h2>
 <p>A project keeps a copy of <a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a> in <span class="tt">cmake/</span>, fetches <b>COPACABANA</b> with it, and includes the file that declares every function:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">include(cmake/CPM.cmake)</div>
@@ -149,7 +149,7 @@ CMake functions</h2>
 <p>CPM sets <span class="tt">COPACABANA_SOURCE_DIR</span> to the <b>COPACABANA</b> source directory. A project that uses <span class="tt">FetchContent</span> or a vendored copy must set it before the <span class="tt">include</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">FetchContent_MakeAvailable(copacabana)</div>
 <div class="line">set(COPACABANA_SOURCE_DIR ${copacabana_SOURCE_DIR})</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Workflows</h2>
 <p><span class="tt">uses:</span> accepts a <b>COPACABANA</b> tag, branch, or commit. A project pins the full commit SHA, with the tag in a comment, since a tag or a branch can move.</p>
 <p>A project's <span class="tt">GIT_TAG</span> and <span class="tt">uses:</span> lines point to the same commit and move together, so the functions and the workflows come from one version. This job calls the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a>:</p>

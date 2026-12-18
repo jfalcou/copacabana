@@ -150,7 +150,7 @@ $(function(){initNavTree('composite-actions.html','',''); });
 <div class="line">    with:</div>
 <div class="line">      preset: gcc</div>
 <div class="line">      config: Debug</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 Parameters</h1>
 <p><span class="tt">config</span> takes the following inputs:</p>
 <table class="markdownTable">
@@ -182,7 +182,7 @@ Parameters</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">memcheck</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">true</span> runs the tests a second time under valgrind, and any other value runs them once  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
 Example</h1>
 <p>The following job builds and tests two presets in two configurations, each preset in its row's image:</p>
 <div data-language="yaml"></div><div class="fragment"><div class="line">jobs:</div>
@@ -208,7 +208,7 @@ Example</h1>
 <div class="line">        with:</div>
 <div class="line">          preset: ${{ matrix.compiler.preset }}</div>
 <div class="line">          config: ${{ matrix.config }}</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
 Description</h1>
 <p><span class="tt">config</span> runs its configure and build commands in a single step:</p>
 <ul>
@@ -223,7 +223,7 @@ Description</h1>
 <div class="line">cmake --build --preset gcc --config Debug --parallel 2</div>
 <div class="line">ctest --preset gcc --build-config Debug -j 2 --output-on-failure</div>
 <div class="line">ctest --test-dir build/gcc --preset gcc --build-config Debug -T MemCheck -j 2 --output-on-failure</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
 Preconditions</h1>
 <ul>
 <li>The preset passed to <span class="tt">config</span> exists as a configure and a build preset, and the preset passed to <span class="tt">test</span> exists as a test preset.</li>
@@ -231,7 +231,7 @@ Preconditions</h1>
 <li>The job provides the compiler, CMake, and the preset's generator, from its container or its runner.</li>
 <li>With <span class="tt">memcheck: true</span>, valgrind is installed, the preset's binary directory is <span class="tt">build/&lt;preset&gt;</span>, and the project calls <span class="tt">include(CTest)</span>, which the <a href="https://cmake.org/cmake/help/latest/manual/ctest.1.html#ctest-memcheck-step">memory check</a> of <span class="tt">ctest -T MemCheck</span> requires.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
 Notes</h1>
 <ul>
 <li><span class="tt">targets</span> is a list of build targets for <span class="tt">config</span>, and a regular expression matching tests for <span class="tt">test</span>.</li>

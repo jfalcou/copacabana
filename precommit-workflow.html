@@ -130,7 +130,7 @@ $(function(){initNavTree('precommit-workflow.html','',''); });
 <div class="line">  precommit:</div>
 <div class="line">    name: Meta Checks</div>
 <div class="line">    uses: jfalcou/copacabana/.github/workflows/precommit.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -142,22 +142,22 @@ Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">minutes the job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 Description</h1>
 <p>The default of <span class="tt">python-version</span> is a fixed minor version, since <span class="tt">3.x</span> would select a new Python release before the wheels of <span class="tt">pre-commit</span> and its dependencies exist for it.</p>
 <p>The job checks out the repository, installs Python and <span class="tt">pre-commit</span>, then runs the commands below. <span class="tt">--only-binary ":all:"</span> installs only wheels, so no dependency of <span class="tt">pre-commit</span> runs a setup script:</p>
 <div data-language="sh"></div><div class="fragment"><div class="line">pip install --only-binary &quot;:all:&quot; pre-commit==4.6.2</div>
 <div class="line">pre-commit run --all-files --show-diff-on-failure --color=always</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
 Preconditions</h1>
 <p>The repository has a <a href="https://pre-commit.com/#adding-pre-commit-plugins-to-your-project"><span class="tt">.pre-commit-config.yaml</span></a> at its root. <span class="tt">tools/new-project.py</span> writes this file, and <a class="el" href="documentation-and-tooling.html#copa_setup_precommit_hooks" title="copa_setup_precommit_hooks"><span class="tt">copa_setup_precommit_hooks</span></a> declares a target that installs its hooks in a local clone.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
 Results</h1>
 <ul>
 <li>One job, <span class="tt">Pre-commit</span>, on <span class="tt">ubuntu-latest</span>, which fails if a hook fails or modifies a file. Its log shows the diff of the modified files.</li>
 <li>On a pull request below the top of a stack, the job skips its steps unless the pull request has the <span class="tt">ci:full</span> label. Its check passes under the name a ruleset requires.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
 Notes</h1>
 <ul>
 <li>In a new project, the calling job is named <span class="tt">Meta Checks</span>, so the check's context is <span class="tt">Meta Checks / Pre-commit</span>. Renaming the calling job or the <span class="tt">Pre-commit</span> job changes the context, and a ruleset that still requires the old context then blocks every merge without any failed check.</li>
