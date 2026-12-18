@@ -95,6 +95,9 @@ def main(root: str = ".") -> int:
         out = run("cmake", "-S", full, "-B", f"{full}/build", "-G", "Ninja",
                   f"-DCPM_COPACABANA_SOURCE={root}", "-DMYLIB_BUILD_DOCUMENTATION=ON")
         expect("what it wrote configures", out.returncode == 0, out.stderr[-300:])
+        dart = pathlib.Path(full, "build/DartConfiguration.tcl")
+        expect("what it wrote configures the memory check of ctest",
+               dart.is_file() and "MemoryCheckCommand:" in dart.read_text(encoding="utf-8"))
 
         out = run("cmake", "--build", f"{full}/build", "--target", "mylib-test", "mylib-doxygen", "--parallel", "2")
         expect("what it declares builds", out.returncode == 0, out.stderr[-300:])

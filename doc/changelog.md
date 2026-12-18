@@ -8,6 +8,7 @@ Change Log {#changelog}
   * Allow `new-project.py` to run without git when it is called with `--copacabana-ref` ([#232](https://github.com/jfalcou/copacabana/pull/232))
   * Retry the push of the chart of the `ci-cycle` action when another run pushed first ([#233](https://github.com/jfalcou/copacabana/pull/233))
   * Edit the comment of the `ci-cycle` action on a pull request with more than 100 comments ([#234](https://github.com/jfalcou/copacabana/pull/234))
+  * Configure the memory check of `ctest -T MemCheck` in a project created by `new-project.py` ([#235](https://github.com/jfalcou/copacabana/pull/235))
 
 # Version 10.1.0 - Janelas Abertas
 

@@ -91,6 +91,7 @@ if(SAMPLE_BUILD_TEST)
     copa_setup_sanitizers(sample_tests ENABLE_ASAN ENABLE_UBSAN)
   endif()
 
+  include(CTest)
   enable_testing()
   add_subdirectory(test)
 
