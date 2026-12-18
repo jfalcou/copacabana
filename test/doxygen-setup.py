@@ -124,6 +124,23 @@ def main(root: str = ".") -> int:
         expect("doxygen runs again on a cleaned output", out.returncode == 0, out.stderr[-300:])
         expect("the godbolt configuration comes back", (site / "godbolt-config.js").exists())
 
+        copy = pathlib.Path(tmp, "copy")
+        shutil.copytree(root / "test/example", copy / "test/example", ignore=shutil.ignore_patterns("build*"))
+        shutil.copy(root / "test/assertions.cmake", copy / "test")
+        (copy / "doc").mkdir()
+        shutil.copy(root / "doc/logo.svg", copy / "doc")
+        head = copy / "test/example/doc/head.html"
+        head.write_text('<meta name="copa-head" content="first">\n', encoding="utf-8")
+        build = pathlib.Path(tmp, "copy-build")
+        run("cmake", "-S", copy / "test/example", "-B", build, "-G", "Ninja", f"-DCPM_COPACABANA_SOURCE={root}",
+            "-DEXAMPLE_BUILD_TEST=OFF", "-DEXAMPLE_BUILD_DOCUMENTATION=ON")
+        run("cmake", "--build", build, "--target", "example-doxygen")
+        head.write_text('<meta name="copa-head" content="second">\n', encoding="utf-8")
+        out = run("cmake", "--build", build, "--target", "example-doxygen")
+        index = (build / "doxygen-output/index.html").read_text(encoding="utf-8")
+        expect("a change of head.html reaches the pages at the next build", 'content="second"' in index,
+               out.stderr[-300:])
+
     return report("What the shared Doxygen setup produced")
 
 

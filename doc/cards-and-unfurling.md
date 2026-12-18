@@ -69,7 +69,6 @@ python3 "$COPACABANA_SOURCE_DIR/tools/make-card.py" doc/logo.svg MYLIB \
   which cannot resolve a relative path.
 - Every page gets the same tags, with `canonical` and `og:url` set to the site root.
 - Doxygen expands `$` keywords such as `$title` in the HTML header, so it alters any `$` in `head.html`.
-- `head.html` is read at configure time, and a build does not reconfigure: rerun `cmake` after changing it.
 - The name on the card has the `--primary-dark-color` of the site, whose lightness is `COLOR_LIGHTNESS` minus 20.
   `make-card.py` raises that lightness to at least 25 and the site does not, so with a `COLOR_LIGHTNESS` below 45 the
   name is lighter on the card than on the site.
