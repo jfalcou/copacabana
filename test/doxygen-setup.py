@@ -129,6 +129,9 @@ def main(root: str = ".") -> int:
         shutil.copy(root / "test/assertions.cmake", copy / "test")
         (copy / "doc").mkdir()
         shutil.copy(root / "doc/logo.svg", copy / "doc")
+        cmakelists = copy / "test/example/CMakeLists.txt"
+        lighter = cmakelists.read_text(encoding="utf-8").replace("COLOR_LIGHTNESS 45", "COLOR_LIGHTNESS 30")
+        cmakelists.write_text(lighter, encoding="utf-8")
         head = copy / "test/example/doc/head.html"
         head.write_text('<meta name="copa-head" content="first">\n', encoding="utf-8")
         build = pathlib.Path(tmp, "copy-build")
@@ -140,6 +143,17 @@ def main(root: str = ".") -> int:
         index = (build / "doxygen-output/index.html").read_text(encoding="utf-8")
         expect("a change of head.html reaches the pages at the next build", 'content="second"' in index,
                out.stderr[-300:])
+
+        css = (build / "doxygen-output/color.css").read_text(encoding="utf-8")
+        hue, saturation, lightness = (int(v) for v in re.search(
+            r"--primary-dark-color:\s*hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)", css).groups())
+        svg = pathlib.Path(tmp, "card.svg")
+        run("python3", root / "tools/make-card.py", root / "doc/logo.svg", "EXAMPLE",
+            "--hue", "75", "--saturation", "65", "--lightness", "30", "--output", svg)
+        fill = re.search(r'<text[^>]*fill="#([0-9A-F]{6})"', svg.read_text(encoding="utf-8")).group(1)
+        shade = "%02X%02X%02X" % tuple(round(c * 255) for c in colorsys.hls_to_rgb(hue / 360, lightness / 100,
+                                                                                 saturation / 100))
+        expect("the name on the card has the --primary-dark-color of the site", fill == shade, f"{fill} {shade}")
 
     return report("What the shared Doxygen setup produced")
 
