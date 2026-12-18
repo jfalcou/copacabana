@@ -76,6 +76,11 @@ the source.
 - Deployment and report are separate jobs, so a warning does not stop a deployment.
 - `Doxygen warnings` fails if a warning has a `$file:$line:` prefix or if it concerns the configuration. Only the
   prefixed warnings get annotations, and only with the default `WARN_FORMAT`.
+- `Doxygen warnings` also fails on three faults that Doxygen does not report, which `tools/doxygen_pages.py` finds in
+  the main page, the Markdown pages, and the groups of `build/doc`:
+  - a page under twenty words, such as a main page that has lost its `@mainpage`.
+  - a link whose text is a name with `_` or `::`, and whose target has another name.
+  - a `@ref`, `\ref`, `](@`, or `] "` outside the code, which Doxygen left as written.
 - If the coverage build fails, nothing is deployed. The report and the site are deployed together, since each deployment
   replaces the contents of `gh-pages`.
 - The workflow has no `concurrency` group. A calling workflow may declare one.

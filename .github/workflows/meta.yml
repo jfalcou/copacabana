@@ -65,6 +65,7 @@ jobs:
             python: true
             checks:
               - { name: "Docs / Assets"              , run: "node --test test/*.test.js" }
+              - { name: "Docs / Built Pages"         , run: "python3 -m doctest tools/doxygen_pages.py" }
               - { name: "Docs / Warning Count"       , run: "python3 test/doxygen-warnings.py ." }
               - { name: "Package / Standalone Header", run: "python3 test/standalone.py ." }
               - { name: "Scaffold / Hooks"           , run: "python3 test/scaffolded-hooks.py ." }

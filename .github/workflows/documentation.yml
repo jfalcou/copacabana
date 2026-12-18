@@ -151,6 +151,7 @@ jobs:
           cmake -S "$DIRECTORY" -B build -G Ninja "-D${PROJECT^^}_BUILD_TEST=OFF" "-D${PROJECT^^}_BUILD_DOCUMENTATION=ON"
 
       - name: Generate Doxygen
+        id: generate
         shell: bash
         env:
           PROJECT: ${{ inputs.project }}
@@ -206,6 +207,27 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit 1
 
+      - name: Check the built pages
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' }}
+        shell: bash
+        env:
+          SOURCE: https://raw.githubusercontent.com/${{ fromJSON(toJSON(job)).workflow_repository }}/${{ fromJSON(toJSON(job)).workflow_sha }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/doxygen_pages.py" "$SOURCE/tools/doxygen_pages.py"
+          if python3 "$RUNNER_TEMP/doxygen_pages.py" build/doc > build/pages.txt; then
+            echo "::notice title=Doxygen pages::No fault in the built pages."
+            exit 0
+          fi
+          sed 's/^/::error title=Doxygen pages::/' build/pages.txt | head -n 10
+          {
+            echo "### Doxygen pages - $(wc -l < build/pages.txt) fault(s)"
+            echo ''
+            echo '```'
+            head -n 50 build/pages.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
       ## The summary carries the first fifty lines; the whole log is what tells you a warning is a consequence of
       ## something further up.
       - name: Upload the Doxygen log
@@ -216,5 +238,6 @@ jobs:
           path: |
             build/doxygen.log
             build/warnings.txt
+            build/pages.txt
           if-no-files-found: warn
           retention-days: 7

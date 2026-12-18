@@ -117,6 +117,15 @@ def main(root: str = ".") -> int:
         expect("no LaTeX output is written", not (site / "latex").exists())
         expect("the godbolt configuration reaches the pages", (site / "godbolt-config.js").exists())
 
+        out = run("python3", root / "tools/doxygen_pages.py", site)
+        expect("the built pages have no fault doxygen_pages.py reports", out.returncode == 0, out.stdout[-300:])
+        (site / "dropped.html").write_text('<div class="contents"><div class="PageDoc"><p>See @ref nothing.</p>'
+                                           '</div></div>', encoding="utf-8")
+        out = run("python3", root / "tools/doxygen_pages.py", site)
+        expect("a short page and a leftover @ref are reported",
+               out.returncode == 1 and "dropped.html: 3 words" in out.stdout and "'@ref' left" in out.stdout,
+               out.stdout[-300:])
+
         ## Everything a page loads has to come back from a build alone: what only generate time writes is lost the
         ## first time the output is cleaned, and the button disappears with nothing saying so.
         shutil.rmtree(site)
