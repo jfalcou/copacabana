@@ -19,6 +19,7 @@ Change Log {#changelog}
   * Compile standalone headers before publishing them ([#246](https://github.com/jfalcou/copacabana/pull/246))
   * Fix bug report template in new projects ([#247](https://github.com/jfalcou/copacabana/pull/247))
   * Declare **COPACABANA** version beside its SHA in new projects ([#248](https://github.com/jfalcou/copacabana/pull/248))
+  * Render formulas with MathJax 4 in Doxygen documentation ([#249](https://github.com/jfalcou/copacabana/pull/249))
 
 # Version 10.1.0 - Janelas Abertas
 
