@@ -34,9 +34,6 @@ import sys
 
 WIDTH, HEIGHT, PADDING, GUTTER = 730, 382, 36, 48
 
-## Below this, a dark theme writes its name in something too close to black to read as a colour.
-MIN_LIGHTNESS = 25
-
 ## No text metrics without a font library, so the size comes from the widest a capital can be and still fit.
 WIDEST_CAPITAL = 0.80
 MAX_SIZE = 128
@@ -50,7 +47,7 @@ CONVERTERS = [
 
 def dark_shade(hue, saturation, lightness):
     """The theme's --primary-dark-color, which is where the name is written."""
-    red, green, blue = colorsys.hls_to_rgb(hue / 360, max(lightness - 20, MIN_LIGHTNESS) / 100, saturation / 100)
+    red, green, blue = colorsys.hls_to_rgb(hue / 360, max(lightness - 20, 0) / 100, saturation / 100)
     return "#%02X%02X%02X" % (round(red * 255), round(green * 255), round(blue * 255))
 
 
