@@ -9,7 +9,6 @@ runs-on: macos-latest
 configs: [Debug]
 build-targets: example-test
 rows:
-  - { name: "clang++"      , preset: "dev-normal", args: "-DCMAKE_CXX_COMPILER=clang++ -DCPM_COPACABANA_SOURCE=$GITHUB_WORKSPACE",
-      build-targets: "unit.values.exe", test-targets: "^unit\\.values\\.", parallel: 4 }
+  - { name: "clang++"      , preset: "dev-normal", args: "-DCMAKE_CXX_COMPILER=clang++ -DCPM_COPACABANA_SOURCE=$GITHUB_WORKSPACE" }
   - { name: "clang++ asan" , preset: "dev-asan"  , args: "-DCMAKE_CXX_COMPILER=clang++ -DCPM_COPACABANA_SOURCE=$GITHUB_WORKSPACE" }
   - { name: "clang++ tsan" , preset: "dev-tsan"  , args: "-DCMAKE_CXX_COMPILER=clang++ -DCPM_COPACABANA_SOURCE=$GITHUB_WORKSPACE" }
