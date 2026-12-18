@@ -37,7 +37,7 @@ def pins(project):
         if path.is_file() and path.suffix in (".yml", ".cmake"):
             text = path.read_text(encoding="utf-8")
             found |= set(re.findall(r"jfalcou/copacabana/\S+@(\S+)", text))
-            found |= set(re.findall(r"NAME COPACABANA [^)]*GIT_TAG (\S+)\)", text))
+            found |= set(re.findall(r"NAME COPACABANA\s[^)]*GIT_TAG\s+(\S+)\)", text))
     return found
 
 
@@ -144,6 +144,11 @@ def main(root: str = ".") -> int:
         expect("its documentation builds no coverage", "coverage: false" in documentation)
 
         expect("both pins of copacabana name one commit, the one asked for", pins(narrow) == {PIN}, pins(narrow))
+        version = re.search(r"^# Version ([0-9][0-9.]*)", (root / "doc/changelog.md").read_text(encoding="utf-8"), re.M)
+        dependencies = pathlib.Path(narrow, "cmake/dependencies.cmake").read_text(encoding="utf-8")
+        declared = rf"NAME COPACABANA\s[^)]*VERSION {re.escape(version.group(1))}\s+GIT_TAG {PIN}\)"
+        expect("the fetch of copacabana declares its last release as its version",
+               re.search(declared, dependencies), dependencies[-400:])
 
         derived = str(pathlib.Path(tmp, "derived"))
         out = scaffold(root, derived, "--name", "derived", "--presets", "gcc-sanitize,clang-compile-cost")

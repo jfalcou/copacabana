@@ -120,7 +120,7 @@ needs `fmt` only for its tests, `cmake/dependencies.cmake` and `CMakeLists.txt` 
 
 ```cmake
 ## cmake/dependencies.cmake, where every version is written
-CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG <sha>)
+CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana VERSION <version> GIT_TAG <sha>)
 CPMDeclarePackage(fmt NAME fmt GITHUB_REPOSITORY fmtlib/fmt GIT_TAG 11.2.0 OPTIONS "FMT_TEST OFF" "FMT_DOC OFF")
 
 ## CMakeLists.txt, after copa_add_option
