@@ -6,6 +6,7 @@ Change Log {#changelog}
 ## Changes
 
   * Allow `new-project.py` to run without git when it is called with `--copacabana-ref` ([#232](https://github.com/jfalcou/copacabana/pull/232))
+  * Retry the push of the chart of the `ci-cycle` action when another run pushed first ([#233](https://github.com/jfalcou/copacabana/pull/233))
 
 # Version 10.1.0 - Janelas Abertas
 
