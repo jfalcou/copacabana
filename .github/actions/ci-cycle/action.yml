@@ -59,11 +59,24 @@ runs:
         curl -sSL https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_linux_amd64.tar.gz \
           | tar -xz -C /usr/local --strip-components=1
 
+    ## Below the top of a stack, without the ci:full label, the rows skip their steps: their times are no measure.
+    - name: Gate on the top of a stack
+      id: gate
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        PR: ${{ inputs.pr }}
+      run: |
+        if [ -z "$PR" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+        gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.stack == null or .stack.position == .stack.size
+          or any(.labels[]; .name == "ci:full") | "run=\(.)"' >> "$GITHUB_OUTPUT"
+
     ## Exit 3 says a job still runs, and the next completion will report. Exit 4 says a newer push cancelled the
     ## cycle, which has no report. The files stay out of the workspace, which a self-hosted runner keeps for the
     ## next job of the project. @CHART@ stands for the commit that keeps the charts until they are pushed.
     - name: Measure the cycle
       id: cycle
+      if: steps.gate.outputs.run == 'true'
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.token }}
