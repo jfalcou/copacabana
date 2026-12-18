@@ -8,29 +8,18 @@ default:
   tags: ["docker"]
   image: ghcr.io/jfalcou/compilers:minimal-v1
 
-stages: [build, test]
-
-.build:
-  stage: build
+.unit:
   script:
-    - cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=${COMPILER}
-    - cmake --build build --target sample-test
-  artifacts:
-    paths: [build]
-    expire_in: 1 hour
+    - cmake --preset ${PRESET}
+    - cmake --build --preset ${PRESET} --config Debug
+    - ctest --preset ${PRESET} --output-on-failure
 
 gcc:
-  extends: .build
+  extends: .unit
   variables:
-    COMPILER: g++-15
+    PRESET: gcc
 
 clang:
-  extends: .build
+  extends: .unit
   variables:
-    COMPILER: clang++-22
-
-unit:
-  stage: test
-  needs: [gcc]
-  script:
-    - ctest --test-dir build --output-on-failure
+    PRESET: clang

@@ -56,9 +56,8 @@ or `.git`, because the integration tests append `.git` themselves.
 The host of the URL selects the CI files the script writes:
 
 - `github.com`: the GitHub Actions workflows and the rest of `.github/`
-- a host whose name contains `gitlab`: a `.gitlab-ci.yml`
-  - It builds the tests with `g++-15` and `clang++-22`, without a preset, whatever `--presets` selects.
-  - It runs only the `g++-15` tests.
+- a host whose name contains `gitlab`: a `.gitlab-ci.yml` that builds and runs the tests of the `gcc` and `clang`
+  presets the project keeps, one job each, and no `.gitlab-ci.yml` when it keeps neither
 - any other host: no CI files, which the last line of output states
 
 ### Name

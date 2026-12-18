@@ -225,6 +225,16 @@ def create(directory: Path, fields: dict[str, str], flags: dict[str, bool], pres
     return 0 if written else 1
 
 
+def prune_pipeline(pipeline: str, alive: set[str]) -> str | None:
+    """The GitLab pipeline without the jobs of the presets the caller left out, or None when no job is left."""
+    blocks = pipeline.split("\n\n")
+    kept = [block for block in blocks
+            if not (named := set(re.findall(r"PRESET:\s*([A-Za-z0-9._-]+)", block))) or named & alive]
+    if not any(re.search(r"PRESET:\s*\S", block) for block in kept):
+        return None
+    return "\n\n".join(kept)
+
+
 def write(directory: Path, fields: dict[str, str], flags: dict[str, bool], presets: list[str], forge: str) -> int:
     """Write the project into directory, and give back how many files it holds."""
     directory.mkdir(parents=True)
@@ -291,6 +301,11 @@ def write(directory: Path, fields: dict[str, str], flags: dict[str, bool], prese
                 content = content.replace("coverage: true", "coverage: false")
         else:
             content = substitute(content, fields)
+
+        if relative == ".gitlab-ci.yml":
+            content = prune_pipeline(content, alive)
+            if content is None:
+                continue
 
         content = pin_copacabana(content, fields["copacabana"])
 
