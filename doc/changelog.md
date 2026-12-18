@@ -11,6 +11,7 @@ Change Log {#changelog}
   * Configure the memory check of `ctest -T MemCheck` in a project created by `new-project.py` ([#235](https://github.com/jfalcou/copacabana/pull/235))
   * Write no LaTeX output in the Doxygen documentation ([#236](https://github.com/jfalcou/copacabana/pull/236))
   * Reconfigure the documentation when `head.html` changes ([#237](https://github.com/jfalcou/copacabana/pull/237))
+  * Install the packages that `cmake/dependencies.cmake` declares in the `external-dependencies` job of a project created by `new-project.py` ([#238](https://github.com/jfalcou/copacabana/pull/238))
 
 # Version 10.1.0 - Janelas Abertas
 
