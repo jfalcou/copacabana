@@ -51,6 +51,7 @@ jobs:
               - { name: "CMake / Two Consumers in One Build",
                   run: "cmake -S test/guard -B build/guard -DCOPACABANA_SOURCE_DIR=$PWD" }
               - { name: "CMake / Unit Targets"          , run: "python3 test/unit-targets.py ." }
+              - { name: "Package / Declared Packages"   , run: "python3 test/declared-packages.py ." }
               - { name: "Package / Install Layout"      , run: "python3 test/install-layout.py ." }
               - { name: "Package / System Installers"   , run: "python3 test/system-installers.py ." }
               - { name: "Scaffold / Cold Configure"     , run: "python3 test/cold-configure.py ." }

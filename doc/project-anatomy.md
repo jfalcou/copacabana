@@ -191,11 +191,10 @@ The `external-dependencies` job of the template's `integration.yml` runs the sam
 `clang++`:
 
 - It clones **COPACABANA** at the pin of `cmake/dependencies.cmake`.
+- It installs into `deps/prefix` each package that `cmake/dependencies.cmake` declares by `CPMDeclarePackage`.
 - It configures with `deps/prefix` as the install prefix of the other packages, and checks that no `_deps` directory
   exists.
 - It builds and runs the tests.
-
-The job installs nothing into `deps/prefix`, so a project with dependencies must add a step that installs them there.
 
 Without the option, a project can still use installed packages and fetch the rest. With `CPM_USE_LOCAL_PACKAGES` set
 on the command line, or in the environment at the first configure of a build tree, every `CPMAddPackage` tries

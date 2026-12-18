@@ -34,13 +34,15 @@ jobs:
       - name: Fetch current branch
         uses: actions/checkout@v7
 
-      - name: Fetch copacabana at its pin
+      - name: Fetch copacabana at its pin, and install the declared packages
         shell: bash
         run: |
           copa=$(sed -n 's/.*NAME COPACABANA.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
           test -n "$copa"
           git clone --quiet https://github.com/jfalcou/copacabana deps/copacabana
           git -C deps/copacabana checkout --quiet "$copa"
+          cmake -DDEPENDENCIES=cmake/dependencies.cmake -DSOURCE="$PWD/deps" -DPREFIX="$PWD/deps/prefix" \
+                -DGENERATOR=Ninja -P deps/copacabana/copacabana/cmake/asset/install_dependencies.cmake
 
       - name: Configure with the dependencies from the environment
         shell: bash
