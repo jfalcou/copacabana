@@ -4,8 +4,6 @@
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 
-## Every job must declare tags: the runners are registered with them and without "Run untagged jobs", so an untagged
-## job is eligible for no runner at all and sits pending forever with nothing saying why.
 default:
   tags: ["docker"]
   image: ghcr.io/jfalcou/compilers:minimal-v1

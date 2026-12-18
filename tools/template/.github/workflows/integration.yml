@@ -34,8 +34,6 @@ jobs:
       - name: Fetch current branch
         uses: actions/checkout@v7
 
-      ## The pins of cmake/dependencies.cmake, so that this job and CPM read the same versions. A package declared
-      ## there is cloned at its pin and installed into deps/prefix, where find_package looks for it.
       - name: Fetch copacabana at its pin
         shell: bash
         run: |
@@ -44,7 +42,6 @@ jobs:
           git clone --quiet https://github.com/jfalcou/copacabana deps/copacabana
           git -C deps/copacabana checkout --quiet "$copa"
 
-      ## No _deps directory afterwards: CPM ran nothing.
       - name: Configure with the dependencies from the environment
         shell: bash
         run: |

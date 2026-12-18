@@ -8,12 +8,8 @@ on:
   pull_request:
     branches:
       - main
-  ## Main gets the matrix once a night rather than on every merge: a run of its own queued behind each merge held
-  ## the pull requests back. Give each project its own rung of the fleet's 45 minute ladder, which starts at 00:35 UTC
-  ## and never lands on the hour every other scheduled workflow on the platform asks for.
   schedule:
     - cron: '50 5 * * *'
-  ## Runs main on demand, since a re-run keeps the shared workflows its first attempt resolved.
   workflow_dispatch:
 
 concurrency:
@@ -25,7 +21,6 @@ jobs:
   ## Fast gate: the checks below start together with no interdependency, and only once they all pass does the
   ## much heavier compiler matrix start.
   ##################################################################################################
-  ## Named so that the check reads "Meta Checks / Pre-commit", the context the ruleset requires.
   precommit:
     name: Meta Checks
     uses: jfalcou/copacabana/.github/workflows/precommit.yml@main
