@@ -114,6 +114,7 @@ def main(root: str = ".") -> int:
 
         site = pathlib.Path(tmp, "doxygen-output")
         inspect(site)
+        expect("no LaTeX output is written", not (site / "latex").exists())
         expect("the godbolt configuration reaches the pages", (site / "godbolt-config.js").exists())
 
         ## Everything a page loads has to come back from a build alone: what only generate time writes is lost the
