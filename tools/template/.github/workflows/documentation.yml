@@ -21,4 +21,5 @@ jobs:
     with:
       project: sample
       coverage: true
+      min-parsed-files: 2
       image: ghcr.io/jfalcou/compilers:doc-v1
