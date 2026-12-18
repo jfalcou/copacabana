@@ -57,6 +57,17 @@ rows:
   - { name: "aarch64", preset: "gcc-aarch64", job: "arm", image: "cross-v1", memcheck: false }
 ```
 
+## Rows per job
+
+The duration of a run depends on how the rows are grouped into jobs:
+
+- Rows that share a self-hosted runner are faster in a single job, since its rows are built concurrently: 751 s
+  instead of 20 min for a group of GPU rows, and 17 min 20 s instead of about 35 min for 18 jobs.
+- Short rows on GitHub-hosted runners are faster in a single job, since each image is set up only once: 150 s for the
+  longest of 4 jobs that build 14 variants.
+- Long rows are slower in a single job when each of them would otherwise have its own hosted runner: 37 min for 14
+  variants in one job, compared to 10 min in separate hosted jobs.
+
 ## Description
 
 Each row is configured with `cmake --preset <preset> -B build/jobs/<row>`, then built and tested in that directory for
