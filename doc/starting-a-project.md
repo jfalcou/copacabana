@@ -10,7 +10,7 @@ from the template on every pull request.
 ## Prerequisites
 
 - Python 3.10 or later, to run the script
-- git, which the script calls even with `--copacabana-ref`
+- git, unless `--copacabana-ref` gives the commit of **COPACABANA**
 - network access, to resolve the pins with `git ls-remote` and to fetch **COPACABANA** at the first configure
 - [pre-commit](https://pre-commit.com/), to install the project's hooks
 - a clone of **COPACABANA**, with the script and the template under `tools/`
@@ -95,7 +95,7 @@ The script writes this SHA, without a tag comment, into every `uses:` line of a 
 
 Without the option, the script runs `git ls-remote` with a 60-second timeout to resolve the head of `main`. If that
 fails, the script prints a warning on stderr and writes the `HEAD` of the **COPACABANA** clone it runs from into both
-pins. Outside a clone, it stops with an error. If that `HEAD` is not on GitHub, neither CPM nor the
+pins. Outside a clone, or without git, it stops with an error. If that `HEAD` is not on GitHub, neither CPM nor the
 workflows can fetch it.
 
 ### Configuration file
