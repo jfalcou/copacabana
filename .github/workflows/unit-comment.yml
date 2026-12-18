@@ -1,0 +1,20 @@
+##======================================================================================================================
+##  Copacabana - Common CMake Package Tools
+##  Copyright : Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: Unit Tests Comment
+on:
+  workflow_run:
+    workflows: [Unit Tests]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  comment:
+    name: Comment
+    permissions:
+      actions: read
+      pull-requests: write
+    uses: ./.github/workflows/architectures-comment.yml

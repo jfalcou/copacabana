@@ -10,6 +10,7 @@ A job of a project's workflow calls one with `uses:`, and that workflow sets the
 | [`sonar.yml`](@ref sonar-workflow) | analyzes the project on SonarQube Cloud |
 | [`matrix.yml`](@ref matrix-workflow) | runs a platform matrix whose rows come from a project file |
 | [`architectures.yml`](@ref architectures-workflow) | runs the rows of platform matrices with one job per architecture |
+| [`architectures-comment.yml`](@ref architectures-workflow) | posts the comment of `architectures.yml` on a pull request from a fork |
 | [`integration.yml`](@ref integration-workflow) | builds and tests a consumer of the installed project, one that fetches it with `FetchContent`, and one that fetches it with CPM |
 | [`package-standalone.yml`](@ref standalone-workflow) | generates the single header and pushes it to the `standalone` branch |
 | [`sanitizers.yml`](@ref sanitizers-workflow) | runs the tests under ASan and UBSan, with gcc and with clang |

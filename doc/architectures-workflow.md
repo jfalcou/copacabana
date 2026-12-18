@@ -112,6 +112,30 @@ of a **COPACABANA** clone:
   container and skip their checkout, build, and tests, unless the pull request has the `ci:full` label. `Plan` still
   reads the files, each check passes under the name a ruleset requires, and `Report` is skipped.
 
+## Pull requests from forks
+
+The token of a pull request from a fork cannot write, so `Report` uploads its comment as the artifact `arch-comment`
+instead. `architectures-comment.yml` posts that comment when a workflow of the project calls it, once the workflow
+that calls `architectures.yml` completes:
+
+```yaml
+on:
+  workflow_run:
+    workflows: [Unit Tests]
+    types: [completed]
+
+jobs:
+  comment:
+    name: Comment
+    permissions:
+      actions: read
+      pull-requests: write
+    uses: jfalcou/copacabana/.github/workflows/architectures-comment.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0
+```
+
+The calling workflow runs from the default branch, and `architectures-comment.yml` finds the open pull request whose
+head is the branch and the commit of the run. Without it, the results of a fork remain in the run summary.
+
 ## Notes
 
 - The rows of a job share their source tree, so builds that write into their sources must use `slots: 1`.
@@ -119,5 +143,4 @@ of a **COPACABANA** clone:
   if a key has the wrong type (a `slots` that is not a number, for example), if two rows or two jobs share a name, or if
   two files name the same job.
 - All files go in a single call, since a second call would replace the comment of the first.
-- Pull requests from forks get no comment, since their token cannot write. The results remain in the run summary.
 - Windows rows require [`matrix.yml`](@ref matrix-workflow), since the jobserver exists only on POSIX systems.
