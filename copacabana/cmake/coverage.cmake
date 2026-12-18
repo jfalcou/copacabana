@@ -15,11 +15,9 @@
 function(copa_find_coverage_tools out_gcovr out_gcov_tool)
   find_program(GCOVR_EXECUTABLE gcovr)
   if(NOT GCOVR_EXECUTABLE)
-    message(FATAL_ERROR "[${PROJECT_NAME}] - Coverage requires gcovr, install it with 'pip install gcovr'")
+    message(FATAL_ERROR "[${PROJECT_NAME}] - Coverage requires gcovr 7, install it with \"pip install 'gcovr<8'\"")
   endif()
 
-  # gcovr 8 sums a header's lines once per translation unit including it instead of taking their
-  # union, which on a header-only template library reports totals larger than the files themselves.
   execute_process(COMMAND ${GCOVR_EXECUTABLE} --version OUTPUT_VARIABLE GCOVR_VERSION_OUTPUT
                   OUTPUT_STRIP_TRAILING_WHITESPACE)
 
@@ -140,7 +138,7 @@ function(copa_setup_coverage target)
 
   add_custom_target(
     ${OPT_PREFIX}-coverage
-    COMMAND ${CMAKE_COMMAND} -DCOVERAGE_BUILD_DIR=${PROJECT_BINARY_DIR} -P
+    COMMAND ${CMAKE_COMMAND} -DCOVERAGE_BUILD_DIR=${PROJECT_BINARY_DIR} -DCOVERAGE_SOURCE_DIR=${PROJECT_SOURCE_DIR} -P
             "${COPACABANA_SOURCE_DIR}/copacabana/cmake/asset/reset_coverage.cmake"
     COMMAND ${CMAKE_CTEST_COMMAND} --build-config $<CONFIG> --output-on-failure --no-tests=error
     WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"

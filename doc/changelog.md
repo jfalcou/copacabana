@@ -21,6 +21,7 @@ Change Log {#changelog}
   * Declare **COPACABANA** version beside its SHA in new projects ([#248](https://github.com/jfalcou/copacabana/pull/248))
   * Render formulas with MathJax 4 in Doxygen documentation ([#249](https://github.com/jfalcou/copacabana/pull/249))
   * Report CI cycles for top pull requests of stacks only ([#250](https://github.com/jfalcou/copacabana/pull/250))
+  * Fix coverage reports after a unit is deleted ([#251](https://github.com/jfalcou/copacabana/pull/251))
 
 # Version 10.1.0 - Janelas Abertas
 

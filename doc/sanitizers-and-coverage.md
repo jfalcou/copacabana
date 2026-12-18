@@ -74,8 +74,8 @@ copa_setup_coverage( <target> [PREFIX <name>] [FILTER <path>] [DEPENDS <target>]
 
 **Creates**
 
-- `<prefix>-coverage`, which builds `DEPENDS`, deletes the counters (`.gcda` files) of the build tree, then runs the
-  suite through ctest
+- `<prefix>-coverage`, which builds `DEPENDS`, deletes the counters (`.gcda` files) of the build tree and the notes
+  (`.gcno` files) of the units whose source is gone, then runs the suite through ctest
 - `<prefix>-coverage-report`, which runs `<prefix>-coverage`, turns the counters into `coverage/index.html` and
   `coverage/summary.json` under the build tree, and prints the line, function, and branch rates
 
@@ -101,8 +101,8 @@ copa_setup_coverage( <target> [PREFIX <name>] [FILTER <path>] [DEPENDS <target>]
 - gcovr 8 counts the lines of a template once per instantiation, while gcovr 7 counts them once. For a header-only
   template library, the totals of gcovr 8 can thus be larger than the files themselves, and the configure prints a
   warning.
-- If a unit is deleted or renamed, its old notes (`.gcno` files) remain in the build tree, and gcovr stops on them. The
-  report must then be built in an empty build tree.
+- If the directory of a deleted or renamed unit is gone too, its old notes remain in the build tree, and gcovr stops on
+  them. The report must then be built in an empty build tree.
 - If a test fails, the build of the report fails, and no report is written.
 - If no file matches `FILTER`, the report is empty, and no error is printed.
 - Without `-fprofile-abs-path`, GCC stores the paths of the notes relative to the object file, gcov resolves none of
