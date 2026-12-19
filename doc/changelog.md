@@ -15,6 +15,7 @@ Change Log {#changelog}
   * Build and test the `gcc` and `clang` presets in the GitLab pipeline of a project created by `new-project.py` ([#240](https://github.com/jfalcou/copacabana/pull/240))
   * Use the site's dark color for names drawn by `make-card.py` ([#241](https://github.com/jfalcou/copacabana/pull/241))
   * Add `architectures-comment.yml` to post `architectures.yml` comments on fork pull requests ([#242](https://github.com/jfalcou/copacabana/pull/242))
+  * Check built Doxygen pages for short pages, wrong links, and leftover references ([#245](https://github.com/jfalcou/copacabana/pull/245))
 
 # Version 10.1.0 - Janelas Abertas
 
