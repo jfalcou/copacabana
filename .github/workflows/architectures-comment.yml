@@ -1,0 +1,74 @@
+##======================================================================================================================
+##  Copacabana - Common CMake Package Tools
+##  Copyright : Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## The comment of architectures.yml on a pull request from a fork, whose run has a token that cannot write. A workflow
+## of the project calls it once the workflow that calls architectures.yml ends, and runs from the default branch with
+## a token that writes.
+##
+##   on:
+##     workflow_run:
+##       workflows: [Unit Tests]
+##       types: [completed]
+##
+##   jobs:
+##     comment:
+##       name: Comment
+##       permissions:
+##         actions: read
+##         pull-requests: write
+##       uses: jfalcou/copacabana/.github/workflows/architectures-comment.yml@<sha>
+##======================================================================================================================
+name: Architectures Comment
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  comment:
+    name: Fork comment
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name != github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      - name: Find the comment and its pull request
+        id: find
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.id }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ "$(gh api "repos/$REPO/actions/runs/$RUN/artifacts?name=arch-comment" --jq .total_count)" = "0" ]; then
+            echo "::notice title=Architectures::The run $RUN has no comment."
+            exit 0
+          fi
+          number=$(gh api -X GET "repos/$REPO/pulls" -f state=open -f head="$HEAD" \
+                     --jq ".[] | select(.head.sha == \"$SHA\") | .number" | head -n 1)
+          if [ -z "$number" ]; then
+            echo "::notice title=Architectures::No open pull request has the head $HEAD at $SHA."
+            exit 0
+          fi
+          gh run download "$RUN" --repo "$REPO" --name arch-comment --dir "$RUNNER_TEMP/comment"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch the job script
+        if: steps.find.outputs.number != ''
+        shell: bash
+        env:
+          SOURCE: https://raw.githubusercontent.com/${{ fromJSON(toJSON(job)).workflow_repository }}/${{ fromJSON(toJSON(job)).workflow_sha }}
+        run: curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/arch_job.py" "$SOURCE/tools/arch_job.py"
+
+      - name: Comment the pull request
+        if: steps.find.outputs.number != ''
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR: ${{ steps.find.outputs.number }}
+        run: python3 "$RUNNER_TEMP/arch_job.py" post "$RUNNER_TEMP/comment/comment.md" --pr "$PR"

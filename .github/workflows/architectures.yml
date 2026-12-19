@@ -18,6 +18,8 @@
 ##           .github/matrices/linux.yml
 ##           .github/matrices/nvidia.yml
 ##
+## A pull request from a fork gets its comment from architectures-comment.yml, since the token of its run cannot write.
+##
 ## One call per run takes every file, since a second call rewrites the comment of the first. A file is a matrix file of
 ## matrix.yml, YAML or JSON, with three more keys:
 ##
@@ -154,6 +156,14 @@ jobs:
         run: |
           python3 "$RUNNER_TEMP/arch_job.py" comment "$RUNNER_TEMP/reports" --jobs "$JOBS" > "$RUNNER_TEMP/comment.md"
           cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the comment of a pull request from a fork
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        uses: actions/upload-artifact@v7
+        with:
+          name: arch-comment
+          path: ${{ runner.temp }}/comment.md
+          overwrite: true
 
       - name: Comment the pull request
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
