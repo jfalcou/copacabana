@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -133,7 +135,7 @@ $(function(){initNavTree('matrix-workflow.html','',''); });
 <div class="line">    with:</div>
 <div class="line">      file: .github/matrices/linux.yml</div>
 </div><!-- fragment --><p><a class="el" href="architectures-workflow.html" title="Architectures workflow"><span class="tt">architectures.yml</span></a> reads the same files and builds every row of an architecture in a single job. <span class="tt">matrix.yml</span> ignores the keys that only <span class="tt">architectures.yml</span> reads: <span class="tt">slots</span> and <span class="tt">valgrind-job</span> in a file, and <span class="tt">job</span> and <span class="tt">runs-on</span> in a row.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -141,7 +143,7 @@ Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">file</span>  </td><td class="markdownTableBodyNone">required  </td><td class="markdownTableBodyNone">matrix file in YAML or JSON, relative to the root of the calling repository  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
 Matrix file</h1>
 <p>The matrix file names its rows and the values they share.</p>
 <table class="markdownTable">
@@ -174,7 +176,7 @@ Matrix file</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">minutes a job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
 Rows</h1>
 <p>Each row is a mapping that names its preset. A missing key inherits its value from the file, or else the default in the table. A row without <span class="tt">memcheck</span> takes <span class="tt">true</span> instead of the value of the file.</p>
 <table class="markdownTable">
@@ -203,7 +205,7 @@ Rows</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">parallel</span>  </td><td class="markdownTableBodyNone"><span class="tt">parallel</span> of the file  </td><td class="markdownTableBodyNone">number of build and test processes  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
 Example</h1>
 <p>The following file runs four rows on Linux, all under valgrind except <span class="tt">icpx</span> and <span class="tt">wasm</span>:</p>
 <div data-language="yaml"></div><div class="fragment"><div class="line">runs-on: ubuntu-latest</div>
@@ -213,7 +215,7 @@ Example</h1>
 <div class="line">  - { name: &quot;clang&quot; , preset: &quot;clang&quot; , image: &quot;minimal-v1&quot; }</div>
 <div class="line">  - { name: &quot;icpx&quot;  , preset: &quot;icpx&quot;  , image: &quot;sycl-v1&quot;   , setup: &quot;/opt/intel/oneapi/setvars.sh&quot;, memcheck: false }</div>
 <div class="line">  - { name: &quot;wasm&quot;  , preset: &quot;wasm&quot;  , image: &quot;wasm-v1&quot;   , wrapper: &quot;emcmake&quot;, memcheck: false }</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
 Description</h1>
 <p>In a row, <span class="tt">build-targets</span> or <span class="tt">test-targets</span> replaces the value of the file, even when empty.</p>
 <p><span class="tt">parallel</span> sets the number of processes of <span class="tt">cmake --build</span>, <span class="tt">ctest</span>, and valgrind. An empty value fails the build.</p>
@@ -224,7 +226,7 @@ Description</h1>
 <div class="line">  - { name: &quot;gcc core&quot;  , preset: &quot;gcc&quot;, build-targets: &quot;mylib-core-test&quot;, test-targets: &quot;core&quot; }</div>
 <div class="line">  - { name: &quot;gcc simd&quot;  , preset: &quot;gcc&quot;, build-targets: &quot;mylib-simd-test&quot;, test-targets: &quot;simd&quot;, parallel: 1 }</div>
 <div class="line">  - { name: &quot;gcc whole&quot; , preset: &quot;gcc&quot;, build-targets: &quot;&quot; }</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
 Steps</h1>
 <p>Each job checks out the repository, then runs the following steps in <span class="tt">directory</span>:</p>
 <ul>
@@ -237,7 +239,7 @@ Steps</h1>
 <div data-language="sh"></div><div class="fragment"><div class="line">cmake --preset gcc</div>
 <div class="line">cmake --build --preset gcc --config Debug --parallel 2</div>
 <div class="line">ctest --preset gcc --build-config Debug -j 2 --output-on-failure --no-tests=error --timeout 600</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
 Tests</h1>
 <p>A test fails after <span class="tt">test-timeout</span> seconds. A <span class="tt">test-targets</span> expression that matches no test fails the job, since <span class="tt">ctest</span> runs with <span class="tt">--no-tests=error</span>.</p>
 <p>A row sets <span class="tt">test: false</span> when its executables are built for another machine.</p>
@@ -245,7 +247,7 @@ Tests</h1>
 <p>With <span class="tt">memcheck: true</span> and the other default values, the valgrind command for the <span class="tt">gcc</span> row in <span class="tt">Debug</span> is:</p>
 <div data-language="sh"></div><div class="fragment"><div class="line">ctest --test-dir build/gcc --preset gcc --build-config Debug -T MemCheck -j 2 --output-on-failure --no-tests=error \</div>
 <div class="line">      --timeout 2400 --overwrite MemoryCheckCommandOptions=&quot;--leak-check=full --errors-for-leak-kinds=definite,possible --error-exitcode=1 --num-callers=50&quot;</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
 Preconditions</h1>
 <ul>
 <li>Every <a class="el" href="presets.html" title="Presets">preset</a> the rows name exists as a configure, build, and test preset. Rows with <span class="tt">test: false</span> do not use the test preset.</li>
@@ -254,14 +256,14 @@ Preconditions</h1>
 <li>With <span class="tt">memcheck: true</span>, valgrind must be installed in the images of the rows it covers.</li>
 <li>Self-hosted runners work only in repositories owned by the same user or organization as <b>COPACABANA</b>, since GitHub gives a called workflow access to <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations">the self-hosted runners of its caller</a> only when both have the same owner.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
 Results</h1>
 <ul>
 <li>A job for each row and configuration, named <span class="tt">&lt;name&gt; (&lt;config&gt;)</span>. A ruleset can require each as <span class="tt">&lt;calling job&gt; / &lt;job&gt;</span>, such as <span class="tt">Linux / gcc (Debug)</span>.</li>
 <li>A job <span class="tt">Read &lt;file&gt;</span>, which runs first and turns the file into the matrix. It fails if the file has no rows or if any row names no preset.</li>
 <li>On a pull request below the top of a stack, the matrix jobs run on <span class="tt">ubuntu-latest</span> without a container and skip their steps, unless the pull request has the <span class="tt">ci:full</span> label. <span class="tt">Read &lt;file&gt;</span> still reads the file, and each check passes under the name a ruleset requires.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 Notes</h1>
 <ul>
 <li>A reusable workflow takes no list input, so <span class="tt">Read &lt;file&gt;</span> checks out the matrix file from the calling repository and passes its rows to the matrix job as outputs. The rows stay in YAML, with their comments.</li>

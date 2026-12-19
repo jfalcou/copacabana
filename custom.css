@@ -165,3 +165,7 @@ dl.section.attention {
 }
 
 dl.section.attention dt { color: var(--bug-color-dark); }
+
+.contents table:not(.memberdecls):not(.mlabels):not(.fieldtable):not(.memname) tbody {
+    overflow-y: hidden;
+}

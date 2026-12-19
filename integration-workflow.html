@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -135,7 +137,7 @@ $(function(){initNavTree('integration-workflow.html','',''); });
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:minimal-v1</div>
 <div class="line">      cxx-compiler: g++-16             # optional, chosen by CMake otherwise</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -151,7 +153,7 @@ Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">minutes a job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
 Description</h1>
 <p>Each job configures its consumer with Ninja, builds it, and runs its tests with <span class="tt">ctest --verbose --no-tests=error</span>. The jobs differ in how they configure:</p>
 <ul>
@@ -162,7 +164,7 @@ Description</h1>
 <p><span class="tt">GIT_BRANCH</span> is the head branch of a pull request, or the pushed branch.</p>
 <p><span class="tt">install</span> builds the run's checkout, which is the merge commit for a pull request.</p>
 <p><span class="tt">fetch-content</span> and <span class="tt">cpm</span> fetch the tip of <span class="tt">GIT_BRANCH</span>, without <span class="tt">main</span> merged in.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
 Preconditions</h1>
 <ul>
 <li>The project contains three consumers. Each builds a program against the project and registers at least one test:<ul>
@@ -175,13 +177,13 @@ Preconditions</h1>
 <li>The image provides a C++ compiler, CMake, Ninja, and git.</li>
 </ul>
 <p><span class="tt">tools/new-project.py</span> writes the three consumers. <span class="tt">fetch-test</span> and <span class="tt">cpm-test</span> fetch the URL passed to the script with <span class="tt">--remote</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
 Results</h1>
 <ul>
 <li>Three jobs on <span class="tt">ubuntu-latest</span>: <span class="tt">install</span>, <span class="tt">fetch-content</span>, and <span class="tt">cpm</span>. They run at every call, below the top of a stack too. A ruleset can require each as <span class="tt">&lt;calling job&gt; / &lt;job&gt;</span>, such as <span class="tt">Integration / cpm</span>.</li>
 <li>The job of a consumer that registers no test fails, since <span class="tt">ctest</span> runs with <span class="tt">--no-tests=error</span>.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
 Notes</h1>
 <ul>
 <li>A consumer that ignores <span class="tt">GIT_BRANCH</span> tests another commit, and its job still passes.</li>

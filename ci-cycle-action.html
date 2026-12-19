@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -153,7 +155,7 @@ $(function(){initNavTree('ci-cycle-action.html','',''); });
 <div class="line">        with:</div>
 <div class="line">          sha: ${{ github.event.workflow_run.head_sha }}</div>
 <div class="line">          pr: ${{ github.event.workflow_run.pull_requests[0].number }}</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -167,7 +169,7 @@ Parameters</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">token</span>  </td><td class="markdownTableBodyNone"><span class="tt">github.token</span>  </td><td class="markdownTableBodyNone">token that reads the runs, pushes the chart, and writes the comment  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
 Description</h1>
 <p>The caller runs each time a unit workflow ends.</p>
 <p>Every run writes a job summary, marked <span class="tt">so far</span> while a job is still running. Only the run that finds no job running pushes the chart and writes the comment.</p>
@@ -177,27 +179,28 @@ Description</h1>
 <p>Reruns that overlap in time form a single rerun. The jobs that a partial rerun carries over count in the cycle where they ran.</p>
 <p>Each comment names a workflow by the part of its name that follows the <span class="tt">workflow</span> text, such as <span class="tt">x86</span> for <span class="tt">MYLIB - Unit Tests x86</span>, or by its full name if nothing follows.</p>
 <p>The trigger lists every unit workflow by its full name, since <span class="tt">workflow_run</span> matches whole names.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 Preconditions</h1>
 <ul>
 <li>The calling job grants <span class="tt">actions: read</span>, <span class="tt">contents: write</span> for the <span class="tt">ci-cycle</span> branch, and <span class="tt">pull-requests: write</span> for the comment.</li>
 <li>The runner, or its container, provides Python 3.10 or later, git, and curl.</li>
 <li>If <span class="tt">gh</span> is missing, as in the jfalcou/compilers images, the action downloads its x86-64 Linux build into <span class="tt">/usr/local</span>, so the user of the job needs write access there.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 Results</h1>
 <ul>
 <li>A job summary with the wall time of the cycle and, for each unit workflow, its result, the minute of the cycle at which it ended, and its longest job.</li>
 <li>A chart of every job, grouped by the last label of its runner, as <span class="tt">&lt;sha&gt;.svg</span> on the <span class="tt">ci-cycle</span> branch, and <span class="tt">&lt;sha&gt;-rerun-&lt;k&gt;.svg</span> for rerun <span class="tt">k</span>. The action creates a missing <span class="tt">ci-cycle</span> branch.</li>
 <li>A comment on the pull request with a table of the same figures for each cycle of the commit, each followed by its chart.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 Notes</h1>
 <ul>
 <li>The trigger is in the calling project, since <span class="tt">workflow_run</span> names the workflows of that project.</li>
 <li>GitHub reads a <span class="tt">workflow_run</span> trigger only from the default branch, so a caller added in a pull request reports nothing before the merge.</li>
 <li>A later report, for the same commit or a newer one, edits the existing comment. The images in the comment link to the <span class="tt">ci-cycle</span> commit that contains each chart, so a report after a rerun changes their URLs.</li>
 <li>For a pull request from a fork, GitHub gives <span class="tt">workflow_run</span> no pull request, so <span class="tt">pr</span> is empty and the report has no comment.</li>
+<li>A pull request below the top of a stack is skipped unless it has the <span class="tt">ci:full</span> label.</li>
 <li>To report a cycle again, give the caller a <span class="tt">workflow_dispatch</span> trigger with the inputs <span class="tt">sha</span> and <span class="tt">pr</span>, and pass <span class="tt">github.event.workflow_run.head_sha || inputs.sha</span> as <span class="tt">sha</span> and in the concurrency group, with the matching expression for <span class="tt">pr</span>.</li>
 <li><span class="tt">tools/ci_cycle.py &lt;owner&gt;/&lt;name&gt; &lt;pull request or commit&gt; --svg cycle.svg</span> prints every cycle and draws the chart of each, as <span class="tt">cycle.svg</span> and <span class="tt">cycle-rerun-&lt;k&gt;.svg</span>. It needs Python 3.10 or later and an authenticated <span class="tt">gh</span>. It draws no chart if the last attempt of a unit workflow was cancelled. </li>
 </ul>

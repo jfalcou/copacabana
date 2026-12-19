@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -132,7 +134,7 @@ $(function(){initNavTree('project-anatomy.html','',''); });
 <li>the aggregate <span class="tt">mylib-test</span> and the target <span class="tt">unit.exe</span> both build the unit <span class="tt">unit.version.exe</span></li>
 <li>the headers go to <span class="tt">include/mylib/</span>, the license to <span class="tt">share/doc/mylib/</span>, and the package to <span class="tt">share/mylib/</span></li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
 Test targets</h1>
 <p><a class="el" href="test-targets.html#copa_glob_unit" title="copa_glob_unit"><span class="tt">copa_glob_unit</span></a> builds one executable per source, named after its path with the separators replaced by dots, and adds a target for each directory on that path. The aggregate <span class="tt">example-test</span> builds the units of every glob that has no <span class="tt">TARGET</span>:</p>
 <div class="fragment"><div class="line">example-test                       the units of the globs without a TARGET</div>
@@ -163,7 +165,7 @@ Test targets</h1>
 <div class="line">failure.member_on_an_int.exe</div>
 </div><!-- fragment --><p>To build the tests of one function, build its executable: <span class="tt">ninja unit.values.clamp.exe</span>. <a class="el" href="test-targets.html#copa_setup_test_targets" title="copa_setup_test_targets"><span class="tt">copa_setup_test_targets</span></a> creates the aggregate <span class="tt">&lt;project&gt;-test</span> (<span class="tt">example-test</span> here) and stores its name in <span class="tt">PROJECT_TEST_TARGET</span>. The reusable workflows build that target.</p>
 <p>The units are excluded from the default build, except the samples, whose glob passes <span class="tt">IMPLICIT</span>. A <span class="tt">copa_glob_unit</span> call with a <span class="tt">TARGET</span> puts its units under that target instead of <span class="tt">example-test</span>. <a class="el" href="test-targets.html#copa_glob_failure_unit" title="copa_glob_failure_unit and copa_make_failure_unit"><span class="tt">copa_glob_failure_unit</span></a> adds sources that must not compile, each with its expected diagnostic written in the source. No aggregate includes them.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
 Install tree</h1>
 <p><a class="el" href="packaging-and-install.html#copa_setup_install" title="copa_setup_install"><span class="tt">copa_setup_install</span></a> installs this tree without any install rule in the project:</p>
 <div class="fragment"><div class="line">include/libexample/                 the headers of INCLUDE</div>
@@ -181,7 +183,7 @@ Install tree</h1>
 <p>A consumer of <span class="tt">mylib</span> needs only the installed package:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">find_package(mylib 1.2 CONFIG REQUIRED)</div>
 <div class="line">target_link_libraries(app PRIVATE mylib::mylib)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
 Documentation</h1>
 <p><a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> adds the target <span class="tt">&lt;project&gt;-doxygen</span>, which the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a> builds. At configure time, it generates these files in <span class="tt">copa-doxygen/</span> under the build directory, and Doxygen reads them as its header, stylesheet, and extra files:</p>
 <ul>
@@ -191,7 +193,7 @@ Documentation</h1>
 <li><span class="tt">compile-cost.html</span>, the <a class="el" href="compile-cost.html" title="Compile cost">compile cost</a> viewer</li>
 </ul>
 <p>The project's <span class="tt">doc/Doxyfile</span> sets the project values and includes the <a class="el" href="doxyfile.html" title="Doxyfile">shared settings</a>. It is usually about ten lines long.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
 Packages</h1>
 <p><a class="el" href="packaging-and-install.html#copa_setup_cpack" title="copa_setup_cpack"><span class="tt">copa_setup_cpack</span></a> selects the CPack generators of each platform:</p>
 <ul>
@@ -205,7 +207,7 @@ Dependencies and options</h1>
 <p><span class="tt">cmake/dependencies.cmake</span> runs before the project declares its options, because it fetches <b>COPACABANA</b>, which defines <span class="tt">copa_add_option</span>. A package needed only under an option is declared there and fetched after the option is declared.</p>
 <p>The template defines the macro <span class="tt">mylib_get_package</span> to fetch such a package. It calls <span class="tt">CPMGetPackage</span>, or <span class="tt">find_package</span> when the <a class="el" href="#project-anatomy-dependencies" title="Dependencies from the environment">dependencies come from the environment</a>. For a project that needs <span class="tt">fmt</span> only for its tests, <span class="tt">cmake/dependencies.cmake</span> and <span class="tt">CMakeLists.txt</span> contain:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">## cmake/dependencies.cmake, where every version is written</div>
-<div class="line">CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG &lt;sha&gt;)</div>
+<div class="line">CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana VERSION &lt;version&gt; GIT_TAG &lt;sha&gt;)</div>
 <div class="line">CPMDeclarePackage(fmt NAME fmt GITHUB_REPOSITORY fmtlib/fmt GIT_TAG 11.2.0 OPTIONS &quot;FMT_TEST OFF&quot; &quot;FMT_DOC OFF&quot;)</div>
 <div class="line"> </div>
 <div class="line">## CMakeLists.txt, after copa_add_option</div>

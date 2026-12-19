@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -126,7 +128,7 @@ $(function(){initNavTree('troubleshooting.html','',''); });
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2troubleshooting"></a></p>
 <p>A failure in a <b>COPACABANA</b> project is often reported by a step other than the one that failed.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md179"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md181"></a>
 Hooks that never run on a commit</h1>
 <p>The hook <span class="tt">.git/hooks/pre-commit</span> is local to each clone. <a class="el" href="documentation-and-tooling.html#copa_setup_precommit_hooks" title="copa_setup_precommit_hooks"><span class="tt">copa_setup_precommit_hooks</span></a> does not install it. In a clone outside CI, the function prints a banner at configure time when <a href="https://pre-commit.com/">pre-commit</a> or the hook is missing, and the rest of the CMake output can hide that banner.</p>
 <p>Install pre-commit, then install the hook once in the clone with <span class="tt">pre-commit install</span>. Once pre-commit is installed, a newly configured build tree also has the target <span class="tt">&lt;project&gt;-setup-hooks</span>, which runs <span class="tt">pre-commit install</span> when built with <span class="tt">cmake --build build --target &lt;project&gt;-setup-hooks</span>. Commits made before the hook was installed are often unformatted, and CI rejects them. Run <span class="tt">pre-commit run --all-files</span> once and commit the result.</p>
@@ -136,44 +138,48 @@ Green pull request that cannot be merged</h1>
 <p>A required check refers to a job that no longer exists. Renaming a job, or calling it through a reusable workflow under another <span class="tt">name:</span>, changes the context that the ruleset requires, and GitHub then waits for the old context while all the checks are green. A new <b>COPACABANA</b> pin can also rename a job inside a reusable workflow, and that job name is the second half of the context.</p>
 <p>The pull request's checks list the old context as <span class="tt">Expected</span>, with no status. In the repository settings, replace it in the <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository">ruleset</a> of <span class="tt">main</span> with the context that the job now reports.</p>
 <p>The ruleset of a <a class="el" href="starting-a-project.html" title="Starting a project">new project</a> requires <span class="tt">Meta Checks / Pre-commit</span> among other contexts. The <a class="el" href="precommit-workflow.html" title="Pre-commit workflow">pre-commit checks</a> report it.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md180"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md182"></a>
 COPACABANA pins on two commits</h1>
 <p>A project has two <b>COPACABANA</b> pins: the <span class="tt">uses:</span> lines in the workflows, and the <span class="tt">GIT_TAG</span> of <span class="tt">CPMAddPackage(NAME COPACABANA ...)</span> in <span class="tt">cmake/dependencies.cmake</span>. Dependabot updates neither: a new project's settings ignore <span class="tt">jfalcou/*</span> in <span class="tt">uses:</span> lines, and no Dependabot ecosystem reads <span class="tt">CPMAddPackage</span>. When the pins differ, the workflows of one version call the CMake functions of another.</p>
 <p>Move both pins to the same commit in one pull request.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md181"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md183"></a>
+<span class="tt">Requires a newer version of COPACABANA (8) than currently included (0)</span></h1>
+<p>CPM gives the version 0 to a package fetched by a SHA without a <span class="tt">VERSION</span>, and keeps the first declaration of a name. A dependency that declares <b>COPACABANA</b> by a tag, such as <span class="tt">GIT_TAG v8</span>, then asks for a newer version than the one of the project. Declare the last release beside the SHA in <span class="tt">cmake/dependencies.cmake</span>:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana VERSION 10.1.0 GIT_TAG &lt;sha&gt;)</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md184"></a>
 <span class="tt">pip: not found</span>, <span class="tt">python3: No module named pip</span></h1>
 <p>The compiler images have no pip. Install a Python tool with <span class="tt">actions/setup-python</span> in a job without a container, as <a class="el" href="precommit-workflow.html" title="Pre-commit workflow"><span class="tt">precommit.yml</span></a> does, or use a tool the image already has.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md182"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md185"></a>
 Integration run testing a dependency's suite</h1>
 <p><span class="tt">FetchContent_MakeAvailable(dep)</span> adds every target of the dependency, with its tests, and takes no options. Set the dependency's test option in the cache before the call, as in <span class="tt">set(DEP_BUILD_TEST OFF CACHE BOOL "" FORCE)</span> for an option that defaults to <span class="tt">ON</span>, or fetch the dependency with <span class="tt">CPMAddPackage</span> and its <span class="tt">OPTIONS</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md183"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md186"></a>
 Doxygen job reporting that the run did not happen</h1>
 <p>Doxygen parsed fewer files than the <span class="tt">min-parsed-files</span> input of the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a> requires, ten by default. Fix <span class="tt">INPUT</span> in the <span class="tt">Doxyfile</span> when it no longer points to the sources. If the project has fewer files, set <span class="tt">min-parsed-files</span> to the number of files it has. The check exists because a Doxygen run that reads nothing reports zero warnings.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md184"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md187"></a>
 <span class="tt">gcovr</span> unable to infer a working directory</h1>
 <p><span class="tt">gcov</span> and the compiler that wrote the notes differ in major version: <span class="tt">gcov-14</span> reads nothing written by g++ 15, and under clang, <span class="tt">llvm-cov</span> has to match the compiler in the same way. <a class="el" href="sanitizers-and-coverage.html#copa_setup_coverage" title="copa_setup_coverage"><span class="tt">copa_setup_coverage</span></a> checks the pair against the configured compiler and gives the package to install in its error. After a successful configure, this error means that another compiler wrote the notes.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md185"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md188"></a>
 Coverage job failing on <span class="tt">No line was measured.</span></h1>
 <p>The <a class="el" href="sanitizers-and-coverage.html#copa_setup_coverage" title="copa_setup_coverage"><span class="tt">copa_setup_coverage</span></a> report counted no line under its <span class="tt">FILTER</span>, <span class="tt">include/&lt;prefix&gt;/</span> by default. Either the project's headers are in another directory, or no unit that the report runs includes them. Set <span class="tt">FILTER</span> to the header directory, or include the headers from a unit.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md186"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md189"></a>
 Compile cost without a delta</h1>
 <p>The summary starts with <span class="tt">No reference from main was found, so this run has no delta.</span> There is no <a class="el" href="compile-cost-workflow.html" title="Compile cost workflow">reference</a> artifact for <span class="tt">main</span>: the first merge has not happened yet, or the artifact has expired. The next push to <span class="tt">main</span> records it.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md187"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md190"></a>
 Standalone job failing at <span class="tt">git checkout standalone</span></h1>
 <p>The branch does not exist. <a class="el" href="standalone-workflow.html" title="Standalone workflow"><span class="tt">package-standalone.yml</span></a> commits to it but does not create it. Push an empty <span class="tt">standalone</span> branch once, as in the <a class="el" href="starting-a-project.html" title="Starting a project">first steps</a> of a project.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md188"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md191"></a>
 Scaffolded <span class="tt">ci.yml</span> that never starts</h1>
 <p>A <span class="tt">needs:</span> lists a job that the file does not declare, and GitHub rejects the file before any job runs, with a run of zero jobs and no log. <span class="tt">tools/new-project.py</span> removes these names itself. When removing a job by hand, remove its name from every <span class="tt">needs:</span> list too.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md189"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md192"></a>
 No GitHub corner on the pages</h1>
 <p><a class="el" href="packaging-and-install.html#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a> received no <span class="tt">REPOSITORY</span>. Without it, the repository's owner is unknown and the pages have no GitHub corner.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md190"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md193"></a>
 Doxygen commands ignored without an error</h1>
 <p>Doxygen reports an unknown command as a warning, never as an error, and renders the page without it: <span class="tt">@agmtogroup</span> instead of <span class="tt">@addtogroup</span> leaves the headers without a group. These warnings appear in the warning count that <span class="tt">documentation.yml</span> reports on each pull request. The count covers every line of the log, including the configuration warnings, which have no file name.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md191"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md194"></a>
 Half a comment missing from the page</h1>
 <p>An unclosed backtick or code block swallows the rest of its comment, and a group declared inside itself swallows its content. Neither fails the build: they only shorten the page, and the warning count above includes them.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md192"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md195"></a>
 Godbolt button pointing to the wrong code</h1>
 <p><span class="tt">@godbolt</span> includes an example, which must exist. <span class="tt">@godbolt_todo</span> takes the same path to an example not yet written and renders only its name. The libraries, the compiler, and the options that the button sends to Compiler Explorer come from the <span class="tt">GODBOLT_LIBRARIES</span>, <span class="tt">GODBOLT_COMPILER</span>, and <span class="tt">GODBOLT_OPTIONS</span> arguments of the <a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> call. A <span class="tt">Doxyfile</span> copied from another project without the shared settings keeps that project's libraries and <span class="tt">PREDEFINED</span> guard. A custom HTML header copied from that project also keeps them.</p>
 <p>A value copied with a typo produces no warning: <span class="tt">-DNEDBUG</span> in <span class="tt">GODBOLT_OPTIONS</span> defines the macro <span class="tt">NEDBUG</span> and leaves <span class="tt">NDEBUG</span> undefined.</p>

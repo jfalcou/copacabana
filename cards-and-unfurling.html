@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -127,7 +129,7 @@ $(function(){initNavTree('cards-and-unfurling.html','',''); });
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2cards-and-unfurling"></a></p>
 <p>A card is the preview that Mastodon, Slack, and similar sites show for a link to the documentation site. It shows a title, one line of description, and an image.</p>
 <p>The title and the description are specific to the project, and the tags contain absolute URLs of the published site, so each project writes them in a <span class="tt">head.html</span>. The image is <span class="tt">card.png</span>. Both files go beside the <span class="tt">Doxyfile</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Tags</h1>
 <p><span class="tt">head.html</span> contains the <a href="https://ogp.me/">Open Graph</a> tags of the card. <a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> inserts them into the HTML header at configure time. Without <span class="tt">head.html</span>, the <span class="tt">&lt;head&gt;</span> is unchanged. For a site at <span class="tt"><a href="https://example.org/mylib/">https://example.org/mylib/</a></span>:</p>
 <div class="fragment"><div class="line">&lt;meta name=&quot;description&quot; content=&quot;What the library does, in one line&quot; /&gt;</div>
@@ -139,7 +141,7 @@ Tags</h1>
 <div class="line">&lt;meta property=&quot;og:image&quot; content=&quot;https://example.org/mylib/card.png&quot; /&gt;</div>
 <div class="line">&lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot; /&gt;</div>
 <div class="line">&lt;meta name=&quot;twitter:image&quot; content=&quot;https://example.org/mylib/card.png&quot; /&gt;</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Image</h1>
 <p><span class="tt">card.png</span> is 730 by 382 pixels and shows the project logo, with the name beside it in the theme's dark color.</p>
 <p>The <b>COPACABANA</b> script <span class="tt">tools/make-card.py</span> draws the card as an SVG from a logo (SVG or raster) and the colors passed to <span class="tt">copa_setup_doxygen</span>:</p>
@@ -163,12 +165,12 @@ Image</h1>
 <div data-language="bash"></div><div class="fragment"><div class="line">npx @resvg/resvg-js-cli doc/card.svg doc/card.png</div>
 </div><!-- fragment --><p>Commit the PNG beside the <span class="tt">Doxyfile</span>, and add this line after its <span class="tt">@INCLUDE</span> to copy it to the site:</p>
 <div class="fragment"><div class="line">HTML_EXTRA_FILES      += card.png</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Example</h1>
 <p>Run the script from the project root, with <span class="tt">COPACABANA_SOURCE_DIR</span> set to a <b>COPACABANA</b> checkout, such as <span class="tt">_deps/copacabana-src</span> in a build tree configured with CPM:</p>
 <div data-language="bash"></div><div class="fragment"><div class="line">python3 &quot;$COPACABANA_SOURCE_DIR/tools/make-card.py&quot; doc/logo.svg MYLIB \</div>
 <div class="line">        --hue 293 --saturation 40 --lightness 45 --output doc/card.svg</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Notes</h1>
 <ul>
 <li>Every URL, including the image, must be absolute: the site that unfurls a link fetches each URL from its servers, which cannot resolve a relative path.</li>

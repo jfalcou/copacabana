@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -140,7 +142,7 @@ $(function(){initNavTree('standalone-workflow.html','',''); });
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:minimal-v1</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md156"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md158"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -152,20 +154,23 @@ Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">deploy-options</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">extra <span class="tt">-D</span> options for the configure step, separated by spaces  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">compile-options</span>  </td><td class="markdownTableBodyNone"><span class="tt">-std=c++20</span>  </td><td class="markdownTableBodyNone">options of the <span class="tt">g++</span> call that compiles the header, separated by spaces  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">minutes the job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md157"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md159"></a>
 Description</h1>
-<p>The job configures the project into <span class="tt">build</span> with Ninja, with the tests and documentation turned off, and builds the <span class="tt">&lt;project&gt;-standalone</span> target. It then checks out <span class="tt">standalone</span>, copies <span class="tt">build/&lt;project&gt;.hpp</span> to the root of that branch, and commits it with <span class="tt">--allow-empty</span>, so every run adds a commit, even when the header is unchanged.</p>
+<p>The job configures the project into <span class="tt">build</span> with Ninja, with the tests and documentation turned off, and builds the <span class="tt">&lt;project&gt;-standalone</span> target. If the header does not compile, the job fails. It then checks out <span class="tt">standalone</span>, copies <span class="tt">build/&lt;project&gt;.hpp</span> to the root of that branch, and commits it with <span class="tt">--allow-empty</span>, so every run adds a commit, even when the header is unchanged.</p>
 <p>The commit author is <span class="tt">&lt;PROJECT&gt; Standalone Generator</span>, with the email <span class="tt">&lt;project&gt;@nowhere.com</span>. <a href="https://github.com/ad-m/github-push-action">github-push-action</a> pushes the commit with the run's <span class="tt">GITHUB_TOKEN</span>. For a project named <span class="tt">mylib</span>, the commands before the push are:</p>
 <div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja -DMYLIB_BUILD_TEST=OFF -DMYLIB_BUILD_DOCUMENTATION=OFF</div>
 <div class="line">cmake --build build --target mylib-standalone</div>
+<div class="line">printf &#39;#include &quot;mylib.hpp&quot;\n&#39; | g++ -std=c++20 -fsyntax-only -I build -x c++ -</div>
 <div class="line">git fetch origin</div>
 <div class="line">git checkout standalone</div>
 <div class="line">cp build/mylib.hpp mylib.hpp</div>
 <div class="line">git add mylib.hpp</div>
 <div class="line">git commit --allow-empty -m &quot;Latest MYLIB standalone&quot;</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md158"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md160"></a>
 Preconditions</h1>
 <ul>
 <li><p class="startli">The project has the target <span class="tt">&lt;project&gt;-standalone</span>, which is the default target name of <a class="el" href="packaging-and-install.html#copa_setup_standalone" title="copa_setup_standalone"><span class="tt">copa_setup_standalone</span></a>. With the arguments below, <span class="tt">copa_setup_standalone</span> generates <span class="tt">&lt;project&gt;.hpp</span> at the root of the build directory from <span class="tt">include/&lt;project&gt;/&lt;project&gt;.hpp</span>. The target exists only if CMake finds a Python interpreter at configure time:</p>
@@ -182,15 +187,15 @@ Preconditions</h1>
 <div class="line">git push origin standalone</div>
 </div><!-- fragment --></li>
 <li>The calling job grants <span class="tt">contents: write</span> and <span class="tt">pull-requests: write</span>, which the workflow's job declares.</li>
-<li>The image provides a C++ compiler, CMake, Ninja, Python 3, and git.</li>
+<li>The image provides <span class="tt">g++</span>, CMake, Ninja, Python 3, and git.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md159"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md161"></a>
 Results</h1>
 <ul>
 <li>One job, <span class="tt">package-standalone</span>, on <span class="tt">ubuntu-latest</span>.</li>
 <li>One commit on <span class="tt">standalone</span> per run, with the message <span class="tt">Latest &lt;PROJECT&gt; standalone</span> and <span class="tt">&lt;project&gt;.hpp</span> at the root of the branch.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md160"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md162"></a>
 Notes</h1>
 <ul>
 <li>Since the header is generated with the tests and documentation turned off, a project whose tests or documentation fail to configure still publishes its header.</li>

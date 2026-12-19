@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['7_20garota_20de_20ipanema_0',['Version 7 - Garota de Ipanema',['../changelog.html#autotoc_md34',1,'']]]
+  ['7_20garota_20de_20ipanema_0',['Version 7 - Garota de Ipanema',['../changelog.html#autotoc_md36',1,'']]]
 ];

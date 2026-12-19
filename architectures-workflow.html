@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -180,6 +182,14 @@ Example</h1>
 <div class="line">  - { name: &quot;clang&quot;  , preset: &quot;clang&quot; }</div>
 <div class="line">  - { name: &quot;aarch64&quot;, preset: &quot;gcc-aarch64&quot;, job: &quot;arm&quot;, image: &quot;cross-v1&quot;, memcheck: false }</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Rows per job</h1>
+<p>The duration of a run depends on how the rows are grouped into jobs:</p>
+<ul>
+<li>Rows that share a self-hosted runner are faster in a single job, since its rows are built concurrently: 751 s instead of 20 min for a group of GPU rows, and 17 min 20 s instead of about 35 min for 18 jobs.</li>
+<li>Short rows on GitHub-hosted runners are faster in a single job, since each image is set up only once: 150 s for the longest of 4 jobs that build 14 variants.</li>
+<li>Long rows are slower in a single job when each of them would otherwise have its own hosted runner: 37 min for 14 variants in one job, compared to 10 min in separate hosted jobs.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Description</h1>
 <p>Each row is configured with <span class="tt">cmake --preset &lt;preset&gt; -B build/jobs/&lt;row&gt;</span>, then built and tested in that directory for every configuration. <span class="tt">&lt;row&gt;</span> is the name of the row, with spaces and special characters replaced by <span class="tt">-</span>.</p>
 <ul>
@@ -193,7 +203,7 @@ Description</h1>
 </ul>
 <p>To run a job outside GitHub, call <span class="tt">tools/arch_job.py</span> from the project root, where <span class="tt">&lt;copacabana&gt;</span> is the path of a <b>COPACABANA</b> clone:</p>
 <div data-language="sh"></div><div class="fragment"><div class="line">&lt;copacabana&gt;/tools/arch_job.py run --file .github/matrices/linux.yml --job linux</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Preconditions</h1>
 <ul>
 <li>The calling job grants both permissions shown above.</li>
@@ -202,7 +212,7 @@ Preconditions</h1>
 <li>The runner of <span class="tt">Plan</span> and <span class="tt">Report</span> provides Python 3 and curl, with PyYAML or pip.</li>
 <li>Self-hosted runners work only in repositories owned by the same user or organization as <b>COPACABANA</b>, since GitHub gives a called workflow access to <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations">the self-hosted runners of its caller</a> only when both have the same owner.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Results</h1>
 <ul>
 <li>Jobs named after the values of <span class="tt">job</span>, which run between <span class="tt">Plan</span> and <span class="tt">Report</span> and fail if any of their variants fails. A ruleset can require each as <span class="tt">&lt;calling job&gt; / &lt;job&gt;</span>, such as <span class="tt">Unit / linux</span>. <span class="tt">Report</span> succeeds even when variants fail, so a ruleset that requires only <span class="tt">Unit / Report</span> lets a failing pull request merge.</li>
@@ -216,13 +226,28 @@ Results</h1>
 <li>The same report in the run summary, and an artifact <span class="tt">arch-job-&lt;job&gt;</span> per job, which contains the logs of its variants. Spaces in the job name become <span class="tt">-</span> in the artifact name.</li>
 <li>On a pull request below the top of a stack, the jobs between <span class="tt">Plan</span> and <span class="tt">Report</span> run on the <span class="tt">Plan</span> runner without a container and skip their checkout, build, and tests, unless the pull request has the <span class="tt">ci:full</span> label. <span class="tt">Plan</span> still reads the files, each check passes under the name a ruleset requires, and <span class="tt">Report</span> is skipped.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Pull requests from forks</h1>
+<p>The token of a pull request from a fork cannot write, so <span class="tt">Report</span> uploads its comment as the artifact <span class="tt">arch-comment</span> instead. <span class="tt">architectures-comment.yml</span> posts that comment when a workflow of the project calls it, once the workflow that calls <span class="tt">architectures.yml</span> completes:</p>
+<div data-language="yaml"></div><div class="fragment"><div class="line">on:</div>
+<div class="line">  workflow_run:</div>
+<div class="line">    workflows: [Unit Tests]</div>
+<div class="line">    types: [completed]</div>
+<div class="line"> </div>
+<div class="line">jobs:</div>
+<div class="line">  comment:</div>
+<div class="line">    name: Comment</div>
+<div class="line">    permissions:</div>
+<div class="line">      actions: read</div>
+<div class="line">      pull-requests: write</div>
+<div class="line">    uses: jfalcou/copacabana/.github/workflows/architectures-comment.yml@b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
+</div><!-- fragment --><p>The calling workflow runs from the default branch, and <span class="tt">architectures-comment.yml</span> finds the open pull request whose head is the branch and the commit of the run. Without it, the results of a fork remain in the run summary.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Notes</h1>
 <ul>
 <li>The rows of a job share their source tree, so builds that write into their sources must use <span class="tt">slots: 1</span>.</li>
 <li>The rows of a job must share their image and runner. Otherwise, <span class="tt">Plan</span> fails and prints both values. It also fails if a key has the wrong type (a <span class="tt">slots</span> that is not a number, for example), if two rows or two jobs share a name, or if two files name the same job.</li>
 <li>All files go in a single call, since a second call would replace the comment of the first.</li>
-<li>Pull requests from forks get no comment, since their token cannot write. The results remain in the run summary.</li>
 <li>Windows rows require <a class="el" href="matrix-workflow.html" title="Matrix workflow"><span class="tt">matrix.yml</span></a>, since the jobserver exists only on POSIX systems. </li>
 </ul>
 </div></div><!-- contents -->

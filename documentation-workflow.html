@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -140,7 +142,7 @@ $(function(){initNavTree('documentation-workflow.html','',''); });
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:doc-v1</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -160,7 +162,7 @@ Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">maximum duration of a job, in minutes  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
 Preconditions</h1>
 <p>The project declares the option <span class="tt">&lt;PROJECT&gt;_BUILD_DOCUMENTATION</span> and a target <span class="tt">&lt;project&gt;-doxygen</span> that writes the site to <span class="tt">doc/</span> in the build directory. <a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> creates this target, with that directory as its <span class="tt">DESTINATION</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">copa_add_option(MYLIB_BUILD_DOCUMENTATION &quot;Build the Doxygen site of MYLIB&quot; OFF)</div>
@@ -178,7 +180,7 @@ Preconditions</h1>
 <li><span class="tt">QUIET</span>, <span class="tt">WARNINGS</span>, <span class="tt">WARN_AS_ERROR</span>, and <span class="tt">WARN_LOGFILE</span> at their Doxygen defaults. The workflow reads the warnings and the file count from the console output, and <span class="tt">WARN_AS_ERROR</span> would stop a deployment.</li>
 <li>if <span class="tt">coverage</span> is <span class="tt">true</span>, a CMake project at the repository root, even when <span class="tt">directory</span> is set, with a <span class="tt">gcc-coverage</span> preset and the <span class="tt">&lt;project&gt;-coverage-report</span> target that <a class="el" href="sanitizers-and-coverage.html#copa_setup_coverage" title="copa_setup_coverage"><span class="tt">copa_setup_coverage</span></a> creates</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 Results</h1>
 <ul>
 <li>On a push or a dispatch, the job configures the project into <span class="tt">build</span> at the repository root, even when <span class="tt">directory</span> is set, and <a href="https://github.com/peaceiris/actions-gh-pages">actions-gh-pages</a> deploys <span class="tt">build/doc</span> to <span class="tt">gh-pages</span>. With its default settings, actions-gh-pages replaces the files on <span class="tt">gh-pages</span> and adds <span class="tt">.nojekyll</span>. A dispatch deploys the branch or tag it was run from.</li>
@@ -187,11 +189,17 @@ Results</h1>
 <li>On a pull request below the top of a stack, <span class="tt">Doxygen warnings</span> is skipped unless the pull request has the <span class="tt">ci:full</span> label, which takes effect at the next push.</li>
 </ul>
 <p>The first deployment creates <span class="tt">gh-pages</span>. Then enable Pages in the repository settings, with the root of <span class="tt">gh-pages</span> as the source.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 Notes</h1>
 <ul>
 <li>Deployment and report are separate jobs, so a warning does not stop a deployment.</li>
 <li><span class="tt">Doxygen warnings</span> fails if a warning has a <span class="tt">$file:$line:</span> prefix or if it concerns the configuration. Only the prefixed warnings get annotations, and only with the default <span class="tt">WARN_FORMAT</span>.</li>
+<li><span class="tt">Doxygen warnings</span> also fails on three faults that Doxygen does not report, which <span class="tt">tools/doxygen_pages.py</span> finds in the main page, the Markdown pages, and the groups of <span class="tt">build/doc</span>:<ul>
+<li>a page under twenty words, such as a main page that has lost its <span class="tt">@mainpage</span>.</li>
+<li>a link whose text is a name with <span class="tt">_</span> or <span class="tt">::</span>, and whose target has another name.</li>
+<li>a <span class="tt">@ref</span>, <span class="tt">\ref</span>, <span class="tt">](@</span>, or <span class="tt">] "</span> outside the code, which Doxygen left as written.</li>
+</ul>
+</li>
 <li>If the coverage build fails, nothing is deployed. The report and the site are deployed together, since each deployment replaces the contents of <span class="tt">gh-pages</span>.</li>
 <li>The workflow has no <span class="tt">concurrency</span> group. A calling workflow may declare one. </li>
 </ul>

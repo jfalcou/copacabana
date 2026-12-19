@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -150,7 +152,7 @@ $(function(){initNavTree('image-action.html','',''); });
 <div class="line">          project: mylib</div>
 <div class="line">          setup: docker/setup.sh</div>
 <div class="line">          finish: docker/finish.sh</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -174,7 +176,7 @@ Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">keep-on-runner</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td><td class="markdownTableBodyNone">whether the image is also loaded into the runner's Docker, under its tags  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
 Description</h1>
 <p>The image is built in the following order:</p>
 <ul>
@@ -184,20 +186,20 @@ Description</h1>
 <li>The finish script, if given, runs in the source directory, with <span class="tt">COPA_HOME</span> set to the user's home directory. A missing script fails the build.</li>
 <li>The user owns its home directory, which is the working directory of the image.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
 Preconditions</h1>
 <ul>
 <li>The calling job grants <span class="tt">packages: write</span>, for the push to GHCR.</li>
 <li>The base image runs as root and has bash, CMake, Ninja, <span class="tt">useradd</span>, and what the configure step of the project needs, such as a C++ compiler, or git for CPM dependencies.</li>
 <li>The project installs without a build, as a header-only library does, since <span class="tt">cmake --install</span> runs right after the configure step.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 Results</h1>
 <ul>
 <li>The image is tagged with the commit hash, shortened to 7 characters. Builds of the default branch add <span class="tt">latest</span> and <span class="tt">YYYY.MM.DD</span>, the UTC date, and a later build on the same day moves the date tag.</li>
 <li>With <span class="tt">keep-on-runner: true</span>, the image is also in the runner's Docker, where a later step of the job can use it without a pull, even with <span class="tt">push: false</span>.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Notes</h1>
 <ul>
 <li>The setup script is the only file in its step, which comes before the sources, so its layer stays cached across commits. Use this script to install what the base image lacks, such as a tool that must be downloaded and verified.</li>

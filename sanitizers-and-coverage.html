@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -190,7 +192,7 @@ copa_setup_coverage</h1>
 </table>
 <p><b>Creates</b></p>
 <ul>
-<li><span class="tt">&lt;prefix&gt;-coverage</span>, which builds <span class="tt">DEPENDS</span>, deletes the counters (<span class="tt">.gcda</span> files) of the build tree, then runs the suite through ctest</li>
+<li><span class="tt">&lt;prefix&gt;-coverage</span>, which builds <span class="tt">DEPENDS</span>, deletes the counters (<span class="tt">.gcda</span> files) of the build tree and the notes (<span class="tt">.gcno</span> files) of the units whose source is gone, then runs the suite through ctest</li>
 <li><span class="tt">&lt;prefix&gt;-coverage-report</span>, which runs <span class="tt">&lt;prefix&gt;-coverage</span>, turns the counters into <span class="tt">coverage/index.html</span> and <span class="tt">coverage/summary.json</span> under the build tree, and prints the line, function, and branch rates</li>
 </ul>
 <p><b>Sets</b></p>
@@ -209,7 +211,7 @@ copa_setup_coverage</h1>
 <ul>
 <li>gcovr, <span class="tt">gcov</span>, and <span class="tt">llvm-cov</span> are checked at configure time, and each error names the tool or the package to install. Without the check, a mismatch of versions fails with an unclear message: <span class="tt">gcov-14</span> cannot process the notes written by g++-15, and the error of gcovr is <span class="tt">could not infer a working directory</span>, which names neither the tool nor the version.</li>
 <li>gcovr 8 counts the lines of a template once per instantiation, while gcovr 7 counts them once. For a header-only template library, the totals of gcovr 8 can thus be larger than the files themselves, and the configure prints a warning.</li>
-<li>If a unit is deleted or renamed, its old notes (<span class="tt">.gcno</span> files) remain in the build tree, and gcovr stops on them. The report must then be built in an empty build tree.</li>
+<li>If the directory of a deleted or renamed unit is gone too, its old notes remain in the build tree, and gcovr stops on them. The report must then be built in an empty build tree.</li>
 <li>If a test fails, the build of the report fails, and no report is written.</li>
 <li>If no file matches <span class="tt">FILTER</span>, the report is empty, and no error is printed.</li>
 <li>Without <span class="tt">-fprofile-abs-path</span>, GCC stores the paths of the notes relative to the object file, gcov resolves none of the library headers, and the report of a header-only library is empty.</li>

@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -139,19 +141,21 @@ $(function(){initNavTree('reusable-workflows.html','',''); });
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="architectures-workflow.html" title="Architectures workflow"><span class="tt">architectures.yml</span></a>  </td><td class="markdownTableBodyNone">runs the rows of platform matrices with one job per architecture  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="architectures-workflow.html" title="Architectures workflow"><span class="tt">architectures-comment.yml</span></a>  </td><td class="markdownTableBodyNone">posts the comment of <span class="tt">architectures.yml</span> on a pull request from a fork  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="integration-workflow.html" title="Integration workflow"><span class="tt">integration.yml</span></a>  </td><td class="markdownTableBodyNone">builds and tests a consumer of the installed project, one that fetches it with <span class="tt">FetchContent</span>, and one that fetches it with CPM  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="standalone-workflow.html" title="Standalone workflow"><span class="tt">package-standalone.yml</span></a>  </td><td class="markdownTableBodyNone">generates the single header and pushes it to the <span class="tt">standalone</span> branch  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="sanitizers-workflow.html" title="Sanitizers workflow"><span class="tt">sanitizers.yml</span></a>  </td><td class="markdownTableBodyNone">runs the tests under ASan and UBSan, with gcc and with clang  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="coverage-workflow.html" title="Coverage workflow"><span class="tt">coverage.yml</span></a>  </td><td class="markdownTableBodyNone">runs the tests under coverage and writes the rates to the job summary  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><a class="el" href="precommit-workflow.html" title="Pre-commit workflow"><span class="tt">precommit.yml</span></a>  </td><td class="markdownTableBodyNone">runs the pre-commit hooks on every file, without a container  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="coverage-workflow.html" title="Coverage workflow"><span class="tt">coverage.yml</span></a>  </td><td class="markdownTableBodyNone">runs the tests under coverage and writes the rates to the job summary  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="precommit-workflow.html" title="Pre-commit workflow"><span class="tt">precommit.yml</span></a>  </td><td class="markdownTableBodyNone">runs the pre-commit hooks on every file, without a container  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="compile-cost-workflow.html" title="Compile cost workflow"><span class="tt">compile-cost.yml</span></a>  </td><td class="markdownTableBodyNone">measures the compile cost of each unit, and compares it to <span class="tt">main</span> for a pull request  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
 Example</h1>
 <p>A project calls three of them on each pull request with this workflow:</p>
 <div data-language="yaml"></div><div class="fragment"><div class="line">on:</div>
@@ -174,12 +178,12 @@ Example</h1>
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:doc-v1</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md142"></a>
 Parameters</h1>
 <p><span class="tt">project</span> is the project name in lowercase, as in the target <span class="tt">mylib-doxygen</span> and the path <span class="tt">build/mylib.hpp</span>. CMake options take it in uppercase, as in <span class="tt">MYLIB_BUILD_TEST</span>.</p>
 <p><span class="tt">image</span> is the full reference of the container image the jobs run in. <span class="tt">precommit.yml</span> and <span class="tt">sonar.yml</span> run without a container, and the matrix files of <span class="tt">matrix.yml</span> and <span class="tt">architectures.yml</span> name their images. Every other workflow requires <span class="tt">image</span>.</p>
 <p><span class="tt">timeout</span> is the time limit of a job in minutes, <span class="tt">120</span> by default and <span class="tt">30</span> in <span class="tt">sonar.yml</span>. The matrix files of <span class="tt">matrix.yml</span> and <span class="tt">architectures.yml</span> set it.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md143"></a>
 Images</h1>
 <p><a href="https://github.com/jfalcou/compilers">jfalcou/compilers</a> builds these images:</p>
 <table class="markdownTable">
@@ -208,7 +212,7 @@ Images</h1>
 <li>valgrind, for the matrix rows under memcheck</li>
 <li>Python 3 and curl, for the jobs of <span class="tt">architectures.yml</span></li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md142"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md144"></a>
 Permissions</h1>
 <p>Five workflows need the calling job to grant more than <span class="tt">contents: read</span>:</p>
 <table class="markdownTable">
@@ -236,7 +240,7 @@ Permissions</h1>
 <div class="line">    with:</div>
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:minimal-v1</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md143"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md145"></a>
 Pins</h1>
 <p>The SonarQube Cloud rule <span class="tt">githubactions:S7637</span> fails the quality gate on an action pinned by a tag whose owner is outside the trusted organizations.</p>
 <p>Each <span class="tt">uses:</span> pins the full SHA of a <b>COPACABANA</b> commit, with the release tag in a comment:</p>
@@ -247,6 +251,7 @@ Pins</h1>
 <div class="line">CPMAddPackage(</div>
 <div class="line">  NAME COPACABANA</div>
 <div class="line">  GITHUB_REPOSITORY jfalcou/copacabana</div>
+<div class="line">  VERSION 10.0.0</div>
 <div class="line">  GIT_TAG b008ece7487f0fad697b08ed5d586df9cc22b587 # v10.1.0</div>
 <div class="line">)</div>
 <div class="line"> </div>
@@ -264,17 +269,17 @@ Pins</h1>
 <div class="line">      interval: &quot;weekly&quot;</div>
 <div class="line">    ignore:</div>
 <div class="line">      - dependency-name: &quot;jfalcou/*&quot;</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md144"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md146"></a>
 Matrices</h1>
 <p><a class="el" href="matrix-workflow.html" title="Matrix workflow"><span class="tt">matrix.yml</span></a> and <a class="el" href="architectures-workflow.html" title="Architectures workflow"><span class="tt">architectures.yml</span></a> read platform matrices from project files under <span class="tt">.github/matrices/</span>.</p>
 <p>Each file names the presets of its rows and their images, and <span class="tt">CMakePresets.json</span> declares the <a class="el" href="presets.html" title="Presets">presets</a> themselves.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md145"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
 Stacks</h1>
 <p>Seven workflows run their checks only on the top pull request of a stack: <span class="tt">matrix.yml</span>, <span class="tt">architectures.yml</span>, <span class="tt">sanitizers.yml</span>, <span class="tt">precommit.yml</span>, <span class="tt">coverage.yml</span>, <span class="tt">compile-cost.yml</span>, and <span class="tt">documentation.yml</span>. The top pull request contains every change of the stack.</p>
 <p>The other workflows run on every pull request of a stack.</p>
 <p>On a pull request below the top of a stack, the jobs that a ruleset can require skip their steps, and each check passes under the name a ruleset requires.</p>
 <p>The coverage report, the compile-cost report, and the Doxygen warning check are skipped there.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md146"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
 Notes</h1>
 <ul>
 <li>The label <span class="tt">ci:full</span> on a pull request of a stack runs every check on that pull request. GitHub reads the label in the event that starts the run, so it applies from the next push, or immediately if the caller's trigger lists the <span class="tt">labeled</span> type. </li>

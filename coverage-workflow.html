@@ -33,13 +33,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -135,7 +137,7 @@ $(function(){initNavTree('coverage-workflow.html','',''); });
 <div class="line">      project: mylib</div>
 <div class="line">      image: ghcr.io/jfalcou/compilers:doc-v1</div>
 <div class="line">      min-coverage: 90                 # optional, fails the job under this line rate</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
 Parameters</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -155,7 +157,7 @@ Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">timeout</span>  </td><td class="markdownTableBodyNone"><span class="tt">120</span>  </td><td class="markdownTableBodyNone">minutes the job may take  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 Description</h1>
 <p>The job configures the <span class="tt">gcc-coverage</span> preset and builds its <span class="tt">Debug</span> configuration. It then builds the target <span class="tt">&lt;project&gt;-coverage-report</span>, which runs the tests and writes the gcovr report.</p>
 <p>A non-empty <span class="tt">build-targets</span> adds <span class="tt">--target</span> to the first build.</p>
@@ -163,14 +165,14 @@ Description</h1>
 <div data-language="sh"></div><div class="fragment"><div class="line">cmake --preset gcc-coverage</div>
 <div class="line">cmake --build --preset gcc-coverage --config Debug --parallel 2</div>
 <div class="line">cmake --build build/gcc-coverage --config Debug --target mylib-coverage-report</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
 Preconditions</h1>
 <ul>
 <li>The project has configure and build presets named <span class="tt">gcc-coverage</span>, whose binary directory is <span class="tt">build/gcc-coverage</span>.</li>
 <li>The configure preset turns on the option that guards the project's call to <a class="el" href="sanitizers-and-coverage.html#copa_setup_coverage" title="copa_setup_coverage"><span class="tt">copa_setup_coverage</span></a>, which instruments the test interface target and creates <span class="tt">&lt;project&gt;-coverage-report</span>.</li>
 <li>The image provides gcc, a <span class="tt">gcov</span> of the same major version, CMake, the preset's generator, gcovr 7, and Python 3, as <span class="tt">ghcr.io/jfalcou/compilers:doc-v1</span> does.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 Results</h1>
 <ul>
 <li>One job, <span class="tt">Coverage</span>. Its summary, titled <span class="tt">Coverage of include/&lt;project&gt;</span>, has a table with one row each for the lines, the functions, and the branches. The columns give the covered count, the total, the rate in percent, and a bar of twenty characters. Below the table, a collapsed section lists the rates of each header, lowest line rate first.</li>
@@ -179,7 +181,7 @@ Results</h1>
 <li>A ruleset can require the job as <span class="tt">&lt;calling job&gt; / &lt;job&gt;</span>, such as <span class="tt">Coverage / Coverage</span>.</li>
 <li>On a pull request below the top of a stack, the job is skipped unless the pull request has the <span class="tt">ci:full</span> label. A <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks#handling-skipped-but-required-checks">skipped job</a> reports a success to a ruleset.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 Notes</h1>
 <ul>
 <li>A header has the rate <span class="tt">n/a</span> instead of <span class="tt">0%</span> for a metric with nothing to measure, such as the branches of a header without any.</li>
