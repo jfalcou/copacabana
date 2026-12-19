@@ -103,6 +103,11 @@ def main(root: str = ".") -> int:
 
         out = run("cmake", "--build", f"{full}/build", "--target", "mylib-test", "mylib-doxygen", "--parallel", "2")
         expect("what it declares builds", out.returncode == 0, out.stderr[-300:])
+        parsed = len(re.findall(r"^(Parsing file |Reading .+\.\.\.$)", out.stdout, flags=re.M))
+        documentation = pathlib.Path(full, ".github/workflows/documentation.yml").read_text(encoding="utf-8")
+        floor = re.search(r"min-parsed-files: (\d+)", documentation)
+        expect("Doxygen parses as many files as its documentation workflow expects",
+               parsed >= (int(floor.group(1)) if floor else 10), f"{parsed} parsed, {floor and floor.group(0)}")
 
         tests = included_default(root, full, pathlib.Path(tmp, "consumer"))
         expect("its tests are off by default in a project that includes it", tests == ["OFF"], tests)
