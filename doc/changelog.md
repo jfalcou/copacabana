@@ -23,6 +23,7 @@ Change Log {#changelog}
   * Report CI cycles for top pull requests of stacks only ([#250](https://github.com/jfalcou/copacabana/pull/250))
   * Fix coverage reports after a unit is deleted ([#251](https://github.com/jfalcou/copacabana/pull/251))
   * Fix Doxygen warning checks in new projects ([#252](https://github.com/jfalcou/copacabana/pull/252))
+  * Use library colors in the dark mode of Doxygen documentation ([#254](https://github.com/jfalcou/copacabana/pull/254))
 
 # Version 10.1.0 - Janelas Abertas
 

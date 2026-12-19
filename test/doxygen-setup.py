@@ -157,6 +157,10 @@ def main(root: str = ".") -> int:
         css = (build / "doxygen-output/color.css").read_text(encoding="utf-8")
         hue, saturation, lightness = (int(v) for v in re.search(
             r"--primary-dark-color:\s*hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)", css).groups())
+        night = re.search(r"html:not\(\.light-mode\)\s*\{([^}]*)\}", css)
+        text = f"--primary-dark-color: hsl({hue}, {saturation}%, 80%)"
+        expect("the dark mode keeps the hue of the site", night is not None and text in night.group(1),
+               night.group(1) if night else css)
         svg = pathlib.Path(tmp, "card.svg")
         run("python3", root / "tools/make-card.py", root / "doc/logo.svg", "EXAMPLE",
             "--hue", "75", "--saturation", "65", "--lightness", "30", "--output", svg)
