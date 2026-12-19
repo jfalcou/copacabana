@@ -130,5 +130,5 @@ SHOW_FILES             = NO
 
 ## Formulas, and the macro expansion the interfaces need to read as they are written.
 USE_MATHJAX            = YES
-MATHJAX_RELPATH        = https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1
+MATHJAX_VERSION        = MathJax_4
 MACRO_EXPANSION        = YES

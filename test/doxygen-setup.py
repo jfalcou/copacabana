@@ -43,6 +43,7 @@ def inspect(out):
         expect("the github corner links somewhere", corner.group(1).startswith("http"), corner.group(1))
 
     expect("the logo links to the main page", 'id="projectlogo"><a href="index.html"><img' in index)
+    expect("the pages load MathJax 4", "/mathjax@4/" in index)
 
     sheets = [pathlib.Path(h).name for h in re.findall(r'<link[^>]*href="([^"]+\.css)"', index)]
     awesome = [s for s in sheets if s.startswith("doxygen-awesome")]

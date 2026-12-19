@@ -106,7 +106,7 @@ other macros of an interface appear as written.
 `INPUT_FILTER` runs `filter.py` on every source. Each name in a `_::` namespace is replaced by the token
 `<project>_implementation_defined`, which `copacabana.js` displays as `/*implementation defined*/`.
 
-`USE_MATHJAX` renders the formulas with MathJax 2.7.1, loaded from cdnjs.
+`USE_MATHJAX` renders the formulas with MathJax 4, loaded from jsdelivr.
 
 ## Aliases
 
