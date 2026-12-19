@@ -93,6 +93,7 @@ The trigger lists every unit workflow by its full name, since `workflow_run` mat
   the `ci-cycle` commit that contains each chart, so a report after a rerun changes their URLs.
 - For a pull request from a fork, GitHub gives `workflow_run` no pull request, so `pr` is empty and the report has no
   comment.
+- A pull request below the top of a stack is skipped unless it has the `ci:full` label.
 - To report a cycle again, give the caller a `workflow_dispatch` trigger with the inputs `sha` and `pr`, and pass
   `github.event.workflow_run.head_sha || inputs.sha` as `sha` and in the concurrency group, with the matching
   expression for `pr`.
