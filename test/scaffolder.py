@@ -91,6 +91,8 @@ def main(root: str = ".") -> int:
         expect("the scaffolder writes a whole project", out.returncode == 0, out.stderr[-300:])
         missing = without_banner(full)
         expect("every file that takes a comment has the license banner", not missing, missing)
+        bug = pathlib.Path(full, ".github/ISSUE_TEMPLATE/bug_report.md").read_text(encoding="utf-8")
+        expect("the bug report keeps its prose", "A code example exhibiting" in bug and "mylib exhibiting" not in bug)
 
         out = run("cmake", "-S", full, "-B", f"{full}/build", "-G", "Ninja",
                   f"-DCPM_COPACABANA_SOURCE={root}", "-DMYLIB_BUILD_DOCUMENTATION=ON")
