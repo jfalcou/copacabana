@@ -58,6 +58,11 @@ macro(copa_doxygen_assets)
   math(EXPR COLOR_DARK "${OPT_COLOR_LIGHTNESS} - 20")
   math(EXPR COLOR_LIGHT "${OPT_COLOR_LIGHTNESS} + 20")
   set(HS "${OPT_COLOR_HUE}, ${OPT_COLOR_SATURATION}%")
+  set(NIGHT_COLORS
+      "  --primary-dark-color: hsl(${HS}, 80%);
+  --primary-color: hsl(${HS}, 65%);
+  --primary-light-color: hsl(${HS}, 45%);
+")
   file(
     GENERATE
     OUTPUT "${DOXYGEN_GENERATED}/color.css"
@@ -71,6 +76,14 @@ macro(copa_doxygen_assets)
   --page-foreground-color: hsl(${HS}, ${COLOR_DARK}%);
   --page-secondary-foreground-color: hsl(${HS}, ${OPT_COLOR_LIGHTNESS}%);
 }
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light-mode) {
+${NIGHT_COLORS}  }
+}
+
+html.dark-mode {
+${NIGHT_COLORS}}
 ")
 endmacro()
 
