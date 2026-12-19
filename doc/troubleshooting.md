@@ -41,6 +41,16 @@ the workflows of one version call the CMake functions of another.
 
 Move both pins to the same commit in one pull request.
 
+## `Requires a newer version of COPACABANA (8) than currently included (0)`
+
+CPM gives the version 0 to a package fetched by a SHA without a `VERSION`, and keeps the first declaration of a name.
+A dependency that declares **COPACABANA** by a tag, such as `GIT_TAG v8`, then asks for a newer version than the one
+of the project. Declare the last release beside the SHA in `cmake/dependencies.cmake`:
+
+```cmake
+CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana VERSION 10.1.0 GIT_TAG <sha>)
+```
+
 ## `pip: not found`, `python3: No module named pip`
 
 The compiler images have no pip. Install a Python tool with `actions/setup-python` in a job without a container, as

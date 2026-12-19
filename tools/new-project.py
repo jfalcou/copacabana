@@ -181,7 +181,7 @@ def prune_jobs(workflow: str, gone: set[str]) -> str:
 def pin_copacabana(text: str, ref: str) -> str:
     """Both pins of copacabana on one commit: every `uses:` of a shared workflow, and the GIT_TAG of its fetch."""
     text = re.sub(r"(jfalcou/copacabana/\S+)@main\b", rf"\1@{ref}", text)
-    return re.sub(r"(CPMAddPackage\(NAME COPACABANA [^)]*GIT_TAG )main\)", rf"\g<1>{ref})", text)
+    return re.sub(r"(CPMAddPackage\(\s*NAME COPACABANA\s[^)]*GIT_TAG\s+)main\)", rf"\g<1>{ref})", text)
 
 
 def is_script(path: Path) -> bool:
@@ -355,6 +355,12 @@ def copacabana_head() -> str:
     return local.stdout.strip()
 
 
+def copacabana_version() -> str:
+    """The last release of copacabana, the first version its changelog names."""
+    changelog = (TEMPLATE.parent.parent / "doc/changelog.md").read_text(encoding="utf-8")
+    return re.search(r"^# Version ([0-9][0-9.]*)", changelog, flags=re.M).group(1)
+
+
 def forge_of(remote: str) -> str:
     host = urlparse(remote).netloc or remote
     return "github" if "github.com" in host else "gitlab" if "gitlab" in host else "none"
@@ -455,6 +461,7 @@ def main(argv: list[str] | None = None) -> int:
              , "remote":     remote
              , "brief":      args.brief or "A C++20 library"
              , "copacabana": ref
+             , "copacabana_version": copacabana_version()
              }
 
     if create(directory, fields, {"standalone": standalone, "sonar": bool(args.sonar)}, presets, forge):

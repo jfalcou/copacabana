@@ -18,6 +18,7 @@ Change Log {#changelog}
   * Check built Doxygen pages for short pages, wrong links, and leftover references ([#245](https://github.com/jfalcou/copacabana/pull/245))
   * Compile standalone headers before publishing them ([#246](https://github.com/jfalcou/copacabana/pull/246))
   * Fix bug report template in new projects ([#247](https://github.com/jfalcou/copacabana/pull/247))
+  * Declare **COPACABANA** version beside its SHA in new projects ([#248](https://github.com/jfalcou/copacabana/pull/248))
 
 # Version 10.1.0 - Janelas Abertas
 

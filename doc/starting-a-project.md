@@ -91,6 +91,7 @@ The selection determines the files and jobs the script writes:
 `--copacabana-ref` takes the full SHA (40 lowercase hexadecimal digits) of the **COPACABANA** commit to use.
 The script writes this SHA, without a tag comment, into every `uses:` line of a reusable workflow and into the
 `GIT_TAG` of `CPMAddPackage(NAME COPACABANA ...)` in `cmake/dependencies.cmake`.
+Next to the SHA, the script writes the last release of **COPACABANA**, read from its changelog, as `VERSION`.
 
 Without the option, the script runs `git ls-remote` with a 60-second timeout to resolve the head of `main`. If that
 fails, the script prints a warning on stderr and writes the `HEAD` of the **COPACABANA** clone it runs from into both
