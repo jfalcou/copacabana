@@ -8,14 +8,16 @@ runs in that directory, so the relative paths in the `Doxyfile` resolve against 
 
 ## Example
 
-[`tools/new-project.py`](@ref starting-a-project) writes six settings and the `@INCLUDE` of the shared settings. `INPUT`
-gives the sources, `INCLUDE_PATH` the directories that `#include` searches, and `EXAMPLE_PATH` those that `@include` and
-`@godbolt` search. A project with a logo adds `PROJECT_LOGO = logo.svg`, with the file beside the `Doxyfile`.
+[`tools/new-project.py`](@ref starting-a-project) writes seven settings and the `@INCLUDE` of the shared settings.
+`PROJECT_LOGO` is the site logo, and the script writes a placeholder for it beside the `Doxyfile`. `INPUT` gives
+the sources, `INCLUDE_PATH` the directories that `#include` searches, and `EXAMPLE_PATH` those that `@include` and
+`@godbolt` search.
 
 The script writes these settings, shown without the comments:
 
 ```
 PROJECT_BRIEF          = "What the library does, in one line"
+PROJECT_LOGO           = logo.svg
 INPUT                  = ../include .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test .

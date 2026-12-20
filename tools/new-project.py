@@ -366,6 +366,12 @@ def forge_of(remote: str) -> str:
     return "github" if "github.com" in host else "gitlab" if "gitlab" in host else "none"
 
 
+def site_of(remote: str) -> str:
+    """A repository's GitHub Pages URL, to which its documentation workflow publishes."""
+    owner, _, repository = urlparse(remote).path.strip("/").partition("/")
+    return f"https://{owner}.github.io/{repository}"
+
+
 def settings(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("directory", nargs="?", help="Directory to create; its name is the project name by default")
@@ -459,12 +465,14 @@ def main(argv: list[str] | None = None) -> int:
     fields = { "project":    name
              , "PROJECT":    name.upper()
              , "remote":     remote
+             , "site":       site_of(remote) if forge == "github" else ""
              , "brief":      args.brief or "A C++20 library"
              , "copacabana": ref
              , "copacabana_version": copacabana_version()
              }
 
-    if create(directory, fields, {"standalone": standalone, "sonar": bool(args.sonar)}, presets, forge):
+    flags = {"standalone": standalone, "sonar": bool(args.sonar), "github": forge == "github"}
+    if create(directory, fields, flags, presets, forge):
         return 1
 
     print(f"[copacabana] - {name} written to {directory}")

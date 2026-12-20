@@ -5,6 +5,7 @@
 ##======================================================================================================================
 
 PROJECT_BRIEF          = "@brief@"
+PROJECT_LOGO           = logo.svg
 
 ## What to read, and where the @include of a snippet looks for its file
 INPUT                  = ../include .

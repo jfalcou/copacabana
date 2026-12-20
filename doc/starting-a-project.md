@@ -55,7 +55,10 @@ or `.git`, because the integration tests append `.git` themselves.
 
 The host of the URL selects the CI files the script writes:
 
-- `github.com`: the GitHub Actions workflows and the rest of `.github/`
+- `github.com`:
+  - the GitHub Actions workflows and the rest of `.github/`
+  - in the README, the `ci.yml` badge and the link to the repository's GitHub Pages site,
+    `https://<owner>.github.io/<repository>`
 - a host whose name contains `gitlab`: a `.gitlab-ci.yml` that builds and runs the tests of the `gcc` and `clang`
   presets the project keeps, one job each, and no `.gitlab-ci.yml` when it keeps neither
 - any other host: no CI files, which the last line of output states
@@ -139,22 +142,26 @@ tools/new-project.py ~/dev/mylib --config mylib.json
 Besides the CI files, the issue templates, and the hook settings, a project named `mylib` contains:
 
 ```
+README.md                    the repository's front page
 CMakeLists.txt               options, install, pages, and standalone header, with the COPACABANA functions
 CMakePresets.json            the selected presets
 cmake/compiler.cmake         the target mylib_tests: C++20, -Werror and the warnings, include/ and test/
 cmake/dependencies.cmake     the package pins, COPACABANA first
 doc/Doxyfile                 the project's Doxygen settings
-doc/index.hpp                the site's main page
+doc/index.hpp                the site's main page, with the sections of the README
+doc/logo.svg                 a placeholder logo, shown by the site and the README
 include/mylib/mylib.hpp      the library header, which defines mylib::version
-test/CMakeLists.txt          one unit per source of test/unit/, linked to mylib_tests
+test/CMakeLists.txt          one unit per source of test/unit/ and test/doc/, linked to mylib_tests
 test/unit/version.cpp        the first unit
+test/doc/version.cpp         the example of the main page
 test/integration/            the consumers of the integration tests, and the source they compile
 ```
 
-A header added under `include/mylib/` is installed with the others, and a source added under `test/unit/` becomes a
-unit at the next build. The version `0.1.0` appears twice, in `copa_project_version` in `CMakeLists.txt` and in
-`mylib::version`, and a release updates both. The **COPACABANA** functions that `CMakeLists.txt` calls build the
-targets and the install tree described in [anatomy of a project](@ref project-anatomy).
+A header added under `include/mylib/` is installed with the others, and a source added under `test/unit/` or
+`test/doc/` becomes a test unit at the next build. The version `0.1.0` appears twice, in `copa_project_version` in
+`CMakeLists.txt` and in `mylib::version`, and a release updates both. The **COPACABANA** functions that
+`CMakeLists.txt` calls build the targets and the install tree described in
+[anatomy of a project](@ref project-anatomy).
 
 ## Continuous integration of a GitHub project
 

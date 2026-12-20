@@ -91,6 +91,11 @@ def main(root: str = ".") -> int:
         expect("the scaffolder writes a whole project", out.returncode == 0, out.stderr[-300:])
         missing = without_banner(full)
         expect("every file that takes a comment has the license banner", not missing, missing)
+        readme = pathlib.Path(full, "README.md").read_text(encoding="utf-8")
+        expect("a GitHub project's README links its site and shows the ci.yml badge",
+               "(https://someone.github.io/mylib)" in readme
+               and "https://github.com/someone/mylib/actions/workflows/ci.yml/badge.svg" in readme
+               and "@if" not in readme, readme[:600])
         bug = pathlib.Path(full, ".github/ISSUE_TEMPLATE/bug_report.md").read_text(encoding="utf-8")
         expect("the bug report keeps its prose", "A code example exhibiting" in bug and "mylib exhibiting" not in bug)
 
@@ -185,6 +190,9 @@ def main(root: str = ".") -> int:
                out.returncode == 0 and script.is_file() and os.access(script, os.X_OK), (out.stderr[-300:], script))
         expect("the runner of a preset left out is not written", not (toolchains / "run_rvv128.sh").exists())
         expect("nothing of GitHub's is written", not (runner / ".github").exists())
+        readme = (runner / "README.md").read_text(encoding="utf-8")
+        expect("a project hosted elsewhere has no GitHub Pages link and no workflow badge in its README",
+               "team.github.io" not in readme and "badge.svg" not in readme and "@if" not in readme, readme[:600])
         pipeline = (runner / ".gitlab-ci.yml").read_text(encoding="utf-8")
         expect("the GitLab pipeline has the job of the clang preset alone",
                "PRESET: clang" in pipeline and "PRESET: gcc" not in pipeline, pipeline[-300:])
