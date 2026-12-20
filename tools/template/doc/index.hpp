@@ -5,7 +5,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
-//! @mainpage SAMPLE
+//! @mainpage Introduction
 //!
 //! **SAMPLE** is a header-only C++20 library, built with the
 //! [COPACABANA](https://jfalcou.github.io/copacabana/) CMake functions.
