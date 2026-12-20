@@ -157,8 +157,8 @@ test/doc/version.cpp         the example of the main page
 test/integration/            the consumers of the integration tests, and the source they compile
 ```
 
-The **COPACABANA** functions that `CMakeLists.txt` calls build the targets and the install tree described in
-[anatomy of a project](@ref project-anatomy). A header added under `include/mylib/` is installed with the others, and
+The **COPACABANA** functions that `CMakeLists.txt` calls build the project's [test targets](@ref project-anatomy-targets)
+and [install tree](@ref project-anatomy-install). A header added under `include/mylib/` is installed with the others, and
 a source added under `test/unit/` or `test/doc/` becomes a test unit at the next build.
 
 The version `0.1.0` appears twice, in `copa_project_version` in `CMakeLists.txt` and in `mylib::version`, and a
