@@ -14,7 +14,8 @@ INPUT                  = ../include .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test .
 FILE_PATTERNS          = *.h *.hpp *.md
-## The namespaces _ and detail that copa_setup_doxygen finds in ../include. Further symbols to hide go after it.
+## The namespaces of HIDDEN_NAMESPACES, _ by default, that copa_setup_doxygen finds in ../include. Further symbols
+## to hide go after it.
 EXCLUDE_SYMBOLS        = $(DOXYGEN_EXCLUDED)
 
 ## How much of a page to unfold

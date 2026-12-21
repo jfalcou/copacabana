@@ -49,7 +49,7 @@ with section("parse"):
   additional_commands["copa_setup_compile_cost"] = {"pargs": {"nargs": "*"}, "kwargs": {"PREFIX": 1, "DEPENDS": 1, "EXCLUDE": 1, "BASELINE": 1}}
   additional_commands["copa_setup_coverage"] = {"pargs": {"nargs": "*"}, "kwargs": {"PREFIX": 1, "FILTER": 1, "DEPENDS": 1}}
   additional_commands["copa_setup_cpack"] = {"pargs": {"nargs": "*", "flags": ["QUIET"]}, "kwargs": {"VENDOR": 1, "DESCRIPTION": 1, "LICENSE_FILE": 1, "MAINTAINER": 1, "DEB_DEPENDENCIES": "*", "RPM_DEPENDENCIES": "*"}}
-  additional_commands["copa_setup_doxygen"] = {"pargs": {"nargs": "*", "flags": ["QUIET"]}, "kwargs": {"SOURCE": 1, "DESTINATION": 1, "TARGET": 1, "GODBOLT_COMPILER": 1, "GODBOLT_OPTIONS": 1, "COLOR_HUE": 1, "COLOR_SATURATION": 1, "COLOR_LIGHTNESS": 1, "COLOR_GAMMA": 1, "GODBOLT_LIBRARIES": "*", "TAGFILES": "*"}}
+  additional_commands["copa_setup_doxygen"] = {"pargs": {"nargs": "*", "flags": ["QUIET"]}, "kwargs": {"SOURCE": 1, "DESTINATION": 1, "TARGET": 1, "GODBOLT_COMPILER": 1, "GODBOLT_OPTIONS": 1, "COLOR_HUE": 1, "COLOR_SATURATION": 1, "COLOR_LIGHTNESS": 1, "COLOR_GAMMA": 1, "GODBOLT_LIBRARIES": "*", "TAGFILES": "*", "HIDDEN_NAMESPACES": "*"}}
   additional_commands["copa_setup_install"] = {"pargs": {"nargs": "*"}, "kwargs": {"LIBRARY": 1, "NAMESPACE": 1, "COMPATIBILITY": 1, "CONFIG": 1, "DESTINATION": 1, "ARCH_INDEPENDENT": 1, "LIB": "*", "INCLUDE": "*", "DOC": "*", "FEATURES": "*"}}
   additional_commands["copa_setup_pch"] = {"pargs": {"nargs": "*", "flags": ["AUTONOMOUS"]}, "kwargs": {"TARGET": 1, "INTERFACES": "*", "HEADERS": "*", "PROPERTIES": "*"}}
   additional_commands["copa_setup_precommit_hooks"] = {"pargs": {"nargs": "*", "flags": ["QUIET"]}}

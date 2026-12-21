@@ -145,15 +145,19 @@ def main(root: str = ".") -> int:
         (copy / "doc").mkdir()
         shutil.copy(root / "doc/logo.svg", copy / "doc")
         cmakelists = copy / "test/example/CMakeLists.txt"
-        lighter = cmakelists.read_text(encoding="utf-8").replace("COLOR_LIGHTNESS 45", "COLOR_LIGHTNESS 30")
+        lighter = cmakelists.read_text(encoding="utf-8").replace("COLOR_LIGHTNESS 45)",
+                                                              "COLOR_LIGHTNESS 30\n  HIDDEN_NAMESPACES internal)")
         cmakelists.write_text(lighter, encoding="utf-8")
         head = copy / "test/example/doc/head.html"
         head.write_text('<meta name="copa-head" content="first">\n', encoding="utf-8")
         (copy / "test/example/include/example").mkdir(parents=True)
         (copy / "test/example/include/example/symbols.hpp").write_text(
             "#pragma once\n/// The public namespace.\nnamespace example\n{\n  /// A public type.\n"
-            "  struct copa_shown {};\n}\n/// The implementation namespace.\nnamespace example::detail\n{\n"
-            "  /// An implementation type.\n  struct copa_hidden {};\n}\n", encoding="utf-8")
+            "  struct copa_shown {};\n}\n/// The implementation namespace.\nnamespace example::internal\n{\n"
+            "  /// An implementation type.\n  struct copa_hidden {};\n}\n/// A namespace left visible.\n"
+            "namespace example::_\n{\n  /// A type left visible.\n  struct copa_visible {};\n}\n"
+            "namespace example\n{\n  /// A public function.\n  void copa_use(internal::copa_hidden);\n}\n",
+            encoding="utf-8")
         with (copy / "test/example/doc/Doxyfile").open("a", encoding="utf-8") as doxyfile:
             doxyfile.write("INPUT                 += ../include\nEXCLUDE_SYMBOLS        = $(DOXYGEN_EXCLUDED)\n")
         build = pathlib.Path(tmp, "copy-build")
@@ -167,7 +171,10 @@ def main(root: str = ".") -> int:
                out.stderr[-300:])
         pages = " ".join(p.read_text(encoding="utf-8") for p in (build / "doxygen-output").glob("*.html"))
         expect("a public type of include/ reaches the pages", "copa_shown" in pages)
-        expect("EXCLUDE_SYMBOLS hides the detail namespace of include/", "copa_hidden" not in pages)
+        expect("EXCLUDE_SYMBOLS hides the namespace HIDDEN_NAMESPACES names", "copa_hidden" not in pages)
+        expect("a signature shows a type of that namespace as implementation defined",
+               "copa_use</b> (example_implementation_defined)" in pages)
+        expect("HIDDEN_NAMESPACES replaces _", "copa_visible" in pages)
 
         css = (build / "doxygen-output/color.css").read_text(encoding="utf-8")
         hue, saturation, lightness = (int(v) for v in re.search(

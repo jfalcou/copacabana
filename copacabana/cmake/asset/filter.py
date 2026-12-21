@@ -7,9 +7,9 @@ import re
 import sys
 
 
-def process_text(text, prefix):
+def process_text(text, prefix, namespaces=("_",)):
   """
-  Identifies types starting with _:: (and any leading namespaces)
+  Identifies types starting with one of the namespaces, _:: by default (and any leading namespaces)
   and replaces them with '{prefix}_implementation_defined', correctly
   handling C++ template bracket balancing (< >).
 
@@ -37,10 +37,17 @@ def process_text(text, prefix):
     >>> # Handling complex templates
     >>> process_text("_::some_code<T, U, 4 >", prefix="std")
     'std_implementation_defined'
+
+    >>> # Every namespace given is hidden
+    >>> process_text("f(lib::detail::a, lib::internal::b)", prefix="lib", namespaces=("detail", "internal"))
+    'f(lib_implementation_defined, lib_implementation_defined)'
+
+    >>> # A name that only ends like a hidden one is left unchanged
+    >>> process_text("mydetail::a, my_::b", prefix="lib", namespaces=("_", "detail"))
+    'mydetail::a, my_::b'
   """
-  # The regex now captures any number of 'namespace::' sequences before _::
-  # ([a-zA-Z0-9_]+::)* matches 'lib::', 'a:🅱️:', or nothing.
-  pattern = re.compile(r'([a-zA-Z0-9_]+::)*_::[a-zA-Z0-9_]+')
+  hidden = '|'.join(re.escape(name) for name in namespaces)
+  pattern = re.compile(rf'\b([a-zA-Z0-9_]+::)*(?:{hidden})::[a-zA-Z0-9_]+')
   replacement_token = f"{prefix}_implementation_defined"
   offset = 0
   result = []
@@ -116,6 +123,7 @@ def main():
   parser.add_argument("file", nargs="?", help="Input file to process")
   parser.add_argument("--test", action="store_true", help="Run doctests")
   parser.add_argument("-p", "--prefix", required=True, help="Prefix for the replacement string")
+  parser.add_argument("--namespaces", default="_", help="Comma-separated names of the namespaces to hide, _ by default")
 
   args = parser.parse_args()
 
@@ -134,7 +142,8 @@ def main():
     with open(args.file, 'r') as f:
       content = f.read()
 
-    print(name_languages(process_text(content, prefix=args.prefix)), end='')
+    namespaces = [name for name in args.namespaces.split(",") if name] or ["_"]
+    print(name_languages(process_text(content, prefix=args.prefix, namespaces=namespaces)), end='')
   except FileNotFoundError:
     sys.stderr.write(f"Error: File {args.file} not found.\n")
     sys.exit(1)

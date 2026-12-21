@@ -84,8 +84,9 @@ stylesheet.
 The `<PROJECT>_DOXYGEN_INVOKED` guard is defined while Doxygen runs, and code can test it to hide an implementation
 from the pages.
 
-`copa_setup_doxygen` also sets `DOXYGEN_EXCLUDED`, the value of `EXCLUDE_SYMBOLS` in the `Doxyfile`. It lists each
-namespace named `_` or `detail` that a header under `include/` declares, and the members of each namespace.
+`copa_setup_doxygen` also sets `DOXYGEN_EXCLUDED`, the value of `EXCLUDE_SYMBOLS` in the `Doxyfile`. When a header
+under `include/` declares a namespace whose name is in the `HIDDEN_NAMESPACES` of `copa_setup_doxygen`, the variable
+lists that namespace and its members.
 
 ## Theme
 
@@ -136,8 +137,9 @@ A page shows only the documented interface:
 With `MACRO_EXPANSION` and `EXPAND_ONLY_PREDEF` at `YES`, Doxygen expands only the macros in `PREDEFINED`, and the
 other macros of an interface appear as written.
 
-`INPUT_FILTER` runs `filter.py` on every source. Each name in a `_::` namespace is replaced by the token
-`<project>_implementation_defined`, which `copacabana.js` displays as `/*implementation defined*/`.
+`INPUT_FILTER` runs `filter.py` on every source. Each name in a namespace of `HIDDEN_NAMESPACES` (`_` by default) is
+replaced by the token `<project>_implementation_defined`, which `copacabana.js` displays as
+`/*implementation defined*/`.
 
 `USE_MATHJAX` renders the formulas with MathJax 4, loaded from jsdelivr.
 

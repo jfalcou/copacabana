@@ -10,7 +10,7 @@ the test units, and a target that installs the git hooks.
 
 ```cmake
 copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
-                    [TAGFILES <name>=<url>...]
+                    [TAGFILES <name>=<url>...] [HIDDEN_NAMESPACES <name>...]
                     [GODBOLT_LIBRARIES <lib>...] [GODBOLT_COMPILER <id>] [GODBOLT_OPTIONS <flags>]
                     [COLOR_HUE <n>] [COLOR_SATURATION <n>] [COLOR_LIGHTNESS <n>] [COLOR_GAMMA <n>]
                     [QUIET]
@@ -25,6 +25,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 | `DESTINATION` | `<build>/docs` | directory for the generated pages |
 | `TARGET` | `<project>-doxygen` | target name |
 | `TAGFILES` | none | other Doxygen sites to link to, each given as `<name>=<url>` |
+| `HIDDEN_NAMESPACES` | `_` | names of the implementation namespaces, hidden from the site and shown as implementation defined in a signature |
 | `GODBOLT_LIBRARIES` | none | libraries loaded by Compiler Explorer, at `trunk` unless a version follows an `@` |
 | `GODBOLT_COMPILER` | `clang1600` | Compiler Explorer identifier of the compiler |
 | `GODBOLT_OPTIONS` | `-O3 -std=c++20 -DNDEBUG` | options passed to that compiler |

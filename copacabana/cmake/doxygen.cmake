@@ -110,6 +110,10 @@ macro(copa_doxygen_defaults)
     set(OPT_DESTINATION "${PROJECT_BINARY_DIR}/docs")
   endif()
 
+  if(NOT DEFINED OPT_HIDDEN_NAMESPACES)
+    set(OPT_HIDDEN_NAMESPACES _)
+  endif()
+
   if(NOT DEFINED OPT_GODBOLT_COMPILER)
     set(OPT_GODBOLT_COMPILER "clang1600")
   endif()
@@ -155,7 +159,16 @@ endfunction()
 
 ##======================================================================================================================
 function(copa_doxygen_excluded)
-  set(PATTERN "namespace[ \t]+(([A-Za-z_][A-Za-z0-9_]*::)*(_|detail))([ \t{]|$)")
+  foreach(NAME IN LISTS OPT_HIDDEN_NAMESPACES)
+    if(NOT NAME MATCHES "^[A-Za-z_][A-Za-z0-9_]*$")
+      message(FATAL_ERROR "[${PROJECT_NAME}] - HIDDEN_NAMESPACES wants namespace names, got '${NAME}'")
+    endif()
+  endforeach()
+  string(JOIN "|" HIDDEN ${OPT_HIDDEN_NAMESPACES})
+  string(JOIN "," DOXYGEN_HIDDEN ${OPT_HIDDEN_NAMESPACES})
+  set(DOXYGEN_HIDDEN "${DOXYGEN_HIDDEN}" PARENT_SCOPE)
+
+  set(PATTERN "namespace[ \t]+(([A-Za-z_][A-Za-z0-9_]*::)*(${HIDDEN}))([ \t{]|$)")
   file(GLOB_RECURSE HEADERS "${PROJECT_SOURCE_DIR}/include/*.hpp" "${PROJECT_SOURCE_DIR}/include/*.h")
 
   set(NAMESPACES "")
@@ -193,7 +206,7 @@ function(copa_setup_doxygen)
       COLOR_SATURATION
       COLOR_LIGHTNESS
       COLOR_GAMMA)
-  set(multiValueArgs GODBOLT_LIBRARIES TAGFILES)
+  set(multiValueArgs GODBOLT_LIBRARIES TAGFILES HIDDEN_NAMESPACES)
   cmake_parse_arguments(OPT "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN})
 
   copa_check_arguments()
@@ -291,7 +304,7 @@ const GODBOLT_OPTIONS   = \"${OPT_GODBOLT_OPTIONS}\"\n")
         "DOXYGEN_COLOR_HUE=${OPT_COLOR_HUE}" "DOXYGEN_COLOR_SAT=${DOXYGEN_COLOR_SAT}"
         "DOXYGEN_COLOR_GAMMA=${OPT_COLOR_GAMMA}" "DOXYGEN_STRIP=${PROJECT_SOURCE_DIR}"
         "DOXYGEN_GENERATED=${DOXYGEN_GENERATED}" "DOXYGEN_TAGS=${DOXYGEN_TAGS}" "DOXYGEN_EXCLUDED=${DOXYGEN_EXCLUDED}"
-        ${DOXYGEN_EXECUTABLE} ${DOXYGEN_CONFIG}
+        "DOXYGEN_HIDDEN=${DOXYGEN_HIDDEN}" ${DOXYGEN_EXECUTABLE} ${DOXYGEN_CONFIG}
       WORKING_DIRECTORY ${OPT_SOURCE}
       COMMENT "[${PROJECT_NAME}] - Generating API documentation with Doxygen"
       VERBATIM)
