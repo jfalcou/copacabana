@@ -62,7 +62,7 @@ REMOTE_PRESETS = { "sanitizers.yml": {"gcc-sanitize", "clang-sanitize"}
                  }
 
 ## Only meaningful where the repository will actually live: GitHub Actions on GitHub, nothing on a plain git remote.
-FORGE_ONLY = { "github": ["\\.github/", "^doc/head\\.html$"]
+FORGE_ONLY = { "github": ["\\.github/", "^doc/head\\.html$", "^CONTRIBUTING\\.md$", "^doc/contributing\\.md$"]
              , "gitlab": ["\\.gitlab-ci\\.yml$"]
              }
 

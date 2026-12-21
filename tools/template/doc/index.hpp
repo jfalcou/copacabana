@@ -59,11 +59,14 @@
 //! ctest --test-dir build
 //! @endcode
 //!
-//! The build takes @ref setup-build "CMake options", such as `SAMPLE_ENABLE_SANITIZERS`.
+//! The build takes @ref testing-options "CMake options", such as `SAMPLE_ENABLE_SANITIZERS`.
 //!
 //! # Contributing
 //!
 //! Bug reports and feature requests are filed as [issues](@remote@/issues).
+//! <!-- @if github@ -->
+//! Changes are submitted as pull requests, and a pull request follows the [contribution guide](@ref contributing).
+//! <!-- @endif@ -->
 //!
 //! # License
 //!

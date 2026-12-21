@@ -104,12 +104,15 @@ ctest --test-dir build
 | `SAMPLE_ENABLE_SANITIZERS` | `OFF` | builds the tests with ASan and UBSan |
 | `SAMPLE_ENABLE_COVERAGE` | `OFF` | adds the target `sample-coverage-report` |
 | `SAMPLE_COMPILE_COST` | `OFF` | measures the peak memory and the CPU time that each test takes to compile |
-| `SAMPLE_EXTERNAL_DEPENDENCIES` | `OFF` | takes the dependencies from the environment, without fetching them |
+| `SAMPLE_EXTERNAL_DEPENDENCIES` | `OFF` | takes the installed dependencies, and **COPACABANA** from `COPACABANA_SOURCE_DIR`, without fetching them |
 
 ## Contributing
 
 Bug reports and feature requests are filed as [issues](@remote@/issues), and changes are submitted as pull
 requests.
+<!-- @if github@ -->
+A pull request follows the [contribution guide](CONTRIBUTING.md).
+<!-- @endif@ -->
 
 The project's [pre-commit](https://pre-commit.com/) hooks format the code before each commit, once
 `cmake --build build --target sample-setup-hooks` installs them.

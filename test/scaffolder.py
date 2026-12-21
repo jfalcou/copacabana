@@ -112,18 +112,23 @@ def main(root: str = ".") -> int:
                (png and not svg and "+= card.png" in doxyfile) or (svg and not png and "card.png" not in doxyfile),
                (png, svg, doxyfile[-200:]))
         layout = pathlib.Path(full, "doc/layout.xml").read_text(encoding="utf-8")
-        sections = ["Getting Started", "User Documentation", "Developer Documentation", "Rationale", "Informations"]
-        expect("the Doxygen layout of a project lists the sections of the site, links its own groups, "
-               "and titles its subgroups Components",
+        sections = ["Getting Started", "Reference API", "Developer Documentation", "Rationale", "Informations"]
+        expect("the Doxygen layout of a project lists the sections of the site, its groups as User "
+               "Documentation and its concepts as Concepts, and titles its subgroups Components",
                re.findall(r'type="usergroup" visible="yes" title="([^"]+)"', layout) == sections
-               and 'url="@ref mylib_configuration"' in layout and 'url="@ref mylib_extension"' in layout
-               and 'title="Components"' in layout, layout[:900])
+               and 'url="@ref mylib_intervals"' in layout and 'type="topics" visible="yes" title="User Documentation"'
+               in layout and 'type="concepts" visible="yes" title="Concepts"' in layout
+               and "mylib_extension" not in layout and 'title="Components"' in layout, layout[:900])
         expect("a project's bibliography links its BibTeX file, which the Doxyfile publishes",
                "](mylib.bib)" in pathlib.Path(full, "doc/bibliography.md").read_text(encoding="utf-8")
                and "+= mylib.bib" in doxyfile and pathlib.Path(full, "doc/mylib.bib").is_file())
         setup = pathlib.Path(full, "doc/setup.md").read_text(encoding="utf-8")
         expect("the installation page of a project with the standalone header gives the single header",
                "{#setup-standalone}" in setup and "@if" not in setup, setup[:600])
+        guide = pathlib.Path(full, "CONTRIBUTING.md").read_text(encoding="utf-8")
+        expect("a GitHub project's contribution guide links its repository, and marks the part its site shows",
+               "https://github.com/someone/mylib/blob/main/LICENSE.md" in guide and "@repository@" not in guide
+               and guide.count("<!-- [contributing] -->") == 2, guide[:600])
         bug = pathlib.Path(full, ".github/ISSUE_TEMPLATE/bug_report.md").read_text(encoding="utf-8")
         expect("the bug report keeps its prose", "A code example exhibiting" in bug and "mylib exhibiting" not in bug)
 
@@ -141,7 +146,9 @@ def main(root: str = ".") -> int:
         site = pathlib.Path(full, "build/doc")
         expect("its site has a page per section of the navigation, and the BibTeX file",
                all((site / page).is_file() for page in
-                   ("tutorial.html", "group__mylib__configuration.html", "group__mylib__extension.html",
+                   ("tutorial.html", "group__mylib__intervals.html", "group__mylib__clamp.html",
+                    "structmylib_1_1interval.html", "conceptmylib_1_1ordered.html", "group__mylib__configuration.html",
+                    "group__mylib__extension.html", "testing.html", "contributing.html",
                     "background.html", "bibliography.html", "glossary.html", "changelog.html", "license.html",
                     "mylib.bib")))
         parsed = len(re.findall(r"^(Parsing file |Reading .+\.\.\.$)", out.stdout, flags=re.M))
@@ -237,7 +244,11 @@ def main(root: str = ".") -> int:
         expect("the runner of a preset left out is not written", not (toolchains / "run_rvv128.sh").exists())
         expect("nothing of GitHub's is written",
                not (runner / ".github").exists() and not (runner / "doc/head.html").exists()
-               and not any((runner / "doc").glob("card.*")))
+               and not any((runner / "doc").glob("card.*")) and not (runner / "CONTRIBUTING.md").exists()
+               and not (runner / "doc/contributing.md").exists())
+        site_files = [(runner / f"doc/{name}").read_text(encoding="utf-8") for name in ("layout.xml", "Doxyfile")]
+        expect("the site of a project hosted elsewhere has no contribution guide",
+               all("contributing" not in text.lower() for text in site_files), site_files[0][:600])
         readme = (runner / "README.md").read_text(encoding="utf-8")
         expect("a project hosted elsewhere has no GitHub Pages link and no workflow badge in its README",
                "team.github.io" not in readme and "badge.svg" not in readme and "@if" not in readme, readme[:600])

@@ -6,11 +6,15 @@
       <tab type="user" url="@ref setup"    title="Installation"/>
       <tab type="user" url="@ref tutorial" title="Tutorial"/>
     </tab>
-    <tab type="usergroup" visible="yes" title="User Documentation" url="@ref sample_configuration">
-      <tab type="user" url="@ref sample_configuration" title="Configuration"/>
+    <tab type="usergroup" visible="yes" title="Reference API" url="@ref sample_intervals">
+      <tab type="topics" visible="yes" title="User Documentation" intro=""/>
+      <tab type="concepts" visible="yes" title="Concepts"/>
     </tab>
-    <tab type="usergroup" visible="yes" title="Developer Documentation" url="@ref sample_extension">
-      <tab type="user" url="@ref sample_extension" title="Extension Points"/>
+    <tab type="usergroup" visible="yes" title="Developer Documentation" url="@ref testing">
+      <tab type="user" url="@ref testing"          title="Testing SAMPLE"/>
+      <!-- @if github@ -->
+      <tab type="user" url="@ref contributing"     title="Contributing"/>
+      <!-- @endif@ -->
     </tab>
     <tab type="usergroup" visible="yes" title="Rationale" url="@ref background">
       <tab type="user" url="@ref background"   title="Background"/>

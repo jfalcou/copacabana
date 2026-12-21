@@ -74,29 +74,3 @@ cmake --build build --target sample-standalone
 The program prints the library version when it runs:
 
 @snippet doc/version.cpp version
-
-# Building and testing {#setup-build}
-
-The build takes these CMake options:
-
-| Option | Default | Effect |
-|---|---|---|
-| `SAMPLE_BUILD_TEST` | `ON` in the top-level project, `OFF` in a subproject | builds the tests |
-| `SAMPLE_BUILD_DOCUMENTATION` | `OFF` | adds the target `sample-doxygen` |
-| `SAMPLE_ENABLE_SANITIZERS` | `OFF` | builds the tests with ASan and UBSan |
-| `SAMPLE_ENABLE_COVERAGE` | `OFF` | adds the target `sample-coverage-report` |
-| `SAMPLE_COMPILE_COST` | `OFF` | measures the peak memory and the CPU time that each test takes to compile |
-| `SAMPLE_EXTERNAL_DEPENDENCIES` | `OFF` | takes the dependencies from the environment, without fetching them |
-
-Options are passed on the configure line, as in `cmake -S . -B build-sanitize -G Ninja -DSAMPLE_ENABLE_SANITIZERS=ON`.
-
-The presets in `CMakePresets.json` are listed by `cmake --list-presets`, and there is one per compiler and
-configuration.
-
-The tests build and run from the repository root:
-
-```bash
-cmake -S . -B build -G Ninja
-cmake --build build --target sample-test
-ctest --test-dir build
-```

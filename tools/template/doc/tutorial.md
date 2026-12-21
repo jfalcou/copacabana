@@ -8,7 +8,7 @@ Tutorial {#tutorial}
 - Begin with the problem the library solves, then give the shortest program that solves it.
 - Give each step a section named after its subject, with the anchor `{#tutorial-<subject>}`, made of:
   - a lead that names what the example builds.
-  - the example, which the site shows with the output it prints.
+  - the example, which a reader copies and runs as it is.
   - a `@warning`, when the step has a pitfall.
 - Take each example from a `test/doc` source file with `@snippet doc/<file>.cpp <tag>`, which shows the lines
   between two `//! [<tag>]` lines. Each `test/doc` source file is a test unit, so an API change that an example
