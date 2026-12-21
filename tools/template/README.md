@@ -2,10 +2,18 @@
 
 # SAMPLE - @brief@
 
-[![License](https://img.shields.io/badge/license-BSL-green?style=plastic)](./LICENSE.md)
 <!-- @if github@ -->
+[![Integration](@remote@/actions/workflows/integration.yml/badge.svg)](@remote@/actions/workflows/integration.yml)
+[![Coverage](https://img.shields.io/endpoint?url=@site@/coverage/badge.json&style=plastic&cacheSeconds=1800)](@site@/coverage/)
 [![CI](@remote@/actions/workflows/ci.yml/badge.svg?event=schedule)](@remote@/actions/workflows/ci.yml?query=event%3Aschedule)
+
+[![Release](https://img.shields.io/github/v/release/@repository@?style=plastic&label=release)](@remote@/releases/latest)
 <!-- @endif@ -->
+[![License](https://img.shields.io/badge/license-BSL-green?style=plastic)](./LICENSE.md)
+<!-- @if doi@ -->
+[![DOI](https://img.shields.io/badge/DOI-@doi_badge@-blue?style=plastic)](https://doi.org/@doi@)
+<!-- @endif@ -->
+[![Discord](https://img.shields.io/discord/692734675726237696?style=plastic)](https://discord.gg/8A4Q4HkhcW)
 
 <br clear="left"/>
 
@@ -34,9 +42,7 @@ int main()
 }
 ```
 
-```text
-sample 0.1.0
-```
+Run this program on [Compiler Explorer](https://godbolt.org/).
 
 ## Installation
 
@@ -44,63 +50,42 @@ With [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake):
 
 ```cmake
 CPMAddPackage(NAME sample GIT_REPOSITORY "@remote@.git" GIT_TAG main)
-target_link_libraries(mine PRIVATE sample::sample)
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE sample::sample)
 ```
 
-With [FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html):
-
-```cmake
-include(FetchContent)
-FetchContent_Declare(sample GIT_REPOSITORY "@remote@.git" GIT_TAG main)
-FetchContent_MakeAvailable(sample)
-target_link_libraries(mine PRIVATE sample::sample)
-```
-
-From the source, installed under a prefix that `find_package` searches:
-
-```bash
-git clone @remote@.git sample
-cmake -S sample -B sample/build -G Ninja -DSAMPLE_BUILD_TEST=OFF
-cmake --install sample/build --prefix <prefix>
-```
-
-```cmake
-find_package(sample CONFIG REQUIRED)
-target_link_libraries(mine PRIVATE sample::sample)
-```
-
-<!-- @if standalone@ -->
-As a single header, `sample.hpp`, which the target `sample-standalone` writes in the build directory:
-
-```bash
-cmake -S . -B build -G Ninja -DSAMPLE_BUILD_TEST=OFF
-cmake --build build --target sample-standalone
-```
-
+<!-- @if github@ -->
+The other ways to get the library, FetchContent and a Git clone among them, are on the
+[installation page](@site@/setup.html).
+<!-- @else@ -->
+The other ways to get the library, FetchContent and a Git clone among them, are on the
+[installation page](doc/setup.md).
 <!-- @endif@ -->
+
 ## Supported Compilers
 
-- C++ standard: C++20.
-- Compilers:
-  - GCC 15 and 16
-  - Clang 22
-  - Apple Clang, on macOS 15
-  - MSVC and clang-cl, with Visual Studio 2022
-- Dependencies: none
+**SAMPLE** compiles as C++20 with one of these compilers:
+
+| Compiler | Minimum version |
+|---|---|
+| GCC | 15 |
+| Clang | 22 |
+| Apple Clang | macOS 15 default |
+| MSVC | Visual Studio 2022 |
+| clang-cl | Visual Studio 2022 |
 
 ## Documentation
 
 <!-- @if github@ -->
-The **SAMPLE** [documentation](@site@) is a Doxygen site, published from `main`.
-The target `sample-doxygen` writes it in `build/doc`:
+The **SAMPLE** documentation is online at [@site@](@site@).
 <!-- @else@ -->
 The **SAMPLE** documentation is a Doxygen site, which the target `sample-doxygen` writes in `build/doc`:
-<!-- @endif@ -->
 
 ```bash
 cmake -S . -B build -G Ninja -DSAMPLE_BUILD_DOCUMENTATION=ON
 cmake --build build --target sample-doxygen
 ```
+<!-- @endif@ -->
 
 ## Building and Testing
 
@@ -124,9 +109,36 @@ ctest --test-dir build
 ## Contributing
 
 Bug reports and feature requests are filed as [issues](@remote@/issues), and changes are submitted as pull
-requests. The project's [pre-commit](https://pre-commit.com/) hooks format the code before each commit. Every
-participant follows the [code of conduct](CODE_OF_CONDUCT.md).
+requests.
+
+The project's [pre-commit](https://pre-commit.com/) hooks format the code before each commit, once
+`cmake --build build --target sample-setup-hooks` installs them.
+
+Every participant follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-**SAMPLE** is distributed under the [Boost Software License, Version 1.0](LICENSE.md).
+**SAMPLE** is distributed under the [Boost Software License, Version 1.0](https://opensource.org/licenses/BSL-1.0):
+
+```text
+Boost Software License - Version 1.0 - August 17th, 2003
+
+Copyright : SAMPLE Project Contributors
+
+Permission is hereby granted, free of charge, to any person or organization obtaining a copy of the
+software and accompanying documentation covered by this license (the "Software") to use, reproduce,
+display, distribute, execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to do so, all subject to the
+following:
+
+The copyright notices in the Software and this entire statement, including the above license grant,
+this restriction and the following disclaimer, must be included in all copies of the Software, in
+whole or in part, and all derivative works of the Software, unless such copies or derivative works
+are solely in the form of machine-executable object code generated by a source language processor.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND
+NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE
+BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```

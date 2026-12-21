@@ -148,8 +148,12 @@ CMakePresets.json            the selected presets
 cmake/compiler.cmake         the target mylib_tests: C++20, -Werror and the warnings, include/ and test/
 cmake/dependencies.cmake     the package pins, COPACABANA first
 doc/Doxyfile                 the project's Doxygen settings
+doc/card.png                 the image of a link to the site, on GitHub
+doc/head.html                the tags of that link, on GitHub
 doc/index.hpp                the site's main page, with the sections of the README
+doc/layout.xml               the navigation of the site, and the layout of its pages
 doc/logo.svg                 a placeholder logo, shown by the site and the README
+doc/setup.md                 the installation page
 include/mylib/mylib.hpp      the library header, which defines mylib::version
 test/CMakeLists.txt          one unit per source of test/unit/ and test/doc/, linked to mylib_tests
 test/unit/version.cpp        the first unit
@@ -284,8 +288,10 @@ Renaming a job or a row changes these names, and a ruleset that still requires a
 
 ### Card
 
-For a link to the site to unfurl into a preview, write `head.html` beside the `Doxyfile` and draw the
-[card](@ref cards-and-unfurling).
+A project on GitHub has the `head.html` and the [card](@ref cards-and-unfurling) that a link to its site unfurls
+into. The scaffolder draws the card with the project's logo and name, and converts it to `doc/card.png` with
+`rsvg-convert`, `resvg`, or `inkscape`. Without any of them, it writes `doc/card.svg` and prints the commands that
+convert it and copy it to the site.
 
 ### New pins
 

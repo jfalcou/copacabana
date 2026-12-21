@@ -144,6 +144,13 @@ def main(root: str = ".") -> int:
         cmakelists.write_text(lighter, encoding="utf-8")
         head = copy / "test/example/doc/head.html"
         head.write_text('<meta name="copa-head" content="first">\n', encoding="utf-8")
+        (copy / "test/example/include/example").mkdir(parents=True)
+        (copy / "test/example/include/example/symbols.hpp").write_text(
+            "#pragma once\n/// The public namespace.\nnamespace example\n{\n  /// A public type.\n"
+            "  struct copa_shown {};\n}\n/// The implementation namespace.\nnamespace example::detail\n{\n"
+            "  /// An implementation type.\n  struct copa_hidden {};\n}\n", encoding="utf-8")
+        with (copy / "test/example/doc/Doxyfile").open("a", encoding="utf-8") as doxyfile:
+            doxyfile.write("INPUT                 += ../include\nEXCLUDE_SYMBOLS        = $(DOXYGEN_EXCLUDED)\n")
         build = pathlib.Path(tmp, "copy-build")
         run("cmake", "-S", copy / "test/example", "-B", build, "-G", "Ninja", f"-DCPM_COPACABANA_SOURCE={root}",
             "-DEXAMPLE_BUILD_TEST=OFF", "-DEXAMPLE_BUILD_DOCUMENTATION=ON")
@@ -153,6 +160,9 @@ def main(root: str = ".") -> int:
         index = (build / "doxygen-output/index.html").read_text(encoding="utf-8")
         expect("a change of head.html reaches the pages at the next build", 'content="second"' in index,
                out.stderr[-300:])
+        pages = " ".join(p.read_text(encoding="utf-8") for p in (build / "doxygen-output").glob("*.html"))
+        expect("a public type of include/ reaches the pages", "copa_shown" in pages)
+        expect("EXCLUDE_SYMBOLS hides the detail namespace of include/", "copa_hidden" not in pages)
 
         css = (build / "doxygen-output/color.css").read_text(encoding="utf-8")
         hue, saturation, lightness = (int(v) for v in re.search(

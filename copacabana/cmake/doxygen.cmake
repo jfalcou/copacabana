@@ -154,6 +154,31 @@ function(copa_doxygen_measures_url)
 endfunction()
 
 ##======================================================================================================================
+function(copa_doxygen_excluded)
+  set(PATTERN "namespace[ \t]+(([A-Za-z_][A-Za-z0-9_]*::)*(_|detail))([ \t{]|$)")
+  file(GLOB_RECURSE HEADERS "${PROJECT_SOURCE_DIR}/include/*.hpp" "${PROJECT_SOURCE_DIR}/include/*.h")
+
+  set(NAMESPACES "")
+  foreach(HEADER IN LISTS HEADERS)
+    file(STRINGS "${HEADER}" LINES REGEX "${PATTERN}")
+    foreach(LINE IN LISTS LINES)
+      if(LINE MATCHES "${PATTERN}")
+        list(APPEND NAMESPACES "${CMAKE_MATCH_1}")
+      endif()
+    endforeach()
+  endforeach()
+  list(REMOVE_DUPLICATES NAMESPACES)
+  list(SORT NAMESPACES)
+
+  set(SYMBOLS "")
+  foreach(NAMESPACE IN LISTS NAMESPACES)
+    list(APPEND SYMBOLS "${NAMESPACE}" "${NAMESPACE}::*")
+  endforeach()
+  string(JOIN " " DOXYGEN_EXCLUDED ${SYMBOLS})
+  set(DOXYGEN_EXCLUDED "${DOXYGEN_EXCLUDED}" PARENT_SCOPE)
+endfunction()
+
+##======================================================================================================================
 ## Add Doxygen building target
 ##======================================================================================================================
 function(copa_setup_doxygen)
@@ -245,6 +270,7 @@ const GODBOLT_OPTIONS   = \"${OPT_GODBOLT_OPTIONS}\"\n")
     ## Where the series of measurements is read from, when the project keeps one: the raw view of the ct-measures
     ## branch, which needs no token on a public repository. Left empty, the reader hides its curve.
     copa_doxygen_measures_url()
+    copa_doxygen_excluded()
 
     configure_file("${COPACABANA_SOURCE_DIR}/copacabana/cmake/asset/compile-cost.html.in"
                    "${DOXYGEN_GENERATED}/compile-cost.html" @ONLY)
@@ -264,7 +290,8 @@ const GODBOLT_OPTIONS   = \"${OPT_GODBOLT_OPTIONS}\"\n")
         "DOXYGEN_PROJECT_LOWER=${PROJECT_LOWER}" "DOXYGEN_PROJECT_UPPER=${PROJECT_UPPER}"
         "DOXYGEN_COLOR_HUE=${OPT_COLOR_HUE}" "DOXYGEN_COLOR_SAT=${DOXYGEN_COLOR_SAT}"
         "DOXYGEN_COLOR_GAMMA=${OPT_COLOR_GAMMA}" "DOXYGEN_STRIP=${PROJECT_SOURCE_DIR}"
-        "DOXYGEN_GENERATED=${DOXYGEN_GENERATED}" "DOXYGEN_TAGS=${DOXYGEN_TAGS}" ${DOXYGEN_EXECUTABLE} ${DOXYGEN_CONFIG}
+        "DOXYGEN_GENERATED=${DOXYGEN_GENERATED}" "DOXYGEN_TAGS=${DOXYGEN_TAGS}" "DOXYGEN_EXCLUDED=${DOXYGEN_EXCLUDED}"
+        ${DOXYGEN_EXECUTABLE} ${DOXYGEN_CONFIG}
       WORKING_DIRECTORY ${OPT_SOURCE}
       COMMENT "[${PROJECT_NAME}] - Generating API documentation with Doxygen"
       VERBATIM)

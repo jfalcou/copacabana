@@ -8,23 +8,36 @@ runs in that directory, so the relative paths in the `Doxyfile` resolve against 
 
 ## Example
 
-[`tools/new-project.py`](@ref starting-a-project) writes seven settings and the `@INCLUDE` of the shared settings.
-`PROJECT_LOGO` is the site logo, and the script writes a placeholder for it beside the `Doxyfile`. `INPUT` gives
-the sources, `INCLUDE_PATH` the directories that `#include` searches, and `EXAMPLE_PATH` those that `@include` and
-`@godbolt` search.
-
-The script writes these settings, shown without the comments:
+[`tools/new-project.py`](@ref starting-a-project) writes these settings around the `@INCLUDE` of the shared settings,
+the file's comments aside:
 
 ```
-PROJECT_BRIEF          = "What the library does, in one line"
+PROJECT_BRIEF          = ""
 PROJECT_LOGO           = logo.svg
+LAYOUT_FILE            = layout.xml
 INPUT                  = ../include .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test .
-SEPARATE_MEMBER_PAGES  = YES
+FILE_PATTERNS          = *.h *.hpp *.md
+EXCLUDE_SYMBOLS        = $(DOXYGEN_EXCLUDED)
+SEPARATE_MEMBER_PAGES  = NO
+SHOW_HEADERFILE        = NO
 TOC_INCLUDE_HEADINGS   = 5
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
+GENERATE_LATEX         = NO
+SHOW_GROUPED_MEMB_INC  = NO
+SORT_GROUP_NAMES       = NO
 ```
+
+`PROJECT_BRIEF` is the last release name, empty until the first release. `PROJECT_LOGO` is the site
+logo, and the script writes a placeholder for it beside the `Doxyfile`. `LAYOUT_FILE` names the file that defines the
+site navigation and the page layout.
+
+`INPUT` gives the sources, `INCLUDE_PATH` the directories that `#include` searches, and `EXAMPLE_PATH` those that
+`@include` and `@godbolt` search. `EXCLUDE_SYMBOLS` hides the implementation namespaces that `copa_setup_doxygen`
+finds in the headers.
+
+`SHOW_GROUPED_MEMB_INC` and `SORT_GROUP_NAMES` replace shared values, so they come after the `@INCLUDE`.
 
 ## Order of settings
 
@@ -70,6 +83,9 @@ stylesheet.
 
 The `<PROJECT>_DOXYGEN_INVOKED` guard is defined while Doxygen runs, and code can test it to hide an implementation
 from the pages.
+
+`copa_setup_doxygen` also sets `DOXYGEN_EXCLUDED`, the value of `EXCLUDE_SYMBOLS` in the `Doxyfile`. It lists each
+namespace named `_` or `detail` that a header under `include/` declares, and the members of each namespace.
 
 ## Theme
 

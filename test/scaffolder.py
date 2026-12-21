@@ -43,7 +43,7 @@ def pins(project):
 
 def without_banner(project):
     """The files of a project that take a comment and have no license banner."""
-    exempt = (".md", ".json", ".nojekyll")
+    exempt = (".md", ".json", ".nojekyll", ".png", "card.svg")
     files = (path for path in pathlib.Path(project).rglob("*") if path.is_file() and not path.name.endswith(exempt))
     return sorted(str(path.relative_to(project)) for path in files
                   if path.name != "CPM.cmake" and "SPDX-License-Identifier" not in path.read_text(encoding="utf-8"))
@@ -96,6 +96,27 @@ def main(root: str = ".") -> int:
                "(https://someone.github.io/mylib)" in readme
                and "https://github.com/someone/mylib/actions/workflows/ci.yml/badge.svg" in readme
                and "@if" not in readme, readme[:600])
+        expect("a GitHub project's README links the installation page of its site",
+               "(https://someone.github.io/mylib/setup.html)" in readme, readme[:600])
+        expect("a GitHub project's README has its test badges on a line, then its release, license, and Discord",
+               re.search(r"\[!\[Integration\].*\n\[!\[Coverage\].*\n\[!\[CI\].*\n\n\[!\[Release\].*someone/mylib"
+                         r".*\n\[!\[License\].*\n\[!\[Discord\]", readme) is not None, readme[:1200])
+        expect("a project without a DOI has no DOI badge", "DOI" not in readme, readme[:1200])
+        head = pathlib.Path(full, "doc/head.html").read_text(encoding="utf-8")
+        expect("a GitHub project's head.html points the card tags at its site",
+               '"https://someone.github.io/mylib/card.png"' in head and "MYLIB - A scaffolded library" in head,
+               head[:600])
+        doxyfile = pathlib.Path(full, "doc/Doxyfile").read_text(encoding="utf-8")
+        png, svg = pathlib.Path(full, "doc/card.png").exists(), pathlib.Path(full, "doc/card.svg").exists()
+        expect("a GitHub project gets its card, a PNG the Doxyfile copies or an SVG to convert",
+               (png and not svg and "+= card.png" in doxyfile) or (svg and not png and "card.png" not in doxyfile),
+               (png, svg, doxyfile[-200:]))
+        layout = pathlib.Path(full, "doc/layout.xml").read_text(encoding="utf-8")
+        expect("the Doxygen layout of a project links its own namespace and titles its subgroups Components",
+               'url="@ref mylib"' in layout and 'title="Components"' in layout, layout[:600])
+        setup = pathlib.Path(full, "doc/setup.md").read_text(encoding="utf-8")
+        expect("the installation page of a project with the standalone header gives the single header",
+               "{#setup-standalone}" in setup and "@if" not in setup, setup[:600])
         bug = pathlib.Path(full, ".github/ISSUE_TEMPLATE/bug_report.md").read_text(encoding="utf-8")
         expect("the bug report keeps its prose", "A code example exhibiting" in bug and "mylib exhibiting" not in bug)
 
@@ -119,8 +140,18 @@ def main(root: str = ".") -> int:
 
         sonar(root, tmp, full)
 
-        out = scaffold(root, narrow, "--name", "narrow", "--presets", "gcc,clang", "--no-standalone")
+        out = scaffold(root, narrow, "--name", "narrow", "--presets", "gcc,clang", "--no-standalone",
+                       "--doi", "10.5281/zenodo.123")
         expect("the scaffolder writes a narrower one", out.returncode == 0, out.stderr[-300:])
+        readme = pathlib.Path(narrow, "README.md").read_text(encoding="utf-8")
+        expect("a project with a DOI shows it as a badge after its license",
+               "[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.123-blue?style=plastic)]"
+               "(https://doi.org/10.5281/zenodo.123)" in readme
+               and readme.index("[![License]") < readme.index("[![DOI]"),
+               readme[:1200])
+        setup = pathlib.Path(narrow, "doc/setup.md").read_text(encoding="utf-8")
+        expect("the installation page of a project without the standalone header leaves it out",
+               "standalone" not in setup and "@if" not in setup, setup[:600])
 
         out = run(sys.executable, "test/scaffolded-workflows.py", narrow, cwd=root)
         expect("its workflows call only what it has", out.returncode == 0, out.stdout[-400:])
@@ -189,10 +220,14 @@ def main(root: str = ".") -> int:
         expect("the wasm toolchain runs its tests through a script that is written, executable",
                out.returncode == 0 and script.is_file() and os.access(script, os.X_OK), (out.stderr[-300:], script))
         expect("the runner of a preset left out is not written", not (toolchains / "run_rvv128.sh").exists())
-        expect("nothing of GitHub's is written", not (runner / ".github").exists())
+        expect("nothing of GitHub's is written",
+               not (runner / ".github").exists() and not (runner / "doc/head.html").exists()
+               and not any((runner / "doc").glob("card.*")))
         readme = (runner / "README.md").read_text(encoding="utf-8")
         expect("a project hosted elsewhere has no GitHub Pages link and no workflow badge in its README",
                "team.github.io" not in readme and "badge.svg" not in readme and "@if" not in readme, readme[:600])
+        expect("a project hosted elsewhere links its installation page in the repository",
+               "(doc/setup.md)" in readme, readme[:600])
         pipeline = (runner / ".gitlab-ci.yml").read_text(encoding="utf-8")
         expect("the GitLab pipeline has the job of the clang preset alone",
                "PRESET: clang" in pipeline and "PRESET: gcc" not in pipeline, pipeline[-300:])

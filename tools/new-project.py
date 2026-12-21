@@ -62,7 +62,7 @@ REMOTE_PRESETS = { "sanitizers.yml": {"gcc-sanitize", "clang-sanitize"}
                  }
 
 ## Only meaningful where the repository will actually live: GitHub Actions on GitHub, nothing on a plain git remote.
-FORGE_ONLY = { "github": ["\\.github/"]
+FORGE_ONLY = { "github": ["\\.github/", "^doc/head\\.html$"]
              , "gitlab": ["\\.gitlab-ci\\.yml$"]
              }
 
@@ -372,6 +372,24 @@ def site_of(remote: str) -> str:
     return f"https://{owner}.github.io/{repository}"
 
 
+def draw_card(directory: Path, name: str) -> bool:
+    """Draw the site's social card in its page colors, and return whether the PNG was written."""
+    doc = directory / "doc"
+    colors = (directory / "CMakeLists.txt").read_text(encoding="utf-8")
+    options = []
+    for key in ("hue", "saturation", "lightness"):
+        found = re.search(rf"COLOR_{key.upper()}\s+(\d+)", colors)
+        options += [f"--{key}", found.group(1)] if found else []
+    subprocess.run([sys.executable, str(TEMPLATE.parent / "make-card.py"), str(doc / "logo.svg"), name, *options,
+                    "--output", str(doc / "card.svg")], check=True, capture_output=True)
+    if not (doc / "card.png").exists():
+        return False
+    (doc / "card.svg").unlink()
+    with (doc / "Doxyfile").open("a", encoding="utf-8") as doxyfile:
+        doxyfile.write("HTML_EXTRA_FILES      += card.png\n")
+    return True
+
+
 def settings(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("directory", nargs="?", help="Directory to create; its name is the project name by default")
@@ -386,6 +404,7 @@ def settings(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--sonar", action="store_true", default=None,
                         help="Analyze the project on SonarQube Cloud, for a repository on GitHub")
     parser.add_argument("--no-sonar", dest="sonar", action="store_false", help="Leave the analysis out, the default")
+    parser.add_argument("--doi", help="DOI of the project, as 10.5281/zenodo.123, shown as a badge of the README")
     parser.add_argument("--copacabana-ref",
                         help="Commit of copacabana both pins name, the head of its main by default")
 
@@ -466,12 +485,15 @@ def main(argv: list[str] | None = None) -> int:
              , "PROJECT":    name.upper()
              , "remote":     remote
              , "site":       site_of(remote) if forge == "github" else ""
+             , "repository": urlparse(remote).path.strip("/")
+             , "doi":        args.doi or ""
+             , "doi_badge":  (args.doi or "").replace("-", "--").replace("_", "__").replace("/", "%2F")
              , "brief":      args.brief or "A C++20 library"
              , "copacabana": ref
              , "copacabana_version": copacabana_version()
              }
 
-    flags = {"standalone": standalone, "sonar": bool(args.sonar), "github": forge == "github"}
+    flags = {"standalone": standalone, "sonar": bool(args.sonar), "github": forge == "github", "doi": bool(args.doi)}
     if create(directory, fields, flags, presets, forge):
         return 1
 
@@ -481,6 +503,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if forge == "none":
         print(f"[copacabana] -   no continuous integration written: {remote} is neither GitHub nor GitLab")
+
+    if forge == "github" and not draw_card(directory, fields["PROJECT"]):
+        print("[copacabana] -   doc/card.svg written, and no rsvg-convert, resvg, or inkscape to make doc/card.png:")
+        print("[copacabana] -     npx @resvg/resvg-js-cli doc/card.svg doc/card.png")
+        print("[copacabana] -     then add HTML_EXTRA_FILES += card.png to doc/Doxyfile")
 
     if args.sonar:
         print("[copacabana] -   before the first analysis, on https://sonarcloud.io:")
