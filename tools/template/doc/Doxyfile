@@ -26,6 +26,8 @@ TOC_INCLUDE_HEADINGS   = 5
 
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
 GENERATE_LATEX         = NO
+## The BibTeX file of the bibliography, published beside the pages.
+HTML_EXTRA_FILES      += sample.bib
 ## YES adds to each member of a group the header that declares it.
 SHOW_GROUPED_MEMB_INC  = NO
 ## NO lists the groups in the order the pages define them, YES in alphabetical order.

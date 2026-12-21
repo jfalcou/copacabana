@@ -25,6 +25,7 @@ SHOW_HEADERFILE        = NO
 TOC_INCLUDE_HEADINGS   = 5
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
 GENERATE_LATEX         = NO
+HTML_EXTRA_FILES      += mylib.bib
 SHOW_GROUPED_MEMB_INC  = NO
 SORT_GROUP_NAMES       = NO
 ```
@@ -37,7 +38,8 @@ site navigation and the page layout.
 `@include` and `@godbolt` search. `EXCLUDE_SYMBOLS` hides the implementation namespaces that `copa_setup_doxygen`
 finds in the headers.
 
-`SHOW_GROUPED_MEMB_INC` and `SORT_GROUP_NAMES` replace shared values, so they come after the `@INCLUDE`.
+`HTML_EXTRA_FILES` adds the bibliography's BibTeX file to a shared list, and `SHOW_GROUPED_MEMB_INC` and
+`SORT_GROUP_NAMES` replace shared values, so the three come after the `@INCLUDE`.
 
 ## Order of settings
 

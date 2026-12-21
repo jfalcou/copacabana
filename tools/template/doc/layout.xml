@@ -3,10 +3,23 @@
   <navindex>
     <tab type="mainpage" visible="yes" title=""/>
     <tab type="usergroup" visible="yes" title="Getting Started" url="@ref setup">
-      <tab type="user" url="@ref setup" title="Installation"/>
+      <tab type="user" url="@ref setup"    title="Installation"/>
+      <tab type="user" url="@ref tutorial" title="Tutorial"/>
     </tab>
-    <tab type="usergroup" visible="yes" title="Reference Documentation" url="@ref sample">
-      <tab type="user" url="@ref sample" title="Namespace sample"/>
+    <tab type="usergroup" visible="yes" title="User Documentation" url="@ref sample_configuration">
+      <tab type="user" url="@ref sample_configuration" title="Configuration"/>
+    </tab>
+    <tab type="usergroup" visible="yes" title="Developer Documentation" url="@ref sample_extension">
+      <tab type="user" url="@ref sample_extension" title="Extension Points"/>
+    </tab>
+    <tab type="usergroup" visible="yes" title="Rationale" url="@ref background">
+      <tab type="user" url="@ref background"   title="Background"/>
+      <tab type="user" url="@ref bibliography" title="Bibliography"/>
+    </tab>
+    <tab type="usergroup" visible="yes" title="Informations" url="@ref glossary">
+      <tab type="user" url="@ref glossary"  title="Glossary"/>
+      <tab type="user" url="@ref changelog" title="Changelog"/>
+      <tab type="user" url="@ref license"   title="License"/>
     </tab>
   </navindex>
 

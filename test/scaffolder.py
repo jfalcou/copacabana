@@ -112,8 +112,15 @@ def main(root: str = ".") -> int:
                (png and not svg and "+= card.png" in doxyfile) or (svg and not png and "card.png" not in doxyfile),
                (png, svg, doxyfile[-200:]))
         layout = pathlib.Path(full, "doc/layout.xml").read_text(encoding="utf-8")
-        expect("the Doxygen layout of a project links its own namespace and titles its subgroups Components",
-               'url="@ref mylib"' in layout and 'title="Components"' in layout, layout[:600])
+        sections = ["Getting Started", "User Documentation", "Developer Documentation", "Rationale", "Informations"]
+        expect("the Doxygen layout of a project lists the sections of the site, links its own groups, "
+               "and titles its subgroups Components",
+               re.findall(r'type="usergroup" visible="yes" title="([^"]+)"', layout) == sections
+               and 'url="@ref mylib_configuration"' in layout and 'url="@ref mylib_extension"' in layout
+               and 'title="Components"' in layout, layout[:900])
+        expect("a project's bibliography links its BibTeX file, which the Doxyfile publishes",
+               "](mylib.bib)" in pathlib.Path(full, "doc/bibliography.md").read_text(encoding="utf-8")
+               and "+= mylib.bib" in doxyfile and pathlib.Path(full, "doc/mylib.bib").is_file())
         setup = pathlib.Path(full, "doc/setup.md").read_text(encoding="utf-8")
         expect("the installation page of a project with the standalone header gives the single header",
                "{#setup-standalone}" in setup and "@if" not in setup, setup[:600])
@@ -129,6 +136,14 @@ def main(root: str = ".") -> int:
 
         out = run("cmake", "--build", f"{full}/build", "--target", "mylib-test", "mylib-doxygen", "--parallel", "2")
         expect("what it declares builds", out.returncode == 0, out.stderr[-300:])
+        expect("its documentation builds without a Doxygen warning", "warning:" not in out.stdout + out.stderr,
+               [line for line in (out.stdout + out.stderr).splitlines() if "warning:" in line][:5])
+        site = pathlib.Path(full, "build/doc")
+        expect("its site has a page per section of the navigation, and the BibTeX file",
+               all((site / page).is_file() for page in
+                   ("tutorial.html", "group__mylib__configuration.html", "group__mylib__extension.html",
+                    "background.html", "bibliography.html", "glossary.html", "changelog.html", "license.html",
+                    "mylib.bib")))
         parsed = len(re.findall(r"^(Parsing file |Reading .+\.\.\.$)", out.stdout, flags=re.M))
         documentation = pathlib.Path(full, ".github/workflows/documentation.yml").read_text(encoding="utf-8")
         floor = re.search(r"min-parsed-files: (\d+)", documentation)

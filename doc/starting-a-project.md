@@ -148,12 +148,21 @@ CMakePresets.json            the selected presets
 cmake/compiler.cmake         the target mylib_tests: C++20, -Werror and the warnings, include/ and test/
 cmake/dependencies.cmake     the package pins, COPACABANA first
 doc/Doxyfile                 the project's Doxygen settings
+doc/background.md            the explanations behind the design, under Rationale
+doc/bibliography.md          the references the pages cite, under Rationale
 doc/card.png                 the image of a link to the site, on GitHub
+doc/changelog.md             the changes of each release, under Informations
+doc/developer.hpp            the groups of the Developer Documentation
+doc/glossary.md              the terms of the library, under Informations
 doc/head.html                the tags of that link, on GitHub
 doc/index.hpp                the site's main page, with the sections of the README
 doc/layout.xml               the navigation of the site, and the layout of its pages
+doc/license.md               the license, under Informations
 doc/logo.svg                 a placeholder logo, shown by the site and the README
-doc/setup.md                 the installation page
+doc/mylib.bib                the BibTeX file of the bibliography
+doc/reference.hpp            the groups of the User Documentation
+doc/setup.md                 the installation page, under Getting Started
+doc/tutorial.md              the first use of the library, under Getting Started
 include/mylib/mylib.hpp      the library header, which defines mylib::version
 test/CMakeLists.txt          one unit per source of test/unit/ and test/doc/, linked to mylib_tests
 test/unit/version.cpp        the first unit
