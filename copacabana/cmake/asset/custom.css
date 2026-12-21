@@ -194,3 +194,50 @@ html.dark-mode {
 .ansi-green  { color: var(--ansi-green); }
 .ansi-red    { color: var(--ansi-red); }
 .ansi-yellow { color: var(--ansi-yellow); }
+
+doxygen-awesome-dark-mode-toggle {
+    position: relative;
+    width: 24px;
+    height: var(--searchbar-height);
+    margin: 0 0 0 var(--spacing-small);
+    color: var(--page-secondary-foreground-color);
+    cursor: pointer;
+}
+
+doxygen-awesome-dark-mode-toggle > svg {
+    display: none;
+}
+
+doxygen-awesome-dark-mode-toggle::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 8px);
+    left: 4px;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    transition: transform .4s ease;
+}
+
+doxygen-awesome-dark-mode-toggle:hover,
+html.dark-mode doxygen-awesome-dark-mode-toggle:hover {
+    background: none;
+    color: var(--primary-color);
+}
+
+html.dark-mode doxygen-awesome-dark-mode-toggle::before {
+    transform: rotate(180deg);
+}
+
+@media screen and (min-width: 768px) {
+    #MSearchBox {
+        width: calc(var(--side-nav-fixed-width) - 2 * var(--spacing-medium) - 24px - var(--spacing-small));
+    }
+
+    #MSearchField {
+        width: calc(var(--side-nav-fixed-width) - 2 * var(--spacing-medium) - 66px - 24px - var(--spacing-small));
+    }
+}

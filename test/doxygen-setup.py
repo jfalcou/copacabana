@@ -44,6 +44,9 @@ def inspect(out):
 
     expect("the logo links to the main page", 'id="projectlogo"><a href="index.html"><img' in index)
     expect("the pages load MathJax 4", "/mathjax@4/" in index)
+    expect("the pages load and start the light and dark switch",
+           'src="doxygen-awesome-darkmode-toggle.js"' in index and "DoxygenAwesomeDarkModeToggle.init()" in index
+           and (out / "doxygen-awesome-darkmode-toggle.js").is_file())
 
     sheets = [pathlib.Path(h).name for h in re.findall(r'<link[^>]*href="([^"]+\.css)"', index)]
     awesome = [s for s in sheets if s.startswith("doxygen-awesome")]
