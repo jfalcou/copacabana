@@ -91,6 +91,11 @@ def inspect(out):
         expect(f"doxygen is tinted the hue color.css asks for ({wanted})",
                seen is not None and abs(seen - wanted) <= 2, f"{seen}")
 
+    custom = (out / "custom.css").read_text(encoding="utf-8") if (out / "custom.css").is_file() else ""
+    expect("custom.css colors terminal output in both modes",
+           all(f".ansi-{c}" in custom for c in ("bold", "green", "red", "yellow"))
+           and re.search(r"html\.dark-mode\s*\{[^}]*--ansi-green", custom) is not None)
+
     # The panel doxygen puts on the right of every page, which this fleet does not want.
     expect("no page outline panel", "PageOutline" not in index and 'id="page-nav"' not in index)
 

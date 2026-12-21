@@ -105,6 +105,21 @@ The theme is doxygen-awesome, in its sidebar-only variant:
 The four sidebar settings are set even where they equal the Doxygen default, so a project that turns the index off
 before the `@INCLUDE` still gets the theme value. A wrong value breaks the header without an error.
 
+### Terminal output {#doxyfile-terminal-output}
+
+`custom.css` colors a program's terminal output in both modes with the `span` classes `ansi-bold`, `ansi-green`,
+`ansi-red`, and `ansi-yellow`.
+
+The colored output is written between `@htmlonly` and `@endhtmlonly` on the page:
+
+```html
+@htmlonly
+<pre class="fragment">TEST: 'Check that expectation can be met'
+<span class="ansi-green">TEST: 'Check that expectation can be met' - [PASSED]</span>
+<span class="ansi-red">  [X] [expect.cpp:15] : ** FAILURE ** : Expression: 1 == 2 evaluates to false.</span></pre>
+@endhtmlonly
+```
+
 ## Page content
 
 A page shows only the documented interface:
