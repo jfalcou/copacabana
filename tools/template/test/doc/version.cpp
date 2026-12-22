@@ -11,7 +11,6 @@
 
 int main()
 {
-  std::cout << "sample ";
-  std::cout << sample::version << "\n";
+  std::cout << "sample " << sample::version.major << '.' << sample::version.minor << "\n";
 }
 //! [snippet]

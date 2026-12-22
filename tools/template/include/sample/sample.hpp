@@ -6,16 +6,13 @@
 //======================================================================================================================
 #pragma once
 
+#include <sample/version.hpp>
+
 #include <concepts>
-#include <string_view>
 
 //! @brief Root namespace for SAMPLE
 namespace sample
 {
-  //! @ingroup sample_version
-  //! The version this header was built from, as `major.minor.patch`.
-  inline constexpr std::string_view version = "0.1.0";
-
   //! @brief A type whose values are totally ordered
   //!
   //! A type `T` models sample::ordered when it models

@@ -12,4 +12,5 @@ Glossary {#glossary}
 
 # Terms {#glossary-terms}
 
-- **Version**: the library's release number in the form `major.minor.patch`, given by [sample::version](@ref sample_version).
+- **Version**: the library's release number in the form `major.minor.patch`. Its major and minor
+  numbers are in [sample::version](@ref sample_version).

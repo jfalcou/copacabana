@@ -166,7 +166,8 @@ doc/reference.hpp            the groups of the user-level API, under Reference A
 doc/setup.md                 the installation page, under Getting Started
 doc/testing.md               the build and run of the tests, under Developer Documentation
 doc/tutorial.md              the first use of the library, under Getting Started
-include/mylib/mylib.hpp      the library header, with a model concept, class, and function, and mylib::version
+include/mylib/mylib.hpp      the library header, with a model concept, class, and function
+include/mylib/version.hpp    mylib::version and mylib::codename
 test/CMakeLists.txt          one unit per source of test/unit/ and test/doc/, linked to mylib_tests
 test/unit/                   the units of the header
 test/doc/                    the examples of the main page and of the reference entries
@@ -177,8 +178,8 @@ The **COPACABANA** functions that `CMakeLists.txt` calls build the project's [te
 and [install tree](@ref project-anatomy-install). A header added under `include/mylib/` is installed with the others, and
 a source added under `test/unit/` or `test/doc/` becomes a test unit at the next build.
 
-The version `0.1.0` appears twice, in `copa_project_version` in `CMakeLists.txt` and in `mylib::version`, and a
-release updates both.
+The version appears twice: `0.1.0` in `copa_project_version` in `CMakeLists.txt`, and its major and minor numbers in
+`mylib::version`. A release updates both.
 
 ## Continuous integration of a GitHub project
 

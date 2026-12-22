@@ -57,4 +57,8 @@
 
 //! @defgroup sample_version version
 //! @ingroup sample_configuration
-//! @brief The library version, as major.minor.patch
+//! @brief The library's major and minor version numbers
+
+//! @defgroup sample_codename codename
+//! @ingroup sample_configuration
+//! @brief The library release name

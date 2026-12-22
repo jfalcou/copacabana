@@ -18,9 +18,9 @@ Changelog {#changelog}
   - Documentation: a page added or rewritten, as in `Add a tutorial on intervals`.
 - An entry states the change alone, without the old behavior or a measure. A change to the CI, the README, or the
   tests has no entry.
-- A release renames Upcoming version as `Version X.Y.Z - <name>`, with the number it sets in `copa_project_version`
-  of `CMakeLists.txt` and in sample::version, and the release name the maintainers choose. The next pull request
-  opens a new Upcoming version above it.
+- A release renames Upcoming version as `Version X.Y.Z - <name>`. `X.Y.Z` is the number set by `copa_project_version` in
+  `CMakeLists.txt`, and sample::version contains `X` and `Y`. `<name>` is the release name the maintainers choose, which
+  sample::codename contains. The next pull request opens a new Upcoming version above it.
 - Remove these guidelines once the changelog has its first version section.
 
 # Upcoming version

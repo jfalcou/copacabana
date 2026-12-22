@@ -14,11 +14,12 @@
 //! - **Header-only**: the header `<sample/sample.hpp>` contains the whole library, and the CMake
 //! target
 //!   `sample::sample` sets its include path and its C++ standard.
-//! - **Version**: sample::version is the library version, as `major.minor.patch`.
+//! - **Version**: sample::version gives the major and minor version numbers, and sample::codename
+//!   the release name.
 //!
 //! # Example
 //!
-//! sample::version is a `std::string_view`, which can be written to an output stream:
+//! sample::version has the members `major` and `minor`:
 //!
 //! @godbolt{doc/version.cpp,snippet}
 //!
