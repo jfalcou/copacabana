@@ -10,7 +10,7 @@ Tutorial {#tutorial}
   - a lead that names what the example builds.
   - the example, which a reader copies and runs as it is.
   - a `@warning`, when the step has a pitfall.
-- Take each example from a `test/doc` source file with `@snippet doc/<file>.cpp <tag>`, which shows the lines
+- Take each example from a `test/doc` source file with `@godbolt{doc/<file>.cpp,<tag>}`, which shows the lines
   between two `//! [<tag>]` lines. Each `test/doc` source file is a test unit, so an API change that an example
   does not follow breaks the test build.
 - Link each entity at its first use to its group, as `[sample::version](@ref %sample_version)`.
@@ -22,4 +22,4 @@ Tutorial {#tutorial}
 
 A program reads the version of **SAMPLE** from [sample::version](@ref sample_version):
 
-@snippet doc/version.cpp version
+@godbolt{doc/version.cpp,version}

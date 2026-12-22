@@ -37,7 +37,7 @@
 //! - the header file.
 //! - the parameters.
 //! - the return value, with its edge cases.
-//! - an example, a `@snippet` of a `test/doc` source file.
+//! - an example, a `@godbolt` of a `test/doc` source file and its tag.
 //! - the related entities, in `@see`.
 //!
 //! The sample::clamp entry in `include/sample/sample.hpp` gives the commands of each part.

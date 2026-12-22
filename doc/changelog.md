@@ -24,7 +24,8 @@ Change Log {#changelog}
   * Fix coverage reports after a unit is deleted ([#251](https://github.com/jfalcou/copacabana/pull/251))
   * Fix Doxygen warning checks in new projects ([#252](https://github.com/jfalcou/copacabana/pull/252))
   * Use library colors in the dark mode of Doxygen documentation ([#254](https://github.com/jfalcou/copacabana/pull/254))
-  * Give new projects a README and documentation pages with a common structure, and color the terminal output shown in Doxygen documentation ([#255](https://github.com/jfalcou/copacabana/pull/255))
+  * Give new projects a README and documentation pages with a common structure ([#255](https://github.com/jfalcou/copacabana/pull/255))
+  * Add a theme switch and terminal colors to Doxygen documentation, and the form `@godbolt{file,tag}`, which shows the part of an example between its two tag lines ([#255](https://github.com/jfalcou/copacabana/pull/255))
 
 # Version 10.1.0 - Janelas Abertas
 

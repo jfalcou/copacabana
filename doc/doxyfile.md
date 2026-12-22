@@ -152,6 +152,7 @@ replaced by the token `<project>_implementation_defined`, which `copacabana.js` 
 | Alias | Expansion |
 |---|---|
 | `@godbolt`, with the path of an example | `@include` of the example |
+| `@godbolt`, with the path of an example and a tag, `@godbolt{doc/clamp.cpp,clamp}` | `@snippet` of the lines between the two `//! [clamp]` lines of the example |
 | `@godbolt_todo`, with the path of an example | `@attention` that gives the path of the example still to be written |
 | `@groupheader`, `@subgroupheader`, with a title | `h2` or `h3` heading of class `groupheader` |
 | `@tab_begin`, `@tab` with a name, `@tab_end` | tabs that `doxygen-awesome-tabs.js` animates, one per `@tab` between `@tab_begin` and `@tab_end` |

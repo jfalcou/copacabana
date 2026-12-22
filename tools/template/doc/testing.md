@@ -50,7 +50,7 @@ The `test` directory has three kinds of tests:
 - `test/unit`: each source file builds the test program `unit.<file>.exe`. A `static_assert` checks a
   constant expression while the file compiles, and `main` returns a nonzero value when one of its checks fails.
 - `test/doc`: each source file is a documentation example named `doc.<file>.exe`, which a page shows with
-  `@snippet`.
+  `@godbolt`.
 - `test/integration`: the projects that the integration workflow builds, each using **SAMPLE** in one way: by CPM,
   by FetchContent, or as an installed package.
 

@@ -100,6 +100,10 @@ def inspect(out):
            and re.search(r"html\.dark-mode\s*\{[^}]*--ansi-green", custom) is not None)
 
     # The panel doxygen puts on the right of every page, which this fleet does not want.
+    examples = (out / "examples.html").read_text(encoding="utf-8") if (out / "examples.html").is_file() else ""
+    expect("@godbolt with a tag shows the tagged program without the banner above it",
+           "tagged example" in examples and "Copyright" not in examples, examples[-300:])
+
     expect("no page outline panel", "PageOutline" not in index and 'id="page-nav"' not in index)
 
 
