@@ -20,7 +20,7 @@ copa_project_version(
   REPOSITORY @remote@)
 
 ##======================================================================================================================
-## Options, each remembered for the summary below
+## Options, each recorded for the summary below
 ##======================================================================================================================
 copa_add_option(SAMPLE_BUILD_TEST "Build tests for SAMPLE" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_add_option(SAMPLE_BUILD_DOCUMENTATION "Build Doxygen for SAMPLE" OFF LABEL "Doxygen")

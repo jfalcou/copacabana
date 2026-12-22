@@ -2,7 +2,7 @@
 ##  SPDX-FileCopyrightText: SAMPLE Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Copacabana's own shape, for both cmake-format and cmake-lint.
+## cmake-format and cmake-lint settings for the copacabana projects
 
 with section("parse"):
   additional_commands = {
