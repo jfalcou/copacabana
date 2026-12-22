@@ -37,17 +37,16 @@
 //! - an example, a `@godbolt` of a `test/doc` source file and its `snippet` tag.
 //! - the related entities, in `@see`.
 //!
-//! The sample::clamp entry in `include/sample/sample.hpp` gives the commands of each part.
+//! Each part has its Doxygen command, as in the sample::clamp entry of `include/sample/sample.hpp`.
 //!
 //! A class has its own page, named after it, and its entry begins with `//! @ingroup
-//! %sample_intervals`. The sample::interval entry has a comment on each member, with `@param` and
-//! `@return` on a member function.
+//! %sample_intervals`. In a class entry, each member has a comment, and a member function has `@param`
+//! and `@return`, as in the sample::interval entry.
 //!
 //! A concept has its own page too, which the site lists under Concepts. Its entry has no
 //! `@ingroup`, and lists the operations that a model supports, as the sample::ordered entry does.
 //!
-//! A new group's description states its subject, and this group's description replaces these
-//! guidelines.
+//! A new group's description states its subject and is written in place of these guidelines.
 
 //! @defgroup sample_clamp clamp
 //! @ingroup sample_intervals

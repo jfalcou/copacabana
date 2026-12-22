@@ -45,7 +45,7 @@ LICENSED = re.compile(r"Copyright|SPDX-License-Identifier")
 
 # REUSE-IgnoreStart
 def kind_of(path: pathlib.Path) -> str | None:
-    """The comment syntax of a file, read from its name once a trailing .in is dropped.
+    """A file's comment syntax, read from its name once a trailing .in is dropped.
 
     >>> [kind_of(pathlib.Path(name)) for name in ("a.hpp", "CMakeLists.txt", "config.cmake.in", "logo.svg", "notes.md")]
     ['cpp', 'hash', 'hash', 'markup', None]
@@ -100,7 +100,7 @@ def paths_of(table: dict) -> list[str]:
 
 
 class Settings:
-    """The REUSE.toml files of a checkout, each read once."""
+    """A checkout's REUSE.toml files, each read once."""
 
     def __init__(self, root: pathlib.Path):
         self.root = root
@@ -113,7 +113,7 @@ class Settings:
         return self.read[folder]
 
     def chain(self, path: pathlib.Path) -> list[tuple[pathlib.Path, dict]]:
-        """Every REUSE.toml from the folder of a file up to the root, the closest first."""
+        """Every REUSE.toml from a file's folder up to the root, the closest first."""
         found, folder = [], path.parent
         while True:
             if (settings := self.toml(folder)) is not None:
@@ -123,7 +123,7 @@ class Settings:
             folder = folder.parent
 
     def expected(self, path: pathlib.Path) -> tuple[str, str] | None:
-        """The holder and the license of a file, or nothing when an override table names it or no table covers it."""
+        """A file's holder and license, or nothing when an override table names it or no table covers it."""
         chain = self.chain(path)
         for folder, settings in chain:
             relative = path.relative_to(folder).as_posix()

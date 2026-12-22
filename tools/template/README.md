@@ -55,11 +55,9 @@ target_link_libraries(my_app PRIVATE sample::sample)
 ```
 
 <!-- @if github@ -->
-The other ways to get the library, FetchContent and a Git clone among them, are on the
-[installation page](@site@/setup.html).
+**SAMPLE** can also be fetched by [FetchContent](@site@/setup.html#setup-fetchcontent) or [cloned with Git](@site@/setup.html#setup-git-clone).
 <!-- @else@ -->
-The other ways to get the library, FetchContent and a Git clone among them, are on the
-[installation page](doc/setup.md).
+**SAMPLE** can also be fetched by [FetchContent](doc/setup.md) or [cloned with Git](doc/setup.md).
 <!-- @endif@ -->
 
 ## Supported Compilers

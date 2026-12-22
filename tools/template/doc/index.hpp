@@ -32,8 +32,8 @@
 //! target_link_libraries(my_app PRIVATE sample::sample)
 //! @endcode
 //!
-//! The other ways to get the library, FetchContent and a Git clone among them, are on the
-//! @ref setup "installation page".
+//! **SAMPLE** can also be fetched by @ref setup-fetchcontent "FetchContent" or
+//! @ref setup-git-clone "cloned with Git".
 //!
 //! # Supported Compilers
 //!

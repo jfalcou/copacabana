@@ -108,7 +108,7 @@ def main(root: str = ".") -> int:
                and "https://github.com/someone/mylib/actions/workflows/ci.yml/badge.svg" in readme
                and "@if" not in readme, readme[:600])
         expect("a GitHub project's README links the installation page of its site",
-               "(https://someone.github.io/mylib/setup.html)" in readme, readme[:600])
+               "(https://someone.github.io/mylib/setup.html#setup-fetchcontent)" in readme, readme[:600])
         expect("a GitHub project's README has its test badges on a line, then its release, license, and Discord",
                re.search(r"\[!\[Integration\].*\n\[!\[Coverage\].*\n\[!\[CI\].*\n\n\[!\[Release\].*someone/mylib"
                          r".*\n\[!\[License\].*\n\[!\[Discord\]", readme) is not None, readme[:1200])

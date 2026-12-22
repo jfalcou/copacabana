@@ -17,8 +17,8 @@ Conduct](https://github.com/@repository@/blob/main/CODE_OF_CONDUCT.md).
 ## Issues
 
 Bug reports and feature requests are filed with the [issue
-templates](https://github.com/@repository@/issues/new/choose). A bug report gives the compiler, its
-version, and the call that shows the defect, or a Compiler Explorer link that reproduces it.
+templates](https://github.com/@repository@/issues/new/choose). A bug report gives the compiler and
+its version, with the call that shows the defect or a Compiler Explorer link that reproduces it.
 
 Questions, and designs to discuss before their patch is written, go to
 [Discord](https://discord.gg/8A4Q4HkhcW).
@@ -28,8 +28,8 @@ Questions, and designs to discuss before their patch is written, go to
 A pull request comes from a branch on a fork, and targets `main`. It contains:
 
 - the change, in the style of the files it edits.
-- a test that fails without the change, in the test file of the same entity or in a new file in the
-  same folder.
+- a test that fails without the change, in the test file of the entity it changes, or in a new file
+  beside that one.
 - the documentation of every entity it changes, with the `sample-doxygen` target building without a
   warning.
 - an entry under Upcoming version in
@@ -77,7 +77,7 @@ no CMake edit. `test/doc/` contains the documentation examples, built and run as
 
 `cmake --list-presets` lists the configure presets, one per compiler and configuration.
 
-The whole suite and the documentation build before a push:
+A contributor builds the whole suite and the documentation before a push:
 
 ```bash
 cmake --build --preset gcc
@@ -86,8 +86,8 @@ cmake --preset gcc -DSAMPLE_BUILD_DOCUMENTATION=ON
 cmake --build build/gcc --target sample-doxygen
 ```
 
-In a clone of the repository, with `pre-commit` installed, this command sets up the hooks that
-format the code at each commit:
+In a clone of the repository with `pre-commit` installed, the `sample-setup-hooks` target sets up
+the hooks that format the code at each commit:
 
 ```bash
 cmake --build build/gcc --target sample-setup-hooks

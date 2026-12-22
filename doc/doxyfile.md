@@ -8,8 +8,8 @@ runs in that directory, so the relative paths in the `Doxyfile` resolve against 
 
 ## Example
 
-[`tools/new-project.py`](@ref starting-a-project) writes these settings around the `@INCLUDE` of the shared settings,
-the file's comments aside:
+Without its comments, the `Doxyfile` that [`tools/new-project.py`](@ref starting-a-project) writes has these settings
+before and after the `@INCLUDE` of the shared settings:
 
 ```
 PROJECT_BRIEF          = ""
@@ -38,8 +38,8 @@ site navigation and the page layout.
 `@include` and `@godbolt` search. `EXCLUDE_SYMBOLS` hides the implementation namespaces that `copa_setup_doxygen`
 finds in the headers.
 
-`HTML_EXTRA_FILES` adds the bibliography's BibTeX file to a shared list, and `SHOW_GROUPED_MEMB_INC` and
-`SORT_GROUP_NAMES` replace shared values, so the three come after the `@INCLUDE`.
+Three settings come after the `@INCLUDE`: `HTML_EXTRA_FILES` adds the bibliography's BibTeX file to a shared list,
+and `SHOW_GROUPED_MEMB_INC` and `SORT_GROUP_NAMES` replace shared values.
 
 ## Order of settings
 
@@ -111,9 +111,7 @@ before the `@INCLUDE` still gets the theme value. A wrong value breaks the heade
 ### Terminal output {#doxyfile-terminal-output}
 
 `custom.css` colors a program's terminal output in both modes with the `span` classes `ansi-bold`, `ansi-green`,
-`ansi-red`, and `ansi-yellow`.
-
-The colored output is written between `@htmlonly` and `@endhtmlonly` on the page:
+`ansi-red`, and `ansi-yellow`. The colored output is written between `@htmlonly` and `@endhtmlonly` on the page:
 
 ```html
 @htmlonly

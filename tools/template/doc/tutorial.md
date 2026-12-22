@@ -6,7 +6,7 @@ Tutorial {#tutorial}
 - Show the first use of **SAMPLE**, in the order a newcomer learns its types and functions, once the library is
   [installed](@ref setup).
 - Begin with the problem the library solves, then give the shortest program that solves it.
-- Give each step a section named after its subject, with the anchor `{#tutorial-<subject>}`, made of:
+- Give each step a section named after its subject, with the anchor `{#tutorial-<subject>}`. A step section has:
   - a lead that names what the example builds.
   - the example, which a reader copies and runs as it is.
   - a `@warning`, when the step has a pitfall.

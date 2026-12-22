@@ -86,7 +86,7 @@ GENERATE_TODOLIST      = NO
 ## typos - Inputterator for InputIterator, and a missing closing parenthesis on the last one - so those links were dead
 ## everywhere they were used.
 ALIASES                = "godbolt{1}=@include \1"
-## With a tag, the part of the file between its two //! [tag] lines, so that a license banner above it stays off the page.
+## With a tag, the part of the file between its two //! [tag] lines, so that a license banner above it is left out of the page.
 ALIASES               += "godbolt{2}=@snippet \1 \2"
 ALIASES               += "groupheader{1}=<h2 class=\"groupheader\"> \1 </h2>"
 ALIASES               += "subgroupheader{1}=<h3 class=\"groupheader\"> \1 </h3>"

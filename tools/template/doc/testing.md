@@ -47,16 +47,14 @@ Options are passed on the configure line, as in `cmake -S . -B build-sanitize -G
 
 The `test` directory has three kinds of tests:
 
-- `test/unit`: each source file builds the test program `unit.<file>.exe`. A `static_assert` checks a
+- `test/unit`: each source file is compiled to the test program `unit.<file>.exe`. A `static_assert` checks a
   constant expression while the file compiles, and `main` returns a nonzero value when one of its checks fails.
 - `test/doc`: each source file is an example that a page shows with `@godbolt`, compiled to the program
   `doc.<file>.exe`.
-- `test/integration`: the projects that the integration workflow builds, each using **SAMPLE** in one way: by CPM,
-  by FetchContent, or as an installed package.
+- `test/integration`: the projects that the integration workflow builds. Each gets **SAMPLE** in one of three ways:
+  by CPM, by FetchContent, or as an installed package.
 
 A source file added to `test/unit` or `test/doc` becomes a test at the next build, which collects the `.cpp` files of
-both directories again.
-
-A unit begins with the license banner, as in `test/unit/interval.cpp`:
+both directories again. A unit test source file begins with the license banner, as `test/unit/interval.cpp` does:
 
 @include unit/interval.cpp

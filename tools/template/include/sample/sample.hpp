@@ -20,8 +20,8 @@ namespace sample
   //!
   //! A type `T` models sample::ordered when it models
   //! [std::totally_ordered](https://en.cppreference.com/w/cpp/concepts/totally_ordered): `<`, `<=`,
-  //! `>`, `>=`, `==`, and `!=` compare two values of `T` consistently. A floating-point NaN lies
-  //! outside that order.
+  //! `>`, `>=`, `==`, and `!=` compare two values of `T` consistently. A floating-point NaN
+  //! compares unordered with every value.
   //!
   //! @groupheader{Header file}
   //!
@@ -40,7 +40,7 @@ namespace sample
   //! sample::interval is an aggregate, built as `{lower, upper}`. Its bounds are never swapped, and
   //! an interval whose lower bound is greater than its upper bound contains no value.
   //!
-  //! @tparam T Type of the bounds, a model of sample::ordered.
+  //! @tparam T Bound type, a model of sample::ordered.
   //!
   //! @groupheader{Header file}
   //!

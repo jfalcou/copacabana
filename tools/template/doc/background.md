@@ -7,7 +7,7 @@ Background {#background}
   - the model behind its types.
   - the mathematics of its functions.
   - its design trade-offs.
-- Give each subject its own section, which opens with the common definition of the subject, then states how
+- Give each subject its own section, which opens with the subject's common definition, then states how
   **SAMPLE** models it.
 - Write a formula in MathJax, inline as `\f$ \|x\|_2 \f$` for \f$ \|x\|_2 \f$, and displayed between `\f[` and
   `\f]`.

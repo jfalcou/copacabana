@@ -178,7 +178,8 @@ def prune_jobs(workflow: str, gone: set[str]) -> str:
 
 
 def pin_copacabana(text: str, ref: str) -> str:
-    """Every pin of copacabana set to one commit."""
+    """Replace `main` by `ref` in each copacabana reference: the workflow `uses:`, the pre-commit `rev`, and the
+    CPM `GIT_TAG`."""
     text = re.sub(r"(jfalcou/copacabana/\S+)@main\b", rf"\1@{ref}", text)
     text = re.sub(r"(repo: https://github\.com/jfalcou/copacabana\n\s*rev: )main\b", rf"\g<1>{ref}", text)
     return re.sub(r"(CPMAddPackage\(\s*NAME COPACABANA\s[^)]*GIT_TAG\s+)main\)", rf"\g<1>{ref})", text)

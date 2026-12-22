@@ -6,7 +6,7 @@ Bibliography {#bibliography}
 - List the references that the **SAMPLE** documentation cites, grouped by subject, with a DOI link for each reference
   that has one.
 - Open each entry with an anchor, `@anchor bibliography-<first author>`, which a page links to with `@ref`.
-- Write each entry as the authors, the title in italics, the publisher or the journal, the year, and the DOI link.
+- Write each entry as a citation, with the title in italics and the DOI link at its end.
 - Add the same reference to `doc/sample.bib`. Doxygen copies this [BibTeX file](sample.bib) beside the pages.
 - Remove these guidelines once the page has its references.
 
