@@ -72,6 +72,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
   from the fence or from `@code`, or from the file name in `@snippet` and `@include`.
 - A library without a `trunk` on Compiler Explorer needs a version, such as `nanobench@4311`.
 - If the `Doxyfile` sets `PROJECT_LOGO`, every page's logo links to the main page.
+- If the `Doxyfile` sets `PROJECT_ICON`, Doxygen copies the file into the site, and every page names it as its icon.
 - The site follows the color scheme of the system. In dark mode, its colors keep `COLOR_HUE` and `COLOR_SATURATION`,
   at the lightnesses 45, 65, and 80 percent, whatever `COLOR_LIGHTNESS`.
 - If a repository was given to [`copa_project_version`](@ref copa_project_version), every page links to it from a GitHub

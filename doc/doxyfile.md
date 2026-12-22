@@ -14,6 +14,7 @@ before and after the `@INCLUDE` of the shared settings:
 ```
 PROJECT_BRIEF          = ""
 PROJECT_LOGO           = logo.svg
+PROJECT_ICON           = logo.svg
 LAYOUT_FILE            = layout.xml
 INPUT                  = ../include .
 INCLUDE_PATH           = ../include
@@ -30,9 +31,9 @@ SHOW_GROUPED_MEMB_INC  = NO
 SORT_GROUP_NAMES       = NO
 ```
 
-`PROJECT_BRIEF` is the last release name, empty until the first release. `PROJECT_LOGO` is the site
-logo, and the script writes a placeholder for it beside the `Doxyfile`. `LAYOUT_FILE` names the file that defines the
-site navigation and the page layout.
+`PROJECT_BRIEF` is the last release name, empty until the first release. `PROJECT_LOGO` is the site logo and
+`PROJECT_ICON` the browser tab icon. Both name `logo.svg`, a placeholder the script writes beside the `Doxyfile`.
+`LAYOUT_FILE` names the file that defines the site navigation and the page layout.
 
 `INPUT` gives the sources, `INCLUDE_PATH` the directories that `#include` searches, and `EXAMPLE_PATH` those that
 `@include` and `@godbolt` search. `EXCLUDE_SYMBOLS` hides the implementation namespaces that `copa_setup_doxygen`
