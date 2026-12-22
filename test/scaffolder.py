@@ -201,6 +201,13 @@ def main(root: str = ".") -> int:
                "(https://doi.org/10.5281/zenodo.123)" in readme
                and readme.index("[![License]") < readme.index("[![DOI]"),
                readme[:1200])
+        citation = pathlib.Path(narrow, "CITATION.cff")
+        cited = citation.read_text(encoding="utf-8") if citation.is_file() else ""
+        expect("a project with a DOI has a citation file that names it, its title, and its repository",
+               'doi: "10.5281/zenodo.123"' in cited and 'title: "NARROW"' in cited
+               and "repository-code: " in cited and "@" not in cited,
+               cited)
+        expect("a project without a DOI has no citation file", not pathlib.Path(full, "CITATION.cff").exists())
         setup = pathlib.Path(narrow, "doc/setup.md").read_text(encoding="utf-8")
         expect("the installation page of a project without the standalone header leaves it out",
                "standalone" not in setup and "@if" not in setup, setup[:600])

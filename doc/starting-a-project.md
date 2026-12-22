@@ -29,7 +29,7 @@ The script requires the project directory and the repository URL. Every other op
 ```bash
 tools/new-project.py <directory> --remote <url> [--name <id>] [--brief <text>] [--presets <list>]
                      [--standalone | --no-standalone] [--sonar | --no-sonar] [--benchmarks | --no-benchmarks]
-                     [--copacabana-ref <sha>]
+                     [--doi <doi>] [--copacabana-ref <sha>]
 tools/new-project.py [<directory>] --config <file> [<option>...]
 ```
 
@@ -43,6 +43,7 @@ tools/new-project.py [<directory>] --config <file> [<option>...]
 | `--standalone`, `--no-standalone` | `--standalone` | the single-header target and the workflow that publishes it, or neither |
 | `--sonar`, `--no-sonar` | `--no-sonar` | `sonar.yml` and `sonar-project.properties` for SonarQube Cloud (GitHub only), or neither |
 | `--benchmarks`, `--no-benchmarks` | `--no-benchmarks` | the folder `benchmarks/` and its option `<NAME>_BUILD_BENCHMARKS`, or neither |
+| `--doi <doi>` | none | the README's DOI badge and `CITATION.cff` |
 | `--copacabana-ref <sha>` | head of `main` | full SHA of the **COPACABANA** commit written to `GIT_TAG` and to the `uses:` lines |
 | `--config <file>` | none | JSON file of options |
 
@@ -145,6 +146,7 @@ Besides the CI files, the issue templates, and the hook settings, a project name
 
 ```
 README.md                    the repository's front page
+CITATION.cff                 the citation of the project, with --doi
 CMakeLists.txt               options, install, pages, and standalone header, with the COPACABANA functions
 CMakePresets.json            the selected presets
 CONTRIBUTING.md              the contribution guide, on GitHub

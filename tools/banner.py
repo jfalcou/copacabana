@@ -24,7 +24,7 @@ WIDTH = 120
 
 KINDS = {
     "cpp": {".hpp", ".cpp", ".h", ".hh", ".cc", ".cxx", ".ipp", ".tpp", ".cu"},
-    "hash": {".cmake", ".py", ".sh", ".yml", ".yaml", ".properties", ".doxyfile", ".cfg"},
+    "hash": {".cmake", ".py", ".sh", ".yml", ".yaml", ".cff", ".properties", ".doxyfile", ".cfg"},
     "slash": {".js"},
     "percent": {".bib", ".tex"},
     "markup": {".html", ".xml", ".svg"},
@@ -49,6 +49,8 @@ def kind_of(path: pathlib.Path) -> str | None:
 
     >>> [kind_of(pathlib.Path(name)) for name in ("a.hpp", "CMakeLists.txt", "config.cmake.in", "logo.svg", "notes.md")]
     ['cpp', 'hash', 'hash', 'markup', None]
+    >>> kind_of(pathlib.Path("CITATION.cff"))
+    'hash'
     """
     name = path.name.removesuffix(".in")
     if name in HASH_NAMES:

@@ -37,9 +37,11 @@ VERBATIM = {"cmake/CPM.cmake"}
 ## - the publisher of the standalone branch has nothing to publish.
 ## - the analysis fails on a repository without a SonarQube Cloud project.
 ## - the benchmarks depend on TTS, which a project without them never fetches.
+## - the citation file names the project's DOI.
 FLAG_ONLY = { "standalone": [r"^\.github/workflows/package-standalone\.yml$"]
             , "sonar":      [r"^\.github/workflows/sonar\.yml$", r"^sonar-project\.properties$"]
             , "benchmarks": [r"^benchmarks/"]
+            , "doi":        [r"^CITATION\.cff$"]
             }
 
 ## What the analysis needs on SonarQube Cloud, which no file of the project can set.
@@ -412,7 +414,8 @@ def settings(argv: list[str]) -> argparse.Namespace:
                         help="Add the runtime and compile-time benchmarks under benchmarks/")
     parser.add_argument("--no-benchmarks", dest="benchmarks", action="store_false",
                         help="Leave the benchmarks out, the default")
-    parser.add_argument("--doi", help="DOI of the project, as 10.5281/zenodo.123, shown as a badge of the README")
+    parser.add_argument("--doi", help="DOI of the project, as 10.5281/zenodo.123, shown as a badge of the README and "
+                                          "written to CITATION.cff")
     parser.add_argument("--copacabana-ref",
                         help="Commit of copacabana both pins name, the head of its main by default")
 
