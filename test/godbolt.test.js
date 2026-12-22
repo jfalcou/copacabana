@@ -1,8 +1,7 @@
-//==================================================================================================
-//  Copacabana - Common CMake Package Tools
-//  Copyright : Copacabana Project Contributors
+//======================================================================================================================
+//  SPDX-FileCopyrightText: Copacabana Project Contributors
 //  SPDX-License-Identifier: BSL-1.0
-//==================================================================================================
+//======================================================================================================================
 // The asset is a classic browser script, so it is loaded here against the smallest DOM that lets
 // it reach its last line. What is exercised afterwards are the pure helpers it exports.
 const test = require("node:test");

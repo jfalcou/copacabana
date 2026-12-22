@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## The Doxygen site of copacabana: a pull request reports its warnings, and a push to main or a dispatch deploys it.

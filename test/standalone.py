@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Check the standalone header embed.py writes, on a tree of two headers.

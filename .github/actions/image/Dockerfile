@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## The image of a project: a base image, what the setup script of the project adds to it, the project installed from

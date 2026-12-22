@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """Check what the documentation workflow counts as a Doxygen warning and as a parsed file, on lines Doxygen writes.
 
 The pattern is read out of the workflow rather than copied here, so the two cannot drift: a test holding

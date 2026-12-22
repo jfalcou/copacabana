@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SAMPLE - @brief@
-##  Copyright : SAMPLE Project Contributors
+##  SPDX-FileCopyrightText: SAMPLE Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 cmake_minimum_required(VERSION 3.24)

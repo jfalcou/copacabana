@@ -1,5 +1,8 @@
+<!--
+  SPDX-FileCopyrightText: SAMPLE Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <doxygenlayout version="1.0">
-  <!-- Copyright : SAMPLE Project Contributors, SPDX-License-Identifier: BSL-1.0 -->
   <navindex>
     <tab type="mainpage" visible="yes" title=""/>
     <tab type="usergroup" visible="yes" title="Getting Started" url="@ref setup">

@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SAMPLE - @brief@
-##  Copyright : SAMPLE Project Contributors
+##  SPDX-FileCopyrightText: SAMPLE Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 copa_setup_test_targets()

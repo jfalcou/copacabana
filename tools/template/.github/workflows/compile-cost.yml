@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SAMPLE - @brief@
-##  Copyright : SAMPLE Project Contributors
+##  SPDX-FileCopyrightText: SAMPLE Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## What every test unit costs to compile: a push to main leaves the reference, a pull request reports the delta.

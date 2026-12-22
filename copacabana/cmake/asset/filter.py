@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-# Copacabana - Common CMake Package Tools
-# Copyright : Copacabana Project Contributors
-# SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 import argparse
 import re
 import sys

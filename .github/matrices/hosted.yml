@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Two rows on a hosted runner, the only kind a project without a runner of its own has. matrix.yml runs them as two

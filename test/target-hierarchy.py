@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """Whether copa_glob_unit leaves the phony targets a developer builds by hand.
 
 A unit is reachable through every level of its name, so that one file, one directory or the whole suite is a target.

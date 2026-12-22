@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """Every check that drives CMake, run under the oldest CMake the modules support.
 
 Every other row takes the latest release, so this one is where a command or a behavior newer than the floor shows.

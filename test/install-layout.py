@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """Where copa_setup_install puts a package, checked by installing one and looking.
 
 find_package searches both trees, so a wrong destination is not a failure a consumer would ever

@@ -1,7 +1,8 @@
 //======================================================================================================================
-//  Copacabana - Common CMake Package Tools
-//  Copyright : Copacabana Project Contributors
-//  SPDX-License-Identifier: BSL-1.0
+/*
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
 //======================================================================================================================
 // build error: example::type holds its values, it does not order them
 

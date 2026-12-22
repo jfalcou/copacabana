@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """Where a project option becomes readable, checked on a scaffolded project configured once.
 
 cmake/dependencies.cmake runs before copa_add_option exists, so a package guarded there on an option sees nothing on
