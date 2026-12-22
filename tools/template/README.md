@@ -102,6 +102,9 @@ ctest --test-dir build
 | `SAMPLE_ENABLE_COVERAGE` | `OFF` | adds the target `sample-coverage-report` |
 | `SAMPLE_COMPILE_COST` | `OFF` | measures the peak memory and the CPU time that each test takes to compile |
 | `SAMPLE_EXTERNAL_DEPENDENCIES` | `OFF` | takes the installed dependencies, and **COPACABANA** from `COPACABANA_SOURCE_DIR`, without fetching them |
+<!-- @if benchmarks@ -->
+| `SAMPLE_BUILD_BENCHMARKS` | `OFF` | adds the targets `sample-bench` and `sample-compile-bench` |
+<!-- @endif@ -->
 
 ## Contributing
 

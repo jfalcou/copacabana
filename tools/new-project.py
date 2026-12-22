@@ -33,10 +33,13 @@ TEMPLATE = Path(__file__).resolve().parent / "template"
 ## Copied byte for byte: vendored upstream code has no business carrying our names.
 VERBATIM = {"cmake/CPM.cmake"}
 
-## Written only when the flag is on: the publisher of the standalone branch has nothing to publish otherwise, and the
-## analysis fails on a repository without a SonarQube Cloud project.
+## Written only when the flag is on, since each file fails or does nothing without it:
+## - the publisher of the standalone branch has nothing to publish.
+## - the analysis fails on a repository without a SonarQube Cloud project.
+## - the benchmarks depend on TTS, which a project without them never fetches.
 FLAG_ONLY = { "standalone": [r"^\.github/workflows/package-standalone\.yml$"]
             , "sonar":      [r"^\.github/workflows/sonar\.yml$", r"^sonar-project\.properties$"]
+            , "benchmarks": [r"^benchmarks/"]
             }
 
 ## What the analysis needs on SonarQube Cloud, which no file of the project can set.
@@ -405,6 +408,10 @@ def settings(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--sonar", action="store_true", default=None,
                         help="Analyze the project on SonarQube Cloud, for a repository on GitHub")
     parser.add_argument("--no-sonar", dest="sonar", action="store_false", help="Leave the analysis out, the default")
+    parser.add_argument("--benchmarks", action="store_true", default=None,
+                        help="Add the runtime and compile-time benchmarks under benchmarks/")
+    parser.add_argument("--no-benchmarks", dest="benchmarks", action="store_false",
+                        help="Leave the benchmarks out, the default")
     parser.add_argument("--doi", help="DOI of the project, as 10.5281/zenodo.123, shown as a badge of the README")
     parser.add_argument("--copacabana-ref",
                         help="Commit of copacabana both pins name, the head of its main by default")
@@ -494,7 +501,8 @@ def main(argv: list[str] | None = None) -> int:
              , "copacabana_version": copacabana_version()
              }
 
-    flags = {"standalone": standalone, "sonar": bool(args.sonar), "github": forge == "github", "doi": bool(args.doi)}
+    flags = {"standalone": standalone, "sonar": bool(args.sonar), "github": forge == "github", "doi": bool(args.doi)
+            , "benchmarks": bool(args.benchmarks)}
     if create(directory, fields, flags, presets, forge):
         return 1
 

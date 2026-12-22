@@ -28,6 +28,9 @@ copa_add_option(SAMPLE_ENABLE_SANITIZERS "Build tests with AddressSanitizer + Un
                 LABEL "Sanitizers")
 copa_add_option(SAMPLE_ENABLE_COVERAGE "Build tests with code coverage instrumentation" OFF LABEL "Coverage")
 copa_add_option(SAMPLE_COMPILE_COST "Measure what every test unit costs to compile" OFF LABEL "Compile cost")
+##@if benchmarks@
+copa_add_option(SAMPLE_BUILD_BENCHMARKS "Build the benchmarks of SAMPLE" OFF LABEL "Benchmarks")
+##@endif@
 copa_add_option(SAMPLE_EXTERNAL_DEPENDENCIES "Take dependencies from the environment instead of fetching them" OFF
                 LABEL "External dependencies")
 
@@ -102,3 +105,14 @@ if(SAMPLE_BUILD_TEST)
     copa_setup_compile_cost(sample_tests)
   endif()
 endif()
+##@if benchmarks@
+
+if(SAMPLE_BUILD_BENCHMARKS)
+  sample_get_package(TTS)
+  add_subdirectory(benchmarks)
+
+  if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    copa_setup_compile_cost(sample_compile_bench PREFIX sample-bench DEPENDS sample-compile-bench)
+  endif()
+endif()
+##@endif@

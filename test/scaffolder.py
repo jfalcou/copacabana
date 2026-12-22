@@ -87,6 +87,24 @@ def sonar(root, tmp, full):
            out.returncode != 0 and not refused.exists(), out.stdout[-300:])
 
 
+def benchmarks(root, tmp, full):
+    """The benchmark sources and their CMake option, written only with --benchmarks."""
+    files = ("benchmarks/CMakeLists.txt", "benchmarks/runtime/clamp.cpp", "benchmarks/compile-time/clamp.cpp")
+    lists = pathlib.Path(full, "CMakeLists.txt").read_text(encoding="utf-8")
+    expect("no benchmark and no benchmark option are written by default",
+           not pathlib.Path(full, "benchmarks").exists() and "BUILD_BENCHMARKS" not in lists)
+
+    project = pathlib.Path(tmp, "measured")
+    out = scaffold(root, str(project), "--name", "measured", "--benchmarks")
+    expect("--benchmarks writes the runtime and compile-time benchmarks",
+           out.returncode == 0 and all((project / f).is_file() for f in files), out.stderr[-300:])
+    lists = (project / "CMakeLists.txt").read_text(encoding="utf-8")
+    dependencies = (project / "cmake/dependencies.cmake").read_text(encoding="utf-8")
+    expect("--benchmarks declares MEASURED_BUILD_BENCHMARKS and the TTS package",
+           "copa_add_option(MEASURED_BUILD_BENCHMARKS" in lists and "TTS_BENCHMARKS ON" in dependencies,
+           lists[-600:])
+
+
 def main(root: str = ".") -> int:
     root = pathlib.Path(root).resolve()
 
@@ -172,6 +190,7 @@ def main(root: str = ".") -> int:
         expect("its tests are off by default in a project that includes it", tests == ["OFF"], tests)
 
         sonar(root, tmp, full)
+        benchmarks(root, tmp, full)
 
         out = scaffold(root, narrow, "--name", "narrow", "--presets", "gcc,clang", "--no-standalone",
                        "--doi", "10.5281/zenodo.123")

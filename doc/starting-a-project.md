@@ -28,7 +28,8 @@ The script requires the project directory and the repository URL. Every other op
 
 ```bash
 tools/new-project.py <directory> --remote <url> [--name <id>] [--brief <text>] [--presets <list>]
-                     [--standalone | --no-standalone] [--sonar | --no-sonar] [--copacabana-ref <sha>]
+                     [--standalone | --no-standalone] [--sonar | --no-sonar] [--benchmarks | --no-benchmarks]
+                     [--copacabana-ref <sha>]
 tools/new-project.py [<directory>] --config <file> [<option>...]
 ```
 
@@ -41,6 +42,7 @@ tools/new-project.py [<directory>] --config <file> [<option>...]
 | `--presets <list>` | `native` | comma-separated groups and presets |
 | `--standalone`, `--no-standalone` | `--standalone` | the single-header target and the workflow that publishes it, or neither |
 | `--sonar`, `--no-sonar` | `--no-sonar` | `sonar.yml` and `sonar-project.properties` for SonarQube Cloud (GitHub only), or neither |
+| `--benchmarks`, `--no-benchmarks` | `--no-benchmarks` | the folder `benchmarks/` and its option `<NAME>_BUILD_BENCHMARKS`, or neither |
 | `--copacabana-ref <sha>` | head of `main` | full SHA of the **COPACABANA** commit written to `GIT_TAG` and to the `uses:` lines |
 | `--config <file>` | none | JSON file of options |
 
@@ -146,6 +148,7 @@ README.md                    the repository's front page
 CMakeLists.txt               options, install, pages, and standalone header, with the COPACABANA functions
 CMakePresets.json            the selected presets
 CONTRIBUTING.md              the contribution guide, on GitHub
+benchmarks/                  the runtime and compile-time benchmarks, with --benchmarks
 cmake/compiler.cmake         the target mylib_tests: C++20, -Werror and the warnings, include/ and test/
 cmake/dependencies.cmake     the package pins, COPACABANA first
 doc/Doxyfile                 the project's Doxygen settings

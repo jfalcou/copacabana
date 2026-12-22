@@ -40,9 +40,39 @@ The build takes these CMake options:
 | `SAMPLE_ENABLE_COVERAGE` | `OFF` | adds the target `sample-coverage-report` |
 | `SAMPLE_COMPILE_COST` | `OFF` | measures the peak memory and the CPU time that each test takes to compile |
 | `SAMPLE_EXTERNAL_DEPENDENCIES` | `OFF` | takes the installed dependencies, and **COPACABANA** from `COPACABANA_SOURCE_DIR`, without fetching them |
+<!-- @if benchmarks@ -->
+| `SAMPLE_BUILD_BENCHMARKS` | `OFF` | adds the targets `sample-bench` and `sample-compile-bench` |
+<!-- @endif@ -->
 
 Options are passed on the configure line, as in `cmake -S . -B build-sanitize -G Ninja -DSAMPLE_ENABLE_SANITIZERS=ON`.
 
+<!-- @if benchmarks@ -->
+# Benchmarks {#testing-benchmarks}
+
+`benchmarks/runtime` has the runtime benchmarks. Each is a TTS case that measures functions with the
+[TTS benchmark runner](https://jfalcou.github.io/tts/benchmarking.html), and a source file added there becomes the
+program `runtime.<file>.exe` at the next build. They build with `SAMPLE_BUILD_BENCHMARKS` in a Release configuration:
+
+```bash
+cmake -S . -B build-bench -G Ninja -DCMAKE_BUILD_TYPE=Release -DSAMPLE_BUILD_BENCHMARKS=ON
+cmake --build build-bench --target sample-bench
+./build-bench/benchmarks/runtime.clamp.exe
+```
+
+The runtime benchmarks include `nanobench.h`, and the target `tts::benchmarks` adds the folder of `nanobench.h` to the
+include path. An installed **TTS** has no such target, so with `SAMPLE_EXTERNAL_DEPENDENCIES`, CMake searches for that folder and stores
+it in `SAMPLE_NANOBENCH_INCLUDE_DIR`. Without that folder, the build leaves the runtime benchmarks out.
+
+`benchmarks/compile-time` has the units whose compilation is measured. Under Clang, the target
+`sample-bench-compile-cost` rebuilds them and records the peak memory and the CPU time of each, and
+`sample-bench-compile-cost-report` writes the summary to `compile-cost/summary.md` in the build tree:
+
+```bash
+cmake -S . -B build-cost -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DSAMPLE_BUILD_BENCHMARKS=ON
+cmake --build build-cost --target sample-bench-compile-cost sample-bench-compile-cost-report
+```
+
+<!-- @endif@ -->
 # Test layout {#testing-layout}
 
 The `test` directory has four kinds of tests:
