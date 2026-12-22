@@ -27,6 +27,7 @@ Change Log {#changelog}
   * Give new projects a README and documentation pages with a common structure ([#255](https://github.com/jfalcou/copacabana/pull/255))
   * Add a theme switch and terminal colors to Doxygen documentation, and the form `@godbolt{file,tag}`, which shows the part of an example between its two tag lines ([#255](https://github.com/jfalcou/copacabana/pull/255))
   * Check the license banner of each file in new projects with the REUSE tool and the `banner` hook ([#255](https://github.com/jfalcou/copacabana/pull/255))
+  * Add to new projects a version header, a compile-failure test, a browser tab icon, the option `--benchmarks`, and a `CITATION.cff` written by `--doi` ([#255](https://github.com/jfalcou/copacabana/pull/255))
 
 # Version 10.1.0 - Janelas Abertas
 
