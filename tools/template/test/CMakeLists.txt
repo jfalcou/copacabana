@@ -6,3 +6,4 @@ copa_setup_test_targets()
 
 copa_glob_unit(QUIET PATTERN "unit/*.cpp" INTERFACE sample_tests)
 copa_glob_unit(QUIET PATTERN "doc/*.cpp" INTERFACE sample_tests)
+copa_glob_failure_unit(QUIET PATTERN "failure/*.cpp" INTERFACE sample_tests)

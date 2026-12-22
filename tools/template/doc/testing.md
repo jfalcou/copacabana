@@ -45,16 +45,20 @@ Options are passed on the configure line, as in `cmake -S . -B build-sanitize -G
 
 # Test layout {#testing-layout}
 
-The `test` directory has three kinds of tests:
+The `test` directory has four kinds of tests:
 
 - `test/unit`: each source file is compiled to the test program `unit.<file>.exe`. A `static_assert` checks a
   constant expression while the file compiles, and `main` returns a nonzero value when one of its checks fails.
 - `test/doc`: each source file is an example that a page shows with `@godbolt`, compiled to the program
   `doc.<file>.exe`.
+- `test/failure`: each source file is a program that must not compile. Its test `failure.<file>.exe` passes when the
+  build fails with each diagnostic of its `// build error:` lines, and a `// build error-gcc:` or
+  `// build error-clang:` line applies to that compiler alone.
 - `test/integration`: the projects that the integration workflow builds. Each gets **SAMPLE** in one of three ways:
   by CPM, by FetchContent, or as an installed package.
 
-A source file added to `test/unit` or `test/doc` becomes a test at the next build, which collects the `.cpp` files of
-both directories again. A unit test source file begins with the license banner, as `test/unit/interval.cpp` does:
+A source file added to `test/unit`, `test/doc`, or `test/failure` becomes a test at the next build, which collects
+the `.cpp` files of these directories again. A unit test source file begins with the license banner, as
+`test/unit/interval.cpp` does:
 
 @include unit/interval.cpp

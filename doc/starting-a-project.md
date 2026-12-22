@@ -168,15 +168,16 @@ doc/testing.md               the build and run of the tests, under Developer Doc
 doc/tutorial.md              the first use of the library, under Getting Started
 include/mylib/mylib.hpp      the library header, with a model concept, class, and function
 include/mylib/version.hpp    mylib::version and mylib::codename
-test/CMakeLists.txt          one unit per source of test/unit/ and test/doc/, linked to mylib_tests
+test/CMakeLists.txt          one test per source of test/unit/, test/doc/, and test/failure/, linked to mylib_tests
 test/unit/                   the units of the header
 test/doc/                    the examples of the main page and of the reference entries
+test/failure/                the programs that must not compile, with the diagnostics they expect
 test/integration/            the consumers of the integration tests, and the source they compile
 ```
 
 The **COPACABANA** functions that `CMakeLists.txt` calls build the project's [test targets](@ref project-anatomy-targets)
 and [install tree](@ref project-anatomy-install). A header added under `include/mylib/` is installed with the others, and
-a source added under `test/unit/` or `test/doc/` becomes a test unit at the next build.
+a source added under `test/unit/`, `test/doc/`, or `test/failure/` becomes a test at the next build.
 
 The version appears twice: `0.1.0` in `copa_project_version` in `CMakeLists.txt`, and its major and minor numbers in
 `mylib::version`. A release updates both.
