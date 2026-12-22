@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Create a repository that copacabana can build, test, document and package.
@@ -179,8 +178,9 @@ def prune_jobs(workflow: str, gone: set[str]) -> str:
 
 
 def pin_copacabana(text: str, ref: str) -> str:
-    """Both pins of copacabana on one commit: every `uses:` of a shared workflow, and the GIT_TAG of its fetch."""
+    """Every pin of copacabana set to one commit."""
     text = re.sub(r"(jfalcou/copacabana/\S+)@main\b", rf"\1@{ref}", text)
+    text = re.sub(r"(repo: https://github\.com/jfalcou/copacabana\n\s*rev: )main\b", rf"\g<1>{ref}", text)
     return re.sub(r"(CPMAddPackage\(\s*NAME COPACABANA\s[^)]*GIT_TAG\s+)main\)", rf"\g<1>{ref})", text)
 
 
@@ -508,6 +508,8 @@ def main(argv: list[str] | None = None) -> int:
         print("[copacabana] -   doc/card.svg written, and no rsvg-convert, resvg, or inkscape to make doc/card.png:")
         print("[copacabana] -     npx @resvg/resvg-js-cli doc/card.svg doc/card.png")
         print("[copacabana] -     then add HTML_EXTRA_FILES += card.png to doc/Doxyfile")
+        subprocess.run([sys.executable, str(TEMPLATE.parent / "banner.py"), "--fix", "doc/card.svg"], cwd=directory,
+                       capture_output=True)
 
     if args.sonar:
         print("[copacabana] -   before the first analysis, on https://sonarcloud.io:")

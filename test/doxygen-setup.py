@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """What base.doxyfile and base.html are supposed to have produced, checked against a site it generates.
 
 Read the output rather than the configuration: a setting can be right and still not reach the page, and what ships is
@@ -101,8 +105,10 @@ def inspect(out):
 
     # The panel doxygen puts on the right of every page, which this fleet does not want.
     examples = (out / "examples.html").read_text(encoding="utf-8") if (out / "examples.html").is_file() else ""
+    fragments = re.findall(r'<div class="fragment">(.*?)</div><!-- fragment -->', examples, flags=re.S)
     expect("@godbolt with a tag shows the tagged program without the banner above it",
-           "tagged example" in examples and "Copyright" not in examples, examples[-300:])
+           "tagged example" in examples and fragments and not any("SPDX" in code for code in fragments),
+           fragments)
 
     expect("no page outline panel", "PageOutline" not in index and 'id="page-nav"' not in index)
 

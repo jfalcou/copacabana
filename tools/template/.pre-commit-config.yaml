@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SAMPLE - @brief@
-##  Copyright : SAMPLE Project Contributors
+##  SPDX-FileCopyrightText: SAMPLE Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 exclude: |
@@ -30,3 +29,11 @@ repos:
   hooks:
   - id: cmake-format
   - id: cmake-lint
+- repo: https://codeberg.org/fsfe/reuse-tool
+  rev: v6.3.0
+  hooks:
+  - id: reuse
+- repo: https://github.com/jfalcou/copacabana
+  rev: main
+  hooks:
+  - id: banner

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """Run tools/new-project.py and check the files it writes.
 
 The default scaffold is configured and built. The pruning is checked on one scaffold per case:
@@ -31,20 +35,22 @@ def scaffold(root, where, *options, remote="https://github.com/someone/mylib"):
 
 
 def pins(project):
-    """Every commit a project names copacabana at, in its workflows and in its fetch."""
+    """Every commit at which a project pins copacabana."""
     found = set()
     for path in pathlib.Path(project).rglob("*"):
-        if path.is_file() and path.suffix in (".yml", ".cmake"):
+        if path.is_file() and path.suffix in (".yml", ".yaml", ".cmake"):
             text = path.read_text(encoding="utf-8")
             found |= set(re.findall(r"jfalcou/copacabana/\S+@(\S+)", text))
             found |= set(re.findall(r"NAME COPACABANA\s[^)]*GIT_TAG\s+(\S+)\)", text))
+            found |= set(re.findall(r"repo: https://github\.com/jfalcou/copacabana\n\s*rev: (\S+)", text))
     return found
 
 
 def without_banner(project):
     """The files of a project that take a comment and have no license banner."""
     exempt = (".md", ".json", ".nojekyll", ".png", "card.svg")
-    files = (path for path in pathlib.Path(project).rglob("*") if path.is_file() and not path.name.endswith(exempt))
+    files = (path for path in pathlib.Path(project).rglob("*")
+             if path.is_file() and not path.name.endswith(exempt) and path.parent.name != "LICENSES")
     return sorted(str(path.relative_to(project)) for path in files
                   if path.name != "CPM.cmake" and "SPDX-License-Identifier" not in path.read_text(encoding="utf-8"))
 
@@ -91,6 +97,11 @@ def main(root: str = ".") -> int:
         expect("the scaffolder writes a whole project", out.returncode == 0, out.stderr[-300:])
         missing = without_banner(full)
         expect("every file that takes a comment has the license banner", not missing, missing)
+        written = [str(path.relative_to(full)) for path in pathlib.Path(full).rglob("*") if path.is_file()]
+        out = run(sys.executable, str(root / "tools/banner.py"), *written, cwd=full)
+        expect("each banner is the one of the REUSE.toml of the project, whose holder is the project",
+               out.returncode == 0 and 'SPDX-FileCopyrightText = "MYLIB Project Contributors"'
+               in pathlib.Path(full, "REUSE.toml").read_text(encoding="utf-8"), out.stdout[-600:])
         readme = pathlib.Path(full, "README.md").read_text(encoding="utf-8")
         expect("a GitHub project's README links its site and shows the ci.yml badge",
                "(https://someone.github.io/mylib)" in readme
@@ -206,7 +217,7 @@ def main(root: str = ".") -> int:
         documentation = pathlib.Path(narrow, ".github/workflows/documentation.yml").read_text(encoding="utf-8")
         expect("its documentation builds no coverage", "coverage: false" in documentation)
 
-        expect("both pins of copacabana name one commit, the one asked for", pins(narrow) == {PIN}, pins(narrow))
+        expect("every pin of copacabana names one commit, the one asked for", pins(narrow) == {PIN}, pins(narrow))
         version = re.search(r"^# Version ([0-9][0-9.]*)", (root / "doc/changelog.md").read_text(encoding="utf-8"), re.M)
         dependencies = pathlib.Path(narrow, "cmake/dependencies.cmake").read_text(encoding="utf-8")
         declared = rf"NAME COPACABANA\s[^)]*VERSION {re.escape(version.group(1))}\s+GIT_TAG {PIN}\)"
