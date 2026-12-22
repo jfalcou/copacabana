@@ -4,7 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
-//! [clamp]
+//! [snippet]
 #include <sample/sample.hpp>
 
 #include <iostream>
@@ -17,4 +17,4 @@ int main()
   std::cout << sample::clamp(5, digits) << "\n";
   std::cout << sample::clamp(42, digits) << "\n";
 }
-//! [clamp]
+//! [snippet]

@@ -4,7 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
-//! [ordered]
+//! [snippet]
 #include <sample/sample.hpp>
 
 #include <iostream>
@@ -21,4 +21,4 @@ int main()
   std::cout << "std::string: " << sample::ordered<std::string> << "\n";
   std::cout << "opaque:      " << sample::ordered<opaque> << "\n";
 }
-//! [ordered]
+//! [snippet]

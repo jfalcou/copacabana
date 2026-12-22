@@ -4,7 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
-//! [interval]
+//! [snippet]
 #include <sample/sample.hpp>
 
 #include <iostream>
@@ -17,4 +17,4 @@ int main()
   std::cout << unit.contains(0.5) << "\n";
   std::cout << unit.contains(1.5) << "\n";
 }
-//! [interval]
+//! [snippet]

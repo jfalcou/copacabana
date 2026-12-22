@@ -73,4 +73,4 @@ cmake --build build --target sample-standalone
 
 The program prints the library version when it runs:
 
-@godbolt{doc/version.cpp,version}
+@godbolt{doc/version.cpp,snippet}

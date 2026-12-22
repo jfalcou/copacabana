@@ -30,7 +30,7 @@ namespace sample
   //! @endcode
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/ordered.cpp,ordered}
+  //! @godbolt{doc/ordered.cpp,snippet}
   template<typename T>
   concept ordered = std::totally_ordered<T>;
 
@@ -49,7 +49,7 @@ namespace sample
   //! @endcode
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/interval.cpp,interval}
+  //! @godbolt{doc/interval.cpp,snippet}
   template<ordered T> struct interval
   {
     //! The lower bound
@@ -84,7 +84,7 @@ namespace sample
   //! contains no value, the result is `i.lower` if `x < i.lower`, and `i.upper` otherwise.
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/clamp.cpp,clamp}
+  //! @godbolt{doc/clamp.cpp,snippet}
   //!
   //! @see sample::interval
   template<ordered T> constexpr T clamp(T x, interval<T> const& i) noexcept

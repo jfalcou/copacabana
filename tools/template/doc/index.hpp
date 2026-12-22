@@ -20,7 +20,7 @@
 //!
 //! sample::version is a `std::string_view`, which can be written to an output stream:
 //!
-//! @godbolt{doc/version.cpp,version}
+//! @godbolt{doc/version.cpp,snippet}
 //!
 //! # Installation
 //!
