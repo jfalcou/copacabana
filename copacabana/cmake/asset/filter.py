@@ -10,9 +10,7 @@ import sys
 
 def process_text(text, prefix, namespaces=("_",)):
   """
-  Identifies types starting with one of the namespaces, _:: by default (and any leading namespaces)
-  and replaces them with '{prefix}_implementation_defined', correctly
-  handling C++ template bracket balancing (< >).
+  Replace each name of a hidden namespace, _ by default, and its template arguments by {prefix}_implementation_defined.
 
   Test Cases:
   # Basic replacement

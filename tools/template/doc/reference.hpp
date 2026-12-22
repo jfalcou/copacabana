@@ -22,8 +22,6 @@
 //! - `sample_<name>` and `<name>`, for an entity of the namespace `sample`.
 //! - `sample_<namespace>_<name>` and `<namespace>::<name>`, for an entity of a nested namespace.
 //!
-//! A group URL comes from the group id, and stays the same when the entity signature changes.
-//!
 //! The `sample::clamp` group is defined in `doc/reference.hpp` by three lines:
 //!
 //! - `//! @defgroup %sample_clamp clamp`

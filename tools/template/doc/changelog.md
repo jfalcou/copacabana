@@ -27,4 +27,4 @@ Changelog {#changelog}
 
 ## Features
 
-  * Create the project with **COPACABANA**
+  * Add sample::clamp, sample::interval, and sample::ordered
