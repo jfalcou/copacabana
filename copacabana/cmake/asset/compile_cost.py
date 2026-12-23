@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Turn clang's -fproc-stat-report output into a Markdown report.

@@ -44,6 +44,60 @@ declares a target that installs its hooks in a local clone.
 - On a pull request below the top of a stack, the job skips its steps unless the pull request has the `ci:full` label.
   Its check passes under the name a ruleset requires.
 
+## License banners {#precommit-workflow-banners}
+
+A project created by `tools/new-project.py` runs two hooks that check the license of its files:
+
+- The [REUSE tool](https://reuse.software)'s `reuse` hook fails on a file without a copyright notice or a license, or
+  with a license whose text is missing from `LICENSES/`.
+- copacabana's `banner` hook fails on a file whose first lines differ from the banner that its closest `REUSE.toml`
+  gives.
+
+```yaml
+- repo: https://codeberg.org/fsfe/reuse-tool
+  rev: v6.3.0
+  hooks:
+  - id: reuse
+- repo: https://github.com/jfalcou/copacabana
+  rev: <sha>
+  hooks:
+  - id: banner
+```
+
+The `rev` of the copacabana hook is the commit that the project names in its `uses:` lines and its `GIT_TAG`.
+
+In the `REUSE.toml` at the project root, the table whose path is `**` gives every file its holder and its license,
+and `banner` builds the banner from these two values:
+
+```toml
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "MYLIB Project Contributors"
+SPDX-License-Identifier = "BSL-1.0"
+```
+
+A C++ file then begins with these lines:
+
+```cpp
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: MYLIB Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+```
+
+A CMake, YAML, or Python file begins with the same two tags between two lines of `##` and `=` up to the 120th column,
+after its shebang when it has one.
+
+A table whose `precedence` is `override` gives a vendored file its own holder and license, and `banner` leaves such a
+file unchanged. A new project's `REUSE.toml` has one for `cmake/CPM.cmake`.
+
+`tools/banner.py --fix <file>...` writes the banner in place of an older one, or above the first line of a file without
+one.
+
 ## Notes
 
 - In a new project, the calling job is named `Meta Checks`, so the check's context is `Meta Checks / Pre-commit`.

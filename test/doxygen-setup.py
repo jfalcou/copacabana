@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """What base.doxyfile and base.html are supposed to have produced, checked against a site it generates.
 
 Read the output rather than the configuration: a setting can be right and still not reach the page, and what ships is
@@ -44,6 +48,9 @@ def inspect(out):
 
     expect("the logo links to the main page", 'id="projectlogo"><a href="index.html"><img' in index)
     expect("the pages load MathJax 4", "/mathjax@4/" in index)
+    expect("the pages load and start the light and dark switch",
+           'src="doxygen-awesome-darkmode-toggle.js"' in index and "DoxygenAwesomeDarkModeToggle.init()" in index
+           and (out / "doxygen-awesome-darkmode-toggle.js").is_file())
 
     sheets = [pathlib.Path(h).name for h in re.findall(r'<link[^>]*href="([^"]+\.css)"', index)]
     awesome = [s for s in sheets if s.startswith("doxygen-awesome")]
@@ -91,7 +98,18 @@ def inspect(out):
         expect(f"doxygen is tinted the hue color.css asks for ({wanted})",
                seen is not None and abs(seen - wanted) <= 2, f"{seen}")
 
+    custom = (out / "custom.css").read_text(encoding="utf-8") if (out / "custom.css").is_file() else ""
+    expect("custom.css colors terminal output in both modes",
+           all(f".ansi-{c}" in custom for c in ("bold", "green", "red", "yellow"))
+           and re.search(r"html\.dark-mode\s*\{[^}]*--ansi-green", custom) is not None)
+
     # The panel doxygen puts on the right of every page, which this fleet does not want.
+    examples = (out / "examples.html").read_text(encoding="utf-8") if (out / "examples.html").is_file() else ""
+    fragments = re.findall(r'<div class="fragment">(.*?)</div><!-- fragment -->', examples, flags=re.S)
+    expect("@godbolt with a tag shows the tagged program without the banner above it",
+           "tagged example" in examples and fragments and not any("SPDX" in code for code in fragments),
+           fragments)
+
     expect("no page outline panel", "PageOutline" not in index and 'id="page-nav"' not in index)
 
 
@@ -140,10 +158,21 @@ def main(root: str = ".") -> int:
         (copy / "doc").mkdir()
         shutil.copy(root / "doc/logo.svg", copy / "doc")
         cmakelists = copy / "test/example/CMakeLists.txt"
-        lighter = cmakelists.read_text(encoding="utf-8").replace("COLOR_LIGHTNESS 45", "COLOR_LIGHTNESS 30")
+        lighter = cmakelists.read_text(encoding="utf-8").replace("COLOR_LIGHTNESS 45)",
+                                                              "COLOR_LIGHTNESS 30\n  HIDDEN_NAMESPACES internal)")
         cmakelists.write_text(lighter, encoding="utf-8")
         head = copy / "test/example/doc/head.html"
         head.write_text('<meta name="copa-head" content="first">\n', encoding="utf-8")
+        (copy / "test/example/include/example").mkdir(parents=True)
+        (copy / "test/example/include/example/symbols.hpp").write_text(
+            "#pragma once\n/// The public namespace.\nnamespace example\n{\n  /// A public type.\n"
+            "  struct copa_shown {};\n}\n/// The implementation namespace.\nnamespace example::internal\n{\n"
+            "  /// An implementation type.\n  struct copa_hidden {};\n}\n/// A namespace left visible.\n"
+            "namespace example::_\n{\n  /// A type left visible.\n  struct copa_visible {};\n}\n"
+            "namespace example\n{\n  /// A public function.\n  void copa_use(internal::copa_hidden);\n}\n",
+            encoding="utf-8")
+        with (copy / "test/example/doc/Doxyfile").open("a", encoding="utf-8") as doxyfile:
+            doxyfile.write("INPUT                 += ../include\nEXCLUDE_SYMBOLS        = $(DOXYGEN_EXCLUDED)\n")
         build = pathlib.Path(tmp, "copy-build")
         run("cmake", "-S", copy / "test/example", "-B", build, "-G", "Ninja", f"-DCPM_COPACABANA_SOURCE={root}",
             "-DEXAMPLE_BUILD_TEST=OFF", "-DEXAMPLE_BUILD_DOCUMENTATION=ON")
@@ -153,6 +182,12 @@ def main(root: str = ".") -> int:
         index = (build / "doxygen-output/index.html").read_text(encoding="utf-8")
         expect("a change of head.html reaches the pages at the next build", 'content="second"' in index,
                out.stderr[-300:])
+        pages = " ".join(p.read_text(encoding="utf-8") for p in (build / "doxygen-output").glob("*.html"))
+        expect("a public type of include/ reaches the pages", "copa_shown" in pages)
+        expect("EXCLUDE_SYMBOLS hides the namespace HIDDEN_NAMESPACES names", "copa_hidden" not in pages)
+        expect("a signature shows a type of that namespace as implementation defined",
+               "copa_use</b> (example_implementation_defined)" in pages)
+        expect("HIDDEN_NAMESPACES replaces _", "copa_visible" in pages)
 
         css = (build / "doxygen-output/color.css").read_text(encoding="utf-8")
         hue, saturation, lightness = (int(v) for v in re.search(

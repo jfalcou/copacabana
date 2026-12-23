@@ -8,21 +8,39 @@ runs in that directory, so the relative paths in the `Doxyfile` resolve against 
 
 ## Example
 
-[`tools/new-project.py`](@ref starting-a-project) writes six settings and the `@INCLUDE` of the shared settings. `INPUT`
-gives the sources, `INCLUDE_PATH` the directories that `#include` searches, and `EXAMPLE_PATH` those that `@include` and
-`@godbolt` search. A project with a logo adds `PROJECT_LOGO = logo.svg`, with the file beside the `Doxyfile`.
-
-The script writes these settings, shown without the comments:
+Without its comments, the `Doxyfile` that [`tools/new-project.py`](@ref starting-a-project) writes has these settings
+before and after the `@INCLUDE` of the shared settings:
 
 ```
-PROJECT_BRIEF          = "What the library does, in one line"
+PROJECT_BRIEF          = ""
+PROJECT_LOGO           = logo.svg
+PROJECT_ICON           = logo.svg
+LAYOUT_FILE            = layout.xml
 INPUT                  = ../include .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test .
-SEPARATE_MEMBER_PAGES  = YES
+FILE_PATTERNS          = *.h *.hpp *.md
+EXCLUDE_SYMBOLS        = $(DOXYGEN_EXCLUDED)
+SEPARATE_MEMBER_PAGES  = NO
+SHOW_HEADERFILE        = NO
 TOC_INCLUDE_HEADINGS   = 5
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
+GENERATE_LATEX         = NO
+HTML_EXTRA_FILES      += mylib.bib
+SHOW_GROUPED_MEMB_INC  = NO
+SORT_GROUP_NAMES       = NO
 ```
+
+`PROJECT_BRIEF` is the last release name, empty until the first release. `PROJECT_LOGO` is the site logo and
+`PROJECT_ICON` the browser tab icon. Both name `logo.svg`, a placeholder the script writes beside the `Doxyfile`.
+`LAYOUT_FILE` names the file that defines the site navigation and the page layout.
+
+`INPUT` gives the sources, `INCLUDE_PATH` the directories that `#include` searches, and `EXAMPLE_PATH` those that
+`@include` and `@godbolt` search. `EXCLUDE_SYMBOLS` hides the implementation namespaces that `copa_setup_doxygen`
+finds in the headers.
+
+Three settings come after the `@INCLUDE`: `HTML_EXTRA_FILES` adds the bibliography's BibTeX file to a shared list,
+and `SHOW_GROUPED_MEMB_INC` and `SORT_GROUP_NAMES` replace shared values.
 
 ## Order of settings
 
@@ -69,6 +87,10 @@ stylesheet.
 The `<PROJECT>_DOXYGEN_INVOKED` guard is defined while Doxygen runs, and code can test it to hide an implementation
 from the pages.
 
+`copa_setup_doxygen` also sets `DOXYGEN_EXCLUDED`, the value of `EXCLUDE_SYMBOLS` in the `Doxyfile`. When a header
+under `include/` declares a namespace whose name is in the `HIDDEN_NAMESPACES` of `copa_setup_doxygen`, the variable
+lists that namespace and its members.
+
 ## Theme
 
 The theme is doxygen-awesome, in its sidebar-only variant:
@@ -87,6 +109,19 @@ The theme is doxygen-awesome, in its sidebar-only variant:
 The four sidebar settings are set even where they equal the Doxygen default, so a project that turns the index off
 before the `@INCLUDE` still gets the theme value. A wrong value breaks the header without an error.
 
+### Terminal output {#doxyfile-terminal-output}
+
+`custom.css` colors a program's terminal output in both modes with the `span` classes `ansi-bold`, `ansi-green`,
+`ansi-red`, and `ansi-yellow`. The colored output is written between `@htmlonly` and `@endhtmlonly` on the page:
+
+```html
+@htmlonly
+<pre class="fragment">TEST: 'Check that expectation can be met'
+<span class="ansi-green">TEST: 'Check that expectation can be met' - [PASSED]</span>
+<span class="ansi-red">  [X] [expect.cpp:15] : ** FAILURE ** : Expression: 1 == 2 evaluates to false.</span></pre>
+@endhtmlonly
+```
+
 ## Page content
 
 A page shows only the documented interface:
@@ -103,8 +138,9 @@ A page shows only the documented interface:
 With `MACRO_EXPANSION` and `EXPAND_ONLY_PREDEF` at `YES`, Doxygen expands only the macros in `PREDEFINED`, and the
 other macros of an interface appear as written.
 
-`INPUT_FILTER` runs `filter.py` on every source. Each name in a `_::` namespace is replaced by the token
-`<project>_implementation_defined`, which `copacabana.js` displays as `/*implementation defined*/`.
+`INPUT_FILTER` runs `filter.py` on every source. Each name in a namespace of `HIDDEN_NAMESPACES` (`_` by default) is
+replaced by the token `<project>_implementation_defined`, which `copacabana.js` displays as
+`/*implementation defined*/`.
 
 `USE_MATHJAX` renders the formulas with MathJax 4, loaded from jsdelivr.
 
@@ -115,6 +151,7 @@ other macros of an interface appear as written.
 | Alias | Expansion |
 |---|---|
 | `@godbolt`, with the path of an example | `@include` of the example |
+| `@godbolt`, with the path of an example and a tag, `@godbolt{doc/clamp.cpp,snippet}` | `@snippet` of the lines between the two `//! [snippet]` lines of the example |
 | `@godbolt_todo`, with the path of an example | `@attention` that gives the path of the example still to be written |
 | `@groupheader`, `@subgroupheader`, with a title | `h2` or `h3` heading of class `groupheader` |
 | `@tab_begin`, `@tab` with a name, `@tab_end` | tabs that `doxygen-awesome-tabs.js` animates, one per `@tab` between `@tab_begin` and `@tab_end` |

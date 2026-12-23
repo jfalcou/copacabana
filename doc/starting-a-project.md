@@ -28,7 +28,8 @@ The script requires the project directory and the repository URL. Every other op
 
 ```bash
 tools/new-project.py <directory> --remote <url> [--name <id>] [--brief <text>] [--presets <list>]
-                     [--standalone | --no-standalone] [--sonar | --no-sonar] [--copacabana-ref <sha>]
+                     [--standalone | --no-standalone] [--sonar | --no-sonar] [--benchmarks | --no-benchmarks]
+                     [--doi <doi>] [--copacabana-ref <sha>]
 tools/new-project.py [<directory>] --config <file> [<option>...]
 ```
 
@@ -41,6 +42,8 @@ tools/new-project.py [<directory>] --config <file> [<option>...]
 | `--presets <list>` | `native` | comma-separated groups and presets |
 | `--standalone`, `--no-standalone` | `--standalone` | the single-header target and the workflow that publishes it, or neither |
 | `--sonar`, `--no-sonar` | `--no-sonar` | `sonar.yml` and `sonar-project.properties` for SonarQube Cloud (GitHub only), or neither |
+| `--benchmarks`, `--no-benchmarks` | `--no-benchmarks` | the folder `benchmarks/` and its option `<NAME>_BUILD_BENCHMARKS`, or neither |
+| `--doi <doi>` | none | the README's DOI badge and `CITATION.cff` |
 | `--copacabana-ref <sha>` | head of `main` | full SHA of the **COPACABANA** commit written to `GIT_TAG` and to the `uses:` lines |
 | `--config <file>` | none | JSON file of options |
 
@@ -55,7 +58,10 @@ or `.git`, because the integration tests append `.git` themselves.
 
 The host of the URL selects the CI files the script writes:
 
-- `github.com`: the GitHub Actions workflows and the rest of `.github/`
+- `github.com`:
+  - the GitHub Actions workflows and the rest of `.github/`
+  - in the README, the `ci.yml` badge and the link to the repository's GitHub Pages site,
+    `https://<owner>.github.io/<repository>`
 - a host whose name contains `gitlab`: a `.gitlab-ci.yml` that builds and runs the tests of the `gcc` and `clang`
   presets the project keeps, one job each, and no `.gitlab-ci.yml` when it keeps neither
 - any other host: no CI files, which the last line of output states
@@ -139,22 +145,47 @@ tools/new-project.py ~/dev/mylib --config mylib.json
 Besides the CI files, the issue templates, and the hook settings, a project named `mylib` contains:
 
 ```
+README.md                    the repository's front page
+CITATION.cff                 the citation of the project, with --doi
 CMakeLists.txt               options, install, pages, and standalone header, with the COPACABANA functions
 CMakePresets.json            the selected presets
+CONTRIBUTING.md              the contribution guide, on GitHub
+benchmarks/                  the runtime and compile-time benchmarks, with --benchmarks
 cmake/compiler.cmake         the target mylib_tests: C++20, -Werror and the warnings, include/ and test/
 cmake/dependencies.cmake     the package pins, COPACABANA first
 doc/Doxyfile                 the project's Doxygen settings
-doc/index.hpp                the site's main page
-include/mylib/mylib.hpp      the library header, which defines mylib::version
-test/CMakeLists.txt          one unit per source of test/unit/, linked to mylib_tests
-test/unit/version.cpp        the first unit
+doc/background.md            the explanations behind the design, under Rationale
+doc/bibliography.md          the references the pages cite, under Rationale
+doc/card.png                 the image of a link to the site, on GitHub
+doc/changelog.md             the changes of each release, under Informations
+doc/contributing.md          the contribution guide, under Developer Documentation, on GitHub
+doc/developer.hpp            the groups for a contributor, under Reference API
+doc/glossary.md              the terms of the library, under Informations
+doc/head.html                the tags of that link, on GitHub
+doc/index.hpp                the site's main page, with the sections of the README
+doc/layout.xml               the navigation of the site, and the layout of its pages
+doc/license.md               the license, under Informations
+doc/logo.svg                 a placeholder logo, shown by the site and the README
+doc/mylib.bib                the BibTeX file of the bibliography
+doc/reference.hpp            the groups of the user-level API, under Reference API
+doc/setup.md                 the installation page, under Getting Started
+doc/testing.md               the build and run of the tests, under Developer Documentation
+doc/tutorial.md              the first use of the library, under Getting Started
+include/mylib/mylib.hpp      the library header, with a model concept, class, and function
+include/mylib/version.hpp    mylib::version and mylib::codename
+test/CMakeLists.txt          one test per source of test/unit/, test/doc/, and test/failure/, linked to mylib_tests
+test/unit/                   the units of the header
+test/doc/                    the examples of the main page and of the reference entries
+test/failure/                the programs that must not compile, with the diagnostics they expect
 test/integration/            the consumers of the integration tests, and the source they compile
 ```
 
-A header added under `include/mylib/` is installed with the others, and a source added under `test/unit/` becomes a
-unit at the next build. The version `0.1.0` appears twice, in `copa_project_version` in `CMakeLists.txt` and in
-`mylib::version`, and a release updates both. The **COPACABANA** functions that `CMakeLists.txt` calls build the
-targets and the install tree described in [anatomy of a project](@ref project-anatomy).
+The **COPACABANA** functions that `CMakeLists.txt` calls build the project's [test targets](@ref project-anatomy-targets)
+and [install tree](@ref project-anatomy-install). A header added under `include/mylib/` is installed with the others, and
+a source added under `test/unit/`, `test/doc/`, or `test/failure/` becomes a test at the next build.
+
+The version appears twice: `0.1.0` in `copa_project_version` in `CMakeLists.txt`, and its major and minor numbers in
+`mylib::version`. A release updates both.
 
 ## Continuous integration of a GitHub project
 
@@ -276,8 +307,10 @@ Renaming a job or a row changes these names, and a ruleset that still requires a
 
 ### Card
 
-For a link to the site to unfurl into a preview, write `head.html` beside the `Doxyfile` and draw the
-[card](@ref cards-and-unfurling).
+A project on GitHub has the `head.html` and the [card](@ref cards-and-unfurling) that a link to its site unfurls
+into. The scaffolder draws the card with the project's logo and name, and converts it to `doc/card.png` with
+`rsvg-convert`, `resvg`, or `inkscape`. Without any of them, it writes `doc/card.svg` and prints the commands that
+convert it and copy it to the site.
 
 ### New pins
 

@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Drops the traces left by an earlier build, and the objects that go with them. Run via 'cmake -DTIME_TRACE_SCAN=<dir>

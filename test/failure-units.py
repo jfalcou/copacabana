@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """What copa_glob_failure_unit answers, checked by breaking the source it watches.
 
 A check that only asks "did the build fail" goes green on a typo, a missing header or a renamed

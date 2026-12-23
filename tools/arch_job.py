@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Jobs of a platform matrix, one per architecture, each building and testing its variants at once.

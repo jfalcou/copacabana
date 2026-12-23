@@ -10,7 +10,7 @@ the test units, and a target that installs the git hooks.
 
 ```cmake
 copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
-                    [TAGFILES <name>=<url>...]
+                    [TAGFILES <name>=<url>...] [HIDDEN_NAMESPACES <name>...]
                     [GODBOLT_LIBRARIES <lib>...] [GODBOLT_COMPILER <id>] [GODBOLT_OPTIONS <flags>]
                     [COLOR_HUE <n>] [COLOR_SATURATION <n>] [COLOR_LIGHTNESS <n>] [COLOR_GAMMA <n>]
                     [QUIET]
@@ -25,6 +25,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 | `DESTINATION` | `<build>/docs` | directory for the generated pages |
 | `TARGET` | `<project>-doxygen` | target name |
 | `TAGFILES` | none | other Doxygen sites to link to, each given as `<name>=<url>` |
+| `HIDDEN_NAMESPACES` | `_` | names of the implementation namespaces, hidden from the site and shown as implementation defined in a signature |
 | `GODBOLT_LIBRARIES` | none | libraries loaded by Compiler Explorer, at `trunk` unless a version follows an `@` |
 | `GODBOLT_COMPILER` | `clang1600` | Compiler Explorer identifier of the compiler |
 | `GODBOLT_OPTIONS` | `-O3 -std=c++20 -DNDEBUG` | options passed to that compiler |
@@ -71,6 +72,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
   from the fence or from `@code`, or from the file name in `@snippet` and `@include`.
 - A library without a `trunk` on Compiler Explorer needs a version, such as `nanobench@4311`.
 - If the `Doxyfile` sets `PROJECT_LOGO`, every page's logo links to the main page.
+- If the `Doxyfile` sets `PROJECT_ICON`, Doxygen copies the file into the site, and every page names it as its icon.
 - The site follows the color scheme of the system. In dark mode, its colors keep `COLOR_HUE` and `COLOR_SATURATION`,
   at the lightnesses 45, 65, and 80 percent, whatever `COLOR_LIGHTNESS`.
 - If a repository was given to [`copa_project_version`](@ref copa_project_version), every page links to it from a GitHub

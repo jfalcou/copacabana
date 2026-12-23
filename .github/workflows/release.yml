@@ -1,8 +1,7 @@
-##==================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
-##==================================================================================================
+##======================================================================================================================
 ## A published release runs the pins workflow of minato, which moves to the new tag every library
 ## whose pins are frozen on an earlier tag of copacabana.
 name: Release

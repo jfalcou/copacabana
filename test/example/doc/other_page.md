@@ -12,6 +12,10 @@ int main()
 }
 ```
 
+@section tagged Sample code from a tagged file
+
+@godbolt{tagged.cpp,program}
+
 @section error Sample code with compilation error
 
 @code{cpp}

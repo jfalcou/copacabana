@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """What a package manager ships, checked by consuming it the way its users are told to.
 
 The install tree is covered by install-layout.py, which drives copa_setup_install here. What spack

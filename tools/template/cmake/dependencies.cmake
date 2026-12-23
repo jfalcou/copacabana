@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  SAMPLE - @brief@
-##  Copyright : SAMPLE Project Contributors
+##  SPDX-FileCopyrightText: SAMPLE Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 
@@ -37,3 +36,13 @@ CPMAddPackage(
   GITHUB_REPOSITORY jfalcou/copacabana
   VERSION @copacabana_version@
   GIT_TAG main)
+##@if benchmarks@
+
+CPMDeclarePackage(
+  TTS
+  NAME TTS
+  GITHUB_REPOSITORY jfalcou/tts
+  GIT_TAG d02a15cbbbc64fcfab00d600854bc08a93c1b587
+  SYSTEM YES
+  OPTIONS "TTS_BUILD_TEST OFF" "TTS_BUILD_DOCUMENTATION OFF" "TTS_QUIET ON" "TTS_BENCHMARKS ON")
+##@endif@

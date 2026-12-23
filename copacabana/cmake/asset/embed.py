@@ -1,11 +1,8 @@
 #!/bin/env python3
-
-#==============================================================================
-# Copacabana - Common CMake Package Tools
-# Copyright : Copacabana Project Contributors
-# SPDX-License-Identifier: BSL-1.0
-#==============================================================================
-
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """
 This script pre-processes files to aggregate every matching includes to
 create a single file by removing extra includes guard, C comments and other noises.

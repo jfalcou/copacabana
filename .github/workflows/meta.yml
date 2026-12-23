@@ -1,8 +1,7 @@
-##==================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
-##==================================================================================================
+##======================================================================================================================
 ## The checks of the repository on itself, in one job per environment. A row of an environment says
 ## what a check is called and what it runs, and test/meta.py runs every row of its job.
 name: Meta Checks
@@ -40,6 +39,7 @@ jobs:
               - { name: "Docs / CMake Functions"               , run: "python3 test/documentation.py ." }
               - { name: "Docs / Shared Setup"                  , run: "python3 test/doxygen-setup.py ." }
               - { name: "Docs / Tag Files"                     , run: "python3 test/doxygen-tags.py ." }
+              - { name: "Scaffold / License Banner"            , run: "python3 test/license-banner.py ." }
               - { name: "Scaffold / Project"                   , run: "python3 test/scaffolder.py ." }
               - { name: "Workflows / Architecture Jobs"        , run: "python3 test/arch-job.py ." }
           - name: "Checks / CMake"

@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 
@@ -110,6 +109,10 @@ macro(copa_doxygen_defaults)
     set(OPT_DESTINATION "${PROJECT_BINARY_DIR}/docs")
   endif()
 
+  if(NOT DEFINED OPT_HIDDEN_NAMESPACES)
+    set(OPT_HIDDEN_NAMESPACES _)
+  endif()
+
   if(NOT DEFINED OPT_GODBOLT_COMPILER)
     set(OPT_GODBOLT_COMPILER "clang1600")
   endif()
@@ -154,6 +157,40 @@ function(copa_doxygen_measures_url)
 endfunction()
 
 ##======================================================================================================================
+function(copa_doxygen_excluded)
+  foreach(NAME IN LISTS OPT_HIDDEN_NAMESPACES)
+    if(NOT NAME MATCHES "^[A-Za-z_][A-Za-z0-9_]*$")
+      message(FATAL_ERROR "[${PROJECT_NAME}] - HIDDEN_NAMESPACES wants namespace names, got '${NAME}'")
+    endif()
+  endforeach()
+  string(JOIN "|" HIDDEN ${OPT_HIDDEN_NAMESPACES})
+  string(JOIN "," DOXYGEN_HIDDEN ${OPT_HIDDEN_NAMESPACES})
+  set(DOXYGEN_HIDDEN "${DOXYGEN_HIDDEN}" PARENT_SCOPE)
+
+  set(PATTERN "namespace[ \t]+(([A-Za-z_][A-Za-z0-9_]*::)*(${HIDDEN}))([ \t{]|$)")
+  file(GLOB_RECURSE HEADERS "${PROJECT_SOURCE_DIR}/include/*.hpp" "${PROJECT_SOURCE_DIR}/include/*.h")
+
+  set(NAMESPACES "")
+  foreach(HEADER IN LISTS HEADERS)
+    file(STRINGS "${HEADER}" LINES REGEX "${PATTERN}")
+    foreach(LINE IN LISTS LINES)
+      if(LINE MATCHES "${PATTERN}")
+        list(APPEND NAMESPACES "${CMAKE_MATCH_1}")
+      endif()
+    endforeach()
+  endforeach()
+  list(REMOVE_DUPLICATES NAMESPACES)
+  list(SORT NAMESPACES)
+
+  set(SYMBOLS "")
+  foreach(NAMESPACE IN LISTS NAMESPACES)
+    list(APPEND SYMBOLS "${NAMESPACE}" "${NAMESPACE}::*")
+  endforeach()
+  string(JOIN " " DOXYGEN_EXCLUDED ${SYMBOLS})
+  set(DOXYGEN_EXCLUDED "${DOXYGEN_EXCLUDED}" PARENT_SCOPE)
+endfunction()
+
+##======================================================================================================================
 ## Add Doxygen building target
 ##======================================================================================================================
 function(copa_setup_doxygen)
@@ -168,7 +205,7 @@ function(copa_setup_doxygen)
       COLOR_SATURATION
       COLOR_LIGHTNESS
       COLOR_GAMMA)
-  set(multiValueArgs GODBOLT_LIBRARIES TAGFILES)
+  set(multiValueArgs GODBOLT_LIBRARIES TAGFILES HIDDEN_NAMESPACES)
   cmake_parse_arguments(OPT "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN})
 
   copa_check_arguments()
@@ -245,6 +282,7 @@ const GODBOLT_OPTIONS   = \"${OPT_GODBOLT_OPTIONS}\"\n")
     ## Where the series of measurements is read from, when the project keeps one: the raw view of the ct-measures
     ## branch, which needs no token on a public repository. Left empty, the reader hides its curve.
     copa_doxygen_measures_url()
+    copa_doxygen_excluded()
 
     configure_file("${COPACABANA_SOURCE_DIR}/copacabana/cmake/asset/compile-cost.html.in"
                    "${DOXYGEN_GENERATED}/compile-cost.html" @ONLY)
@@ -264,7 +302,8 @@ const GODBOLT_OPTIONS   = \"${OPT_GODBOLT_OPTIONS}\"\n")
         "DOXYGEN_PROJECT_LOWER=${PROJECT_LOWER}" "DOXYGEN_PROJECT_UPPER=${PROJECT_UPPER}"
         "DOXYGEN_COLOR_HUE=${OPT_COLOR_HUE}" "DOXYGEN_COLOR_SAT=${DOXYGEN_COLOR_SAT}"
         "DOXYGEN_COLOR_GAMMA=${OPT_COLOR_GAMMA}" "DOXYGEN_STRIP=${PROJECT_SOURCE_DIR}"
-        "DOXYGEN_GENERATED=${DOXYGEN_GENERATED}" "DOXYGEN_TAGS=${DOXYGEN_TAGS}" ${DOXYGEN_EXECUTABLE} ${DOXYGEN_CONFIG}
+        "DOXYGEN_GENERATED=${DOXYGEN_GENERATED}" "DOXYGEN_TAGS=${DOXYGEN_TAGS}" "DOXYGEN_EXCLUDED=${DOXYGEN_EXCLUDED}"
+        "DOXYGEN_HIDDEN=${DOXYGEN_HIDDEN}" ${DOXYGEN_EXECUTABLE} ${DOXYGEN_CONFIG}
       WORKING_DIRECTORY ${OPT_SOURCE}
       COMMENT "[${PROJECT_NAME}] - Generating API documentation with Doxygen"
       VERBATIM)

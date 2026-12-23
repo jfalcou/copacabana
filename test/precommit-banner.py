@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """Whether the pre-commit banner reaches a runner, checked on a scaffolded project rather than on this repository.
 
 Nothing here configures a tree that is both a git checkout and free of hooks, which is what makes the banner appear,

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """The pages of the copa_* functions against the code: their parameters compared, and their examples run.
 
 A page shows an example by @snippet from test/doc. mylib is the complete project, and each other directory has the

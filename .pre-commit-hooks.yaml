@@ -1,0 +1,12 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## The hooks copacabana publishes to the projects that list it in their .pre-commit-config.yaml.
+##======================================================================================================================
+- id: banner
+  name: license banner
+  description: Each file begins with the license banner of its closest REUSE.toml
+  entry: tools/banner.py
+  language: script
+  types: [text]

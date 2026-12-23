@@ -9,7 +9,7 @@ In a project named `mylib`, the same layout has these names:
 - the aggregate `mylib-test` and the target `unit.exe` both build the unit `unit.version.exe`
 - the headers go to `include/mylib/`, the license to `share/doc/mylib/`, and the package to `share/mylib/`
 
-## Test targets
+## Test targets {#project-anatomy-targets}
 
 [`copa_glob_unit`](@ref copa_glob_unit) builds one executable per source, named after its path with the separators
 replaced by dots, and adds a target for each directory on that path. The aggregate `example-test` builds the units
@@ -54,7 +54,7 @@ with a `TARGET` puts its units under that target instead of `example-test`.
 [`copa_glob_failure_unit`](@ref copa_glob_failure_unit) adds sources that must not compile, each with its expected
 diagnostic written in the source. No aggregate includes them.
 
-## Install tree
+## Install tree {#project-anatomy-install}
 
 [`copa_setup_install`](@ref copa_setup_install) installs this tree without any install rule in the
 project:

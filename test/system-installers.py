@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """What cpack puts in a system package, checked on the ones the example produces.
 
 The job this replaces printed dpkg-deb and rpm output and passed on whatever they said, so a package

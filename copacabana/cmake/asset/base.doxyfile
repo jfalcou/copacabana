@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## What every project in the fleet had settled on, in one place. A Doxyfile picks it up with
@@ -52,7 +51,7 @@ GENERATE_TAGFILE       = $(DOXYGEN_OUPUT)/$(DOXYGEN_PROJECT_LOWER).tag
 ## Downloaded by copa_setup_doxygen from what TAGFILES names, empty when it names nothing.
 TAGFILES               = $(DOXYGEN_TAGS)
 PREDEFINED             = $(DOXYGEN_PROJECT_UPPER)_DOXYGEN_INVOKED
-INPUT_FILTER           = "python3 \"$(DOXYGEN_ASSETS)/filter.py\" --prefix $(DOXYGEN_PROJECT_LOWER)"
+INPUT_FILTER           = "python3 \"$(DOXYGEN_ASSETS)/filter.py\" --prefix $(DOXYGEN_PROJECT_LOWER) --namespaces=$(DOXYGEN_HIDDEN)"
 STRIP_FROM_PATH        = "$(DOXYGEN_STRIP)/src" "$(DOXYGEN_STRIP)/include"
 STRIP_FROM_INC_PATH    = "$(DOXYGEN_STRIP)/include"
 RECURSIVE              = YES
@@ -87,6 +86,8 @@ GENERATE_TODOLIST      = NO
 ## typos - Inputterator for InputIterator, and a missing closing parenthesis on the last one - so those links were dead
 ## everywhere they were used.
 ALIASES                = "godbolt{1}=@include \1"
+## With a tag, the part of the file between its two //! [tag] lines, so that a license banner above it is left out of the page.
+ALIASES               += "godbolt{2}=@snippet \1 \2"
 ALIASES               += "groupheader{1}=<h2 class=\"groupheader\"> \1 </h2>"
 ALIASES               += "subgroupheader{1}=<h3 class=\"groupheader\"> \1 </h3>"
 ALIASES               += "nullable=[NullablePointer](https://en.cppreference.com/w/cpp/named_req/NullablePointer)"
@@ -117,6 +118,7 @@ HTML_EXTRA_FILES      += "$(DOXYGEN_ASSETS)/copacabana.js"
 HTML_EXTRA_FILES      += "$(AWESOME_ASSETS)/doxygen-awesome-fragment-copy-button.js"
 HTML_EXTRA_FILES      += "$(AWESOME_ASSETS)/doxygen-awesome-paragraph-link.js"
 HTML_EXTRA_FILES      += "$(AWESOME_ASSETS)/doxygen-awesome-tabs.js"
+HTML_EXTRA_FILES      += "$(AWESOME_ASSETS)/doxygen-awesome-darkmode-toggle.js"
 HTML_EXTRA_FILES      += "$(HIGHLIGHT_ASSETS)/highlight.min.js" "$(HIGHLIGHT_ASSETS)/languages/cmake.min.js"
 HTML_EXTRA_FILES      += "$(DOXYGEN_GENERATED)/godbolt-config.js"
 

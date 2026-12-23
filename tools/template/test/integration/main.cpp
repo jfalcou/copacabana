@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  SAMPLE - @brief@
-  Copyright : SAMPLE Project Contributors
+  SPDX-FileCopyrightText: SAMPLE Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -19,8 +18,5 @@
 
 int main()
 {
-  std::cout << "sample ";
-  std::cout << sample::version << "\n";
-
-  return sample::version.empty() ? 1 : 0;
+  std::cout << "sample " << sample::version.major << '.' << sample::version.minor << "\n";
 }

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """Install the packages a dependencies file declares, then find them from a consumer.
 
 The package is a local git repository whose configure stops without the option its declaration passes, so the

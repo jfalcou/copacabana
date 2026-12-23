@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """What copa_setup_install and copa_setup_precommit_hooks do in a project nested in another one.
 
 The outer project adds the inner one as CPM adds a dependency, a git checkout of its own added as a subdirectory, and

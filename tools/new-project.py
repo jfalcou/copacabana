@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Create a repository that copacabana can build, test, document and package.
@@ -34,10 +33,15 @@ TEMPLATE = Path(__file__).resolve().parent / "template"
 ## Copied byte for byte: vendored upstream code has no business carrying our names.
 VERBATIM = {"cmake/CPM.cmake"}
 
-## Written only when the flag is on: the publisher of the standalone branch has nothing to publish otherwise, and the
-## analysis fails on a repository without a SonarQube Cloud project.
+## Written only when the flag is on, since each file fails or does nothing without it:
+## - the publisher of the standalone branch has nothing to publish.
+## - the analysis fails on a repository without a SonarQube Cloud project.
+## - the benchmarks depend on TTS, which a project without them never fetches.
+## - the citation file names the project's DOI.
 FLAG_ONLY = { "standalone": [r"^\.github/workflows/package-standalone\.yml$"]
             , "sonar":      [r"^\.github/workflows/sonar\.yml$", r"^sonar-project\.properties$"]
+            , "benchmarks": [r"^benchmarks/"]
+            , "doi":        [r"^CITATION\.cff$"]
             }
 
 ## What the analysis needs on SonarQube Cloud, which no file of the project can set.
@@ -62,7 +66,7 @@ REMOTE_PRESETS = { "sanitizers.yml": {"gcc-sanitize", "clang-sanitize"}
                  }
 
 ## Only meaningful where the repository will actually live: GitHub Actions on GitHub, nothing on a plain git remote.
-FORGE_ONLY = { "github": ["\\.github/"]
+FORGE_ONLY = { "github": ["\\.github/", "^doc/head\\.html$", "^CONTRIBUTING\\.md$", "^doc/contributing\\.md$"]
              , "gitlab": ["\\.gitlab-ci\\.yml$"]
              }
 
@@ -179,8 +183,10 @@ def prune_jobs(workflow: str, gone: set[str]) -> str:
 
 
 def pin_copacabana(text: str, ref: str) -> str:
-    """Both pins of copacabana on one commit: every `uses:` of a shared workflow, and the GIT_TAG of its fetch."""
+    """Replace `main` by `ref` in each copacabana reference: the workflow `uses:`, the pre-commit `rev`, and the
+    CPM `GIT_TAG`."""
     text = re.sub(r"(jfalcou/copacabana/\S+)@main\b", rf"\1@{ref}", text)
+    text = re.sub(r"(repo: https://github\.com/jfalcou/copacabana\n\s*rev: )main\b", rf"\g<1>{ref}", text)
     return re.sub(r"(CPMAddPackage\(\s*NAME COPACABANA\s[^)]*GIT_TAG\s+)main\)", rf"\g<1>{ref})", text)
 
 
@@ -366,6 +372,30 @@ def forge_of(remote: str) -> str:
     return "github" if "github.com" in host else "gitlab" if "gitlab" in host else "none"
 
 
+def site_of(remote: str) -> str:
+    """A repository's GitHub Pages URL, to which its documentation workflow publishes."""
+    owner, _, repository = urlparse(remote).path.strip("/").partition("/")
+    return f"https://{owner}.github.io/{repository}"
+
+
+def draw_card(directory: Path, name: str) -> bool:
+    """Draw the site's social card in its page colors, and return whether the PNG was written."""
+    doc = directory / "doc"
+    colors = (directory / "CMakeLists.txt").read_text(encoding="utf-8")
+    options = []
+    for key in ("hue", "saturation", "lightness"):
+        found = re.search(rf"COLOR_{key.upper()}\s+(\d+)", colors)
+        options += [f"--{key}", found.group(1)] if found else []
+    subprocess.run([sys.executable, str(TEMPLATE.parent / "make-card.py"), str(doc / "logo.svg"), name, *options,
+                    "--output", str(doc / "card.svg")], check=True, capture_output=True)
+    if not (doc / "card.png").exists():
+        return False
+    (doc / "card.svg").unlink()
+    with (doc / "Doxyfile").open("a", encoding="utf-8") as doxyfile:
+        doxyfile.write("HTML_EXTRA_FILES      += card.png\n")
+    return True
+
+
 def settings(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("directory", nargs="?", help="Directory to create; its name is the project name by default")
@@ -380,6 +410,12 @@ def settings(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--sonar", action="store_true", default=None,
                         help="Analyze the project on SonarQube Cloud, for a repository on GitHub")
     parser.add_argument("--no-sonar", dest="sonar", action="store_false", help="Leave the analysis out, the default")
+    parser.add_argument("--benchmarks", action="store_true", default=None,
+                        help="Add the runtime and compile-time benchmarks under benchmarks/")
+    parser.add_argument("--no-benchmarks", dest="benchmarks", action="store_false",
+                        help="Leave the benchmarks out, the default")
+    parser.add_argument("--doi", help="DOI of the project, as 10.5281/zenodo.123, shown as a badge of the README and "
+                                          "written to CITATION.cff")
     parser.add_argument("--copacabana-ref",
                         help="Commit of copacabana both pins name, the head of its main by default")
 
@@ -459,12 +495,18 @@ def main(argv: list[str] | None = None) -> int:
     fields = { "project":    name
              , "PROJECT":    name.upper()
              , "remote":     remote
+             , "site":       site_of(remote) if forge == "github" else ""
+             , "repository": urlparse(remote).path.strip("/")
+             , "doi":        args.doi or ""
+             , "doi_badge":  (args.doi or "").replace("-", "--").replace("_", "__").replace("/", "%2F")
              , "brief":      args.brief or "A C++20 library"
              , "copacabana": ref
              , "copacabana_version": copacabana_version()
              }
 
-    if create(directory, fields, {"standalone": standalone, "sonar": bool(args.sonar)}, presets, forge):
+    flags = {"standalone": standalone, "sonar": bool(args.sonar), "github": forge == "github", "doi": bool(args.doi)
+            , "benchmarks": bool(args.benchmarks)}
+    if create(directory, fields, flags, presets, forge):
         return 1
 
     print(f"[copacabana] - {name} written to {directory}")
@@ -473,6 +515,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if forge == "none":
         print(f"[copacabana] -   no continuous integration written: {remote} is neither GitHub nor GitLab")
+
+    if forge == "github" and not draw_card(directory, fields["PROJECT"]):
+        print("[copacabana] -   doc/card.svg written, and no rsvg-convert, resvg, or inkscape to make doc/card.png:")
+        print("[copacabana] -     npx @resvg/resvg-js-cli doc/card.svg doc/card.png")
+        print("[copacabana] -     then add HTML_EXTRA_FILES += card.png to doc/Doxyfile")
+        subprocess.run([sys.executable, str(TEMPLATE.parent / "banner.py"), "--fix", "doc/card.svg"], cwd=directory,
+                       capture_output=True)
 
     if args.sonar:
         print("[copacabana] -   before the first analysis, on https://sonarcloud.io:")

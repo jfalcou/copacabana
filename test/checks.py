@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """One shape for what the meta checks print, how they run a command, and how they read their command line.
 
 A check that says nothing when it passes leaves a reader with a green square and no idea what was looked at, which is

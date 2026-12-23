@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Copacabana - Common CMake Package Tools
-##  Copyright : Copacabana Project Contributors
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 PROJECT_BRIEF          = "The Hottest Spot North of CMake"
@@ -12,4 +11,5 @@ EXAMPLE_PATH           = ../test/doc
 EXTENSION_MAPPING      = txt=md cmake=md no_extension=md
 GENERATE_LATEX         = NO
 @INCLUDE               = $(DOXYGEN_ASSETS)/base.doxyfile
+HTML_EXTRA_FILES      += card.png
 PROJECT_NUMBER         = main

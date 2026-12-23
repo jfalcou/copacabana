@@ -1,0 +1,17 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: SAMPLE Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "SAMPLE"
+abstract: "@brief@"
+authors:
+  - name: "SAMPLE Project Contributors"
+doi: "@doi@"
+repository-code: "@remote@"
+##@if github@
+url: "@site@"
+##@endif@
+license: BSL-1.0

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 """What the matrix workflow makes of a matrix file, checked by running the reader the workflow carries.
 
 The script is read out of the workflow rather than copied here, so the two cannot drift. Every output is a string
