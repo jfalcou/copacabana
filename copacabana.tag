@@ -80,6 +80,7 @@
     <title>Doxyfile</title>
     <filename>doxyfile.html</filename>
     <docanchor file="doxyfile.html" title="/__w/copacabana/copacabana/doc/doxyfile.md">md__2____w_2copacabana_2copacabana_2doc_2doxyfile</docanchor>
+    <docanchor file="doxyfile.html" title="Terminal output">doxyfile-terminal-output</docanchor>
   </compound>
   <compound kind="page">
     <name>image-action</name>
@@ -115,6 +116,7 @@
     <title>Pre-commit workflow</title>
     <filename>precommit-workflow.html</filename>
     <docanchor file="precommit-workflow.html" title="/__w/copacabana/copacabana/doc/precommit-workflow.md">md__2____w_2copacabana_2copacabana_2doc_2precommit-workflow</docanchor>
+    <docanchor file="precommit-workflow.html" title="License banners">precommit-workflow-banners</docanchor>
   </compound>
   <compound kind="page">
     <name>presets</name>
@@ -127,6 +129,8 @@
     <title>Anatomy of a project</title>
     <filename>project-anatomy.html</filename>
     <docanchor file="project-anatomy.html" title="/__w/copacabana/copacabana/doc/project-anatomy.md">md__2____w_2copacabana_2copacabana_2doc_2project-anatomy</docanchor>
+    <docanchor file="project-anatomy.html" title="Test targets">project-anatomy-targets</docanchor>
+    <docanchor file="project-anatomy.html" title="Install tree">project-anatomy-install</docanchor>
     <docanchor file="project-anatomy.html" title="Dependencies and options">project-anatomy-options</docanchor>
     <docanchor file="project-anatomy.html" title="Dependencies from the environment">project-anatomy-dependencies</docanchor>
   </compound>

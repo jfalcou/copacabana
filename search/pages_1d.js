@@ -13,5 +13,5 @@ var searchData=
   ['version_207_20garota_20de_20ipanema_10',['Version 7 - Garota de Ipanema',['../changelog.html#autotoc_md36',1,'']]],
   ['version_208_20ho_20ba_20la_20lá_11',['Version 8 - Ho-Ba-La-Lá',['../changelog.html#autotoc_md31',1,'']]],
   ['version_209_200_200_20insensatez_12',['Version 9.0.0 - Insensatez',['../changelog.html#autotoc_md24',1,'']]],
-  ['version_20of_20copacabana_208_20than_20currently_20included_200_13',['&lt;span class=&quot;tt&quot;&gt;Requires a newer version of COPACABANA (8) than currently included (0)&lt;/span&gt;',['../troubleshooting.html#autotoc_md183',1,'']]]
+  ['version_20of_20copacabana_208_20than_20currently_20included_200_13',['&lt;span class=&quot;tt&quot;&gt;Requires a newer version of COPACABANA (8) than currently included (0)&lt;/span&gt;',['../troubleshooting.html#autotoc_md181',1,'']]]
 ];

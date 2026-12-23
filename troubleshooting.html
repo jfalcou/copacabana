@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,6 +10,23 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<meta name="description" content="CMake functions and GitHub workflows for C++ libraries" />
+<link rel="canonical" href="https://jfalcou.github.io/copacabana/" />
+<meta property="og:title" content="COPACABANA - Common CMake Package Tools" />
+<meta property="og:description" content="COPACABANA is a set of CMake functions and GitHub workflows for C++ libraries." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/copacabana/" />
+<meta property="og:image" content="https://jfalcou.github.io/copacabana/card.png" />
+<meta property="og:site_name" content="COPACABANA Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="COPACABANA - Common CMake Package Tools" />
+<meta name="twitter:description" content="COPACABANA is a set of CMake functions and GitHub workflows for C++ libraries." />
+<meta name="twitter:image" content="https://jfalcou.github.io/copacabana/card.png" />
 <title>copacabana: Troubleshooting</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -15,12 +36,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -49,6 +72,10 @@ window.MathJax = {
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/copacabana" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -128,7 +155,7 @@ $(function(){initNavTree('troubleshooting.html','',''); });
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2troubleshooting"></a></p>
 <p>A failure in a <b>COPACABANA</b> project is often reported by a step other than the one that failed.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md181"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md179"></a>
 Hooks that never run on a commit</h1>
 <p>The hook <span class="tt">.git/hooks/pre-commit</span> is local to each clone. <a class="el" href="documentation-and-tooling.html#copa_setup_precommit_hooks" title="copa_setup_precommit_hooks"><span class="tt">copa_setup_precommit_hooks</span></a> does not install it. In a clone outside CI, the function prints a banner at configure time when <a href="https://pre-commit.com/">pre-commit</a> or the hook is missing, and the rest of the CMake output can hide that banner.</p>
 <p>Install pre-commit, then install the hook once in the clone with <span class="tt">pre-commit install</span>. Once pre-commit is installed, a newly configured build tree also has the target <span class="tt">&lt;project&gt;-setup-hooks</span>, which runs <span class="tt">pre-commit install</span> when built with <span class="tt">cmake --build build --target &lt;project&gt;-setup-hooks</span>. Commits made before the hook was installed are often unformatted, and CI rejects them. Run <span class="tt">pre-commit run --all-files</span> once and commit the result.</p>
@@ -138,48 +165,48 @@ Green pull request that cannot be merged</h1>
 <p>A required check refers to a job that no longer exists. Renaming a job, or calling it through a reusable workflow under another <span class="tt">name:</span>, changes the context that the ruleset requires, and GitHub then waits for the old context while all the checks are green. A new <b>COPACABANA</b> pin can also rename a job inside a reusable workflow, and that job name is the second half of the context.</p>
 <p>The pull request's checks list the old context as <span class="tt">Expected</span>, with no status. In the repository settings, replace it in the <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository">ruleset</a> of <span class="tt">main</span> with the context that the job now reports.</p>
 <p>The ruleset of a <a class="el" href="starting-a-project.html" title="Starting a project">new project</a> requires <span class="tt">Meta Checks / Pre-commit</span> among other contexts. The <a class="el" href="precommit-workflow.html" title="Pre-commit workflow">pre-commit checks</a> report it.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md182"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md180"></a>
 COPACABANA pins on two commits</h1>
 <p>A project has two <b>COPACABANA</b> pins: the <span class="tt">uses:</span> lines in the workflows, and the <span class="tt">GIT_TAG</span> of <span class="tt">CPMAddPackage(NAME COPACABANA ...)</span> in <span class="tt">cmake/dependencies.cmake</span>. Dependabot updates neither: a new project's settings ignore <span class="tt">jfalcou/*</span> in <span class="tt">uses:</span> lines, and no Dependabot ecosystem reads <span class="tt">CPMAddPackage</span>. When the pins differ, the workflows of one version call the CMake functions of another.</p>
 <p>Move both pins to the same commit in one pull request.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md183"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md181"></a>
 <span class="tt">Requires a newer version of COPACABANA (8) than currently included (0)</span></h1>
 <p>CPM gives the version 0 to a package fetched by a SHA without a <span class="tt">VERSION</span>, and keeps the first declaration of a name. A dependency that declares <b>COPACABANA</b> by a tag, such as <span class="tt">GIT_TAG v8</span>, then asks for a newer version than the one of the project. Declare the last release beside the SHA in <span class="tt">cmake/dependencies.cmake</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana VERSION 10.1.0 GIT_TAG &lt;sha&gt;)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md184"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md182"></a>
 <span class="tt">pip: not found</span>, <span class="tt">python3: No module named pip</span></h1>
 <p>The compiler images have no pip. Install a Python tool with <span class="tt">actions/setup-python</span> in a job without a container, as <a class="el" href="precommit-workflow.html" title="Pre-commit workflow"><span class="tt">precommit.yml</span></a> does, or use a tool the image already has.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md185"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md183"></a>
 Integration run testing a dependency's suite</h1>
 <p><span class="tt">FetchContent_MakeAvailable(dep)</span> adds every target of the dependency, with its tests, and takes no options. Set the dependency's test option in the cache before the call, as in <span class="tt">set(DEP_BUILD_TEST OFF CACHE BOOL "" FORCE)</span> for an option that defaults to <span class="tt">ON</span>, or fetch the dependency with <span class="tt">CPMAddPackage</span> and its <span class="tt">OPTIONS</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md186"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md184"></a>
 Doxygen job reporting that the run did not happen</h1>
 <p>Doxygen parsed fewer files than the <span class="tt">min-parsed-files</span> input of the <a class="el" href="documentation-workflow.html" title="Documentation workflow">documentation workflow</a> requires, ten by default. Fix <span class="tt">INPUT</span> in the <span class="tt">Doxyfile</span> when it no longer points to the sources. If the project has fewer files, set <span class="tt">min-parsed-files</span> to the number of files it has. The check exists because a Doxygen run that reads nothing reports zero warnings.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md187"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md185"></a>
 <span class="tt">gcovr</span> unable to infer a working directory</h1>
 <p><span class="tt">gcov</span> and the compiler that wrote the notes differ in major version: <span class="tt">gcov-14</span> reads nothing written by g++ 15, and under clang, <span class="tt">llvm-cov</span> has to match the compiler in the same way. <a class="el" href="sanitizers-and-coverage.html#copa_setup_coverage" title="copa_setup_coverage"><span class="tt">copa_setup_coverage</span></a> checks the pair against the configured compiler and gives the package to install in its error. After a successful configure, this error means that another compiler wrote the notes.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md188"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md186"></a>
 Coverage job failing on <span class="tt">No line was measured.</span></h1>
 <p>The <a class="el" href="sanitizers-and-coverage.html#copa_setup_coverage" title="copa_setup_coverage"><span class="tt">copa_setup_coverage</span></a> report counted no line under its <span class="tt">FILTER</span>, <span class="tt">include/&lt;prefix&gt;/</span> by default. Either the project's headers are in another directory, or no unit that the report runs includes them. Set <span class="tt">FILTER</span> to the header directory, or include the headers from a unit.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md189"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md187"></a>
 Compile cost without a delta</h1>
 <p>The summary starts with <span class="tt">No reference from main was found, so this run has no delta.</span> There is no <a class="el" href="compile-cost-workflow.html" title="Compile cost workflow">reference</a> artifact for <span class="tt">main</span>: the first merge has not happened yet, or the artifact has expired. The next push to <span class="tt">main</span> records it.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md190"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md188"></a>
 Standalone job failing at <span class="tt">git checkout standalone</span></h1>
 <p>The branch does not exist. <a class="el" href="standalone-workflow.html" title="Standalone workflow"><span class="tt">package-standalone.yml</span></a> commits to it but does not create it. Push an empty <span class="tt">standalone</span> branch once, as in the <a class="el" href="starting-a-project.html" title="Starting a project">first steps</a> of a project.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md191"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md189"></a>
 Scaffolded <span class="tt">ci.yml</span> that never starts</h1>
 <p>A <span class="tt">needs:</span> lists a job that the file does not declare, and GitHub rejects the file before any job runs, with a run of zero jobs and no log. <span class="tt">tools/new-project.py</span> removes these names itself. When removing a job by hand, remove its name from every <span class="tt">needs:</span> list too.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md192"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md190"></a>
 No GitHub corner on the pages</h1>
 <p><a class="el" href="packaging-and-install.html#copa_project_version" title="copa_project_version"><span class="tt">copa_project_version</span></a> received no <span class="tt">REPOSITORY</span>. Without it, the repository's owner is unknown and the pages have no GitHub corner.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md193"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md191"></a>
 Doxygen commands ignored without an error</h1>
 <p>Doxygen reports an unknown command as a warning, never as an error, and renders the page without it: <span class="tt">@agmtogroup</span> instead of <span class="tt">@addtogroup</span> leaves the headers without a group. These warnings appear in the warning count that <span class="tt">documentation.yml</span> reports on each pull request. The count covers every line of the log, including the configuration warnings, which have no file name.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md194"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md192"></a>
 Half a comment missing from the page</h1>
 <p>An unclosed backtick or code block swallows the rest of its comment, and a group declared inside itself swallows its content. Neither fails the build: they only shorten the page, and the warning count above includes them.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md195"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md193"></a>
 Godbolt button pointing to the wrong code</h1>
 <p><span class="tt">@godbolt</span> includes an example, which must exist. <span class="tt">@godbolt_todo</span> takes the same path to an example not yet written and renders only its name. The libraries, the compiler, and the options that the button sends to Compiler Explorer come from the <span class="tt">GODBOLT_LIBRARIES</span>, <span class="tt">GODBOLT_COMPILER</span>, and <span class="tt">GODBOLT_OPTIONS</span> arguments of the <a class="el" href="documentation-and-tooling.html#copa_setup_doxygen" title="copa_setup_doxygen"><span class="tt">copa_setup_doxygen</span></a> call. A <span class="tt">Doxyfile</span> copied from another project without the shared settings keeps that project's libraries and <span class="tt">PREDEFINED</span> guard. A custom HTML header copied from that project also keeps them.</p>
 <p>A value copied with a typo produces no warning: <span class="tt">-DNEDBUG</span> in <span class="tt">GODBOLT_OPTIONS</span> defines the macro <span class="tt">NEDBUG</span> and leaves <span class="tt">NDEBUG</span> undefined.</p>
@@ -191,6 +218,10 @@ Dependency missing at the first configure of a clone</h1>
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

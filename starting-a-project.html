@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,6 +10,23 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<meta name="description" content="CMake functions and GitHub workflows for C++ libraries" />
+<link rel="canonical" href="https://jfalcou.github.io/copacabana/" />
+<meta property="og:title" content="COPACABANA - Common CMake Package Tools" />
+<meta property="og:description" content="COPACABANA is a set of CMake functions and GitHub workflows for C++ libraries." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/copacabana/" />
+<meta property="og:image" content="https://jfalcou.github.io/copacabana/card.png" />
+<meta property="og:site_name" content="COPACABANA Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="COPACABANA - Common CMake Package Tools" />
+<meta name="twitter:description" content="COPACABANA is a set of CMake functions and GitHub workflows for C++ libraries." />
+<meta name="twitter:image" content="https://jfalcou.github.io/copacabana/card.png" />
 <title>copacabana: Starting a project</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -15,12 +36,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -49,6 +72,10 @@ window.MathJax = {
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/copacabana" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -129,7 +156,7 @@ $(function(){initNavTree('starting-a-project.html','',''); });
 <div class="textblock"><p><a class="anchor" id="md__2____w_2copacabana_2copacabana_2doc_2starting-a-project"></a></p>
 <p><span class="tt">tools/new-project.py</span> generates a project from <span class="tt">tools/template</span> (a working header-only library named <span class="tt">sample</span>) and replaces <span class="tt">sample</span> with the project name in every file and path. The project calls the <b>COPACABANA</b> functions from its CMake files and the <b>COPACABANA</b> reusable workflows from its CI.</p>
 <p>The <span class="tt">Scaffold / Project</span> row of the <b>COPACABANA</b> <span class="tt">Checks / image</span> check generates, configures, and builds a project from the template on every pull request.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md163"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md161"></a>
 Prerequisites</h1>
 <ul>
 <li>Python 3.10 or later, to run the script</li>
@@ -141,11 +168,12 @@ Prerequisites</h1>
 <p>Run the script from the root of the clone:</p>
 <div data-language="bash"></div><div class="fragment"><div class="line">git clone https://github.com/jfalcou/copacabana.git</div>
 <div class="line">cd copacabana</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md164"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md162"></a>
 Command</h1>
 <p>The script requires the project directory and the repository URL. Every other option has a default:</p>
 <div data-language="bash"></div><div class="fragment"><div class="line">tools/new-project.py &lt;directory&gt; --remote &lt;url&gt; [--name &lt;id&gt;] [--brief &lt;text&gt;] [--presets &lt;list&gt;]</div>
-<div class="line">                     [--standalone | --no-standalone] [--sonar | --no-sonar] [--copacabana-ref &lt;sha&gt;]</div>
+<div class="line">                     [--standalone | --no-standalone] [--sonar | --no-sonar] [--benchmarks | --no-benchmarks]</div>
+<div class="line">                     [--doi &lt;doi&gt;] [--copacabana-ref &lt;sha&gt;]</div>
 <div class="line">tools/new-project.py [&lt;directory&gt;] --config &lt;file&gt; [&lt;option&gt;...]</div>
 </div><!-- fragment --><table class="markdownTable">
 <tr class="markdownTableHead">
@@ -165,26 +193,34 @@ Command</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--sonar</span>, <span class="tt">--no-sonar</span>  </td><td class="markdownTableBodyNone"><span class="tt">--no-sonar</span>  </td><td class="markdownTableBodyNone"><span class="tt">sonar.yml</span> and <span class="tt">sonar-project.properties</span> for SonarQube Cloud (GitHub only), or neither  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--benchmarks</span>, <span class="tt">--no-benchmarks</span>  </td><td class="markdownTableBodyNone"><span class="tt">--no-benchmarks</span>  </td><td class="markdownTableBodyNone">the folder <span class="tt">benchmarks/</span> and its option <span class="tt">&lt;NAME&gt;_BUILD_BENCHMARKS</span>, or neither  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--doi &lt;doi&gt;</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">the README's DOI badge and <span class="tt">CITATION.cff</span>  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--copacabana-ref &lt;sha&gt;</span>  </td><td class="markdownTableBodyNone">head of <span class="tt">main</span>  </td><td class="markdownTableBodyNone">full SHA of the <b>COPACABANA</b> commit written to <span class="tt">GIT_TAG</span> and to the <span class="tt">uses:</span> lines  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--config &lt;file&gt;</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">JSON file of options  </td></tr>
 </table>
 <p>If the directory exists and is not empty, the script stops without writing anything.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md165"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md163"></a>
 Remote</h2>
 <p>The URL goes into the project's site, workflows, and README, so the script does not guess it.</p>
 <p>Use an <span class="tt">https</span> URL, which the integration tests clone on a runner without an SSH key. The script drops a trailing <span class="tt">/</span> or <span class="tt">.git</span>, because the integration tests append <span class="tt">.git</span> themselves.</p>
 <p>The host of the URL selects the CI files the script writes:</p>
 <ul>
-<li><span class="tt">github.com</span>: the GitHub Actions workflows and the rest of <span class="tt">.github/</span></li>
+<li><span class="tt">github.com</span>:<ul>
+<li>the GitHub Actions workflows and the rest of <span class="tt">.github/</span></li>
+<li>in the README, the <span class="tt">ci.yml</span> badge and the link to the repository's GitHub Pages site, <span class="tt"><a href="https://">https://</a>&lt;owner&gt;.github.io/&lt;repository&gt;</span></li>
+</ul>
+</li>
 <li>a host whose name contains <span class="tt">gitlab</span>: a <span class="tt">.gitlab-ci.yml</span> that builds and runs the tests of the <span class="tt">gcc</span> and <span class="tt">clang</span> presets the project keeps, one job each, and no <span class="tt">.gitlab-ci.yml</span> when it keeps neither</li>
 <li>any other host: no CI files, which the last line of output states</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md166"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md164"></a>
 Name</h2>
 <p>The project name is the C++ namespace, the CMake target name, and the option prefix. It must be a lowercase letter followed by lowercase letters, digits, or underscores, at most 50 characters in all. Without <span class="tt">--name</span>, the script uses the name of the directory, or of the current directory for <span class="tt">.</span>.</p>
 <p>The 50-character limit keeps a line such as <span class="tt">&lt;id&gt;::&lt;id&gt;</span> within the 120 columns the CMake hooks allow. A shorter name can still produce CMake lines that are too long. The script wraps them when <span class="tt">cmake-format</span> is on the <span class="tt">PATH</span>. Otherwise, the first <span class="tt">pre-commit run</span> wraps them and fails, and the second run passes once the changes are staged.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md167"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md165"></a>
 Presets</h2>
 <p>Each value of <span class="tt">--presets</span> is a group or a single preset from the <a class="el" href="presets.html" title="Presets">presets of a new project</a>. Any other name is an error, and the script writes nothing. A selected preset also selects the presets it inherits from.</p>
 <p>The selection determines the files and jobs the script writes:</p>
@@ -196,14 +232,14 @@ Presets</h2>
 <li>The job that calls <span class="tt">coverage.yml</span>, and the coverage report of the site: only with <span class="tt">gcc-coverage</span>.</li>
 <li><span class="tt">compile-cost.yml</span>: only with <span class="tt">clang-compile-cost</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md168"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md166"></a>
 Pins</h2>
 <p><span class="tt">--copacabana-ref</span> takes the full SHA (40 lowercase hexadecimal digits) of the <b>COPACABANA</b> commit to use. The script writes this SHA, without a tag comment, into every <span class="tt">uses:</span> line of a reusable workflow and into the <span class="tt">GIT_TAG</span> of <span class="tt">CPMAddPackage(NAME COPACABANA ...)</span> in <span class="tt">cmake/dependencies.cmake</span>. Next to the SHA, the script writes the last release of <b>COPACABANA</b>, read from its changelog, as <span class="tt">VERSION</span>.</p>
 <p>Without the option, the script runs <span class="tt">git ls-remote</span> with a 60-second timeout to resolve the head of <span class="tt">main</span>. If that fails, the script prints a warning on stderr and writes the <span class="tt">HEAD</span> of the <b>COPACABANA</b> clone it runs from into both pins. Outside a clone, or without git, it stops with an error. If that <span class="tt">HEAD</span> is not on GitHub, neither CPM nor the workflows can fetch it.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md169"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md167"></a>
 Configuration file</h2>
 <p>A configuration file is a JSON object keyed by option name, <span class="tt">directory</span> included. <span class="tt">presets</span> is an array, and <span class="tt">standalone</span> and <span class="tt">sonar</span> are <span class="tt">true</span> or <span class="tt">false</span>. A relative <span class="tt">directory</span> is resolved against the current directory. Command-line options override the file, and an unknown key is an error.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md170"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md168"></a>
 Examples</h1>
 <p>A project on GitHub, with the native presets and the standalone header:</p>
 <div data-language="bash"></div><div class="fragment"><div class="line">tools/new-project.py ~/dev/mylib --remote https://github.com/owner/mylib --brief &quot;A matrix library&quot;</div>
@@ -214,21 +250,45 @@ Examples</h1>
 </div><!-- fragment --><p>The GitLab project above, from a configuration file <span class="tt">mylib.json</span>:</p>
 <div data-language="json"></div><div class="fragment"><div class="line">{ &quot;name&quot;: &quot;mylib&quot;, &quot;remote&quot;: &quot;https://gitlab.example.org/team/mylib&quot;, &quot;standalone&quot;: false, &quot;presets&quot;: [&quot;cross&quot;] }</div>
 </div><!-- fragment --><div data-language="bash"></div><div class="fragment"><div class="line">tools/new-project.py ~/dev/mylib --config mylib.json</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md171"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md169"></a>
 Files of a new project</h1>
 <p>Besides the CI files, the issue templates, and the hook settings, a project named <span class="tt">mylib</span> contains:</p>
-<div class="fragment"><div class="line">CMakeLists.txt               options, install, pages, and standalone header, with the COPACABANA functions</div>
+<div class="fragment"><div class="line">README.md                    the repository&#39;s front page</div>
+<div class="line">CITATION.cff                 the citation of the project, with --doi</div>
+<div class="line">CMakeLists.txt               options, install, pages, and standalone header, with the COPACABANA functions</div>
 <div class="line">CMakePresets.json            the selected presets</div>
+<div class="line">CONTRIBUTING.md              the contribution guide, on GitHub</div>
+<div class="line">benchmarks/                  the runtime and compile-time benchmarks, with --benchmarks</div>
 <div class="line">cmake/compiler.cmake         the target mylib_tests: C++20, -Werror and the warnings, include/ and test/</div>
 <div class="line">cmake/dependencies.cmake     the package pins, COPACABANA first</div>
 <div class="line">doc/Doxyfile                 the project&#39;s Doxygen settings</div>
-<div class="line">doc/index.hpp                the site&#39;s main page</div>
-<div class="line">include/mylib/mylib.hpp      the library header, which defines mylib::version</div>
-<div class="line">test/CMakeLists.txt          one unit per source of test/unit/, linked to mylib_tests</div>
-<div class="line">test/unit/version.cpp        the first unit</div>
+<div class="line">doc/background.md            the explanations behind the design, under Rationale</div>
+<div class="line">doc/bibliography.md          the references the pages cite, under Rationale</div>
+<div class="line">doc/card.png                 the image of a link to the site, on GitHub</div>
+<div class="line">doc/changelog.md             the changes of each release, under Informations</div>
+<div class="line">doc/contributing.md          the contribution guide, under Developer Documentation, on GitHub</div>
+<div class="line">doc/developer.hpp            the groups for a contributor, under Reference API</div>
+<div class="line">doc/glossary.md              the terms of the library, under Informations</div>
+<div class="line">doc/head.html                the tags of that link, on GitHub</div>
+<div class="line">doc/index.hpp                the site&#39;s main page, with the sections of the README</div>
+<div class="line">doc/layout.xml               the navigation of the site, and the layout of its pages</div>
+<div class="line">doc/license.md               the license, under Informations</div>
+<div class="line">doc/logo.svg                 a placeholder logo, shown by the site and the README</div>
+<div class="line">doc/mylib.bib                the BibTeX file of the bibliography</div>
+<div class="line">doc/reference.hpp            the groups of the user-level API, under Reference API</div>
+<div class="line">doc/setup.md                 the installation page, under Getting Started</div>
+<div class="line">doc/testing.md               the build and run of the tests, under Developer Documentation</div>
+<div class="line">doc/tutorial.md              the first use of the library, under Getting Started</div>
+<div class="line">include/mylib/mylib.hpp      the library header, with a model concept, class, and function</div>
+<div class="line">include/mylib/version.hpp    mylib::version and mylib::codename</div>
+<div class="line">test/CMakeLists.txt          one test per source of test/unit/, test/doc/, and test/failure/, linked to mylib_tests</div>
+<div class="line">test/unit/                   the units of the header</div>
+<div class="line">test/doc/                    the examples of the main page and of the reference entries</div>
+<div class="line">test/failure/                the programs that must not compile, with the diagnostics they expect</div>
 <div class="line">test/integration/            the consumers of the integration tests, and the source they compile</div>
-</div><!-- fragment --><p>A header added under <span class="tt">include/mylib/</span> is installed with the others, and a source added under <span class="tt">test/unit/</span> becomes a unit at the next build. The version <span class="tt">0.1.0</span> appears twice, in <span class="tt">copa_project_version</span> in <span class="tt">CMakeLists.txt</span> and in <span class="tt">mylib::version</span>, and a release updates both. The <b>COPACABANA</b> functions that <span class="tt">CMakeLists.txt</span> calls build the targets and the install tree described in <a class="el" href="project-anatomy.html" title="Anatomy of a project">anatomy of a project</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md172"></a>
+</div><!-- fragment --><p>The <b>COPACABANA</b> functions that <span class="tt">CMakeLists.txt</span> calls build the project's <a class="el" href="project-anatomy.html#project-anatomy-targets" title="Test targets">test targets</a> and <a class="el" href="project-anatomy.html#project-anatomy-install" title="Install tree">install tree</a>. A header added under <span class="tt">include/mylib/</span> is installed with the others, and a source added under <span class="tt">test/unit/</span>, <span class="tt">test/doc/</span>, or <span class="tt">test/failure/</span> becomes a test at the next build.</p>
+<p>The version appears twice: <span class="tt">0.1.0</span> in <span class="tt">copa_project_version</span> in <span class="tt">CMakeLists.txt</span>, and its major and minor numbers in <span class="tt">mylib::version</span>. A release updates both.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md170"></a>
 Continuous integration of a GitHub project</h1>
 <p>For a repository on GitHub, the script writes up to six workflows in <span class="tt">.github/workflows/</span>:</p>
 <table class="markdownTable">
@@ -264,10 +324,10 @@ Continuous integration of a GitHub project</h1>
 <li>Enable the Secretless analysis for GitHub Actions in the organization settings.</li>
 <li>Turn off the Automatic Analysis of the project.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md173"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md171"></a>
 First steps</h1>
 <p>The script does not create a git repository. Make the first commit and push as below, then configure the GitHub repository.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md174"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md172"></a>
 First commit</h2>
 <p><span class="tt">pre-commit install</span> needs a git repository, so run <span class="tt">git init</span> first. The hooks then run on every commit. A commit made without the hooks still goes through <span class="tt">Meta Checks</span> in CI, which fails if a hook would change a file.</p>
 <p>When a hook rewrites a file, for example to wrap a long CMake line without <span class="tt">cmake-format</span>, <span class="tt">pre-commit run</span> fails. Stage the rewritten files again before the commit:</p>
@@ -279,7 +339,7 @@ First commit</h2>
 <div class="line">git add -A</div>
 <div class="line">git commit -m &quot;Initial commit&quot;</div>
 </div><!-- fragment --><p>Once the git repository exists, and until pre-commit and its hook are installed, every configure prints a warning banner. Set the environment variable <span class="tt">CI</span> or pass <span class="tt">-DMYLIB_QUIET=ON</span> to silence it.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md175"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md173"></a>
 First push</h2>
 <p>Create an empty GitHub repository at the <span class="tt">--remote</span> URL, without a README or a license (<a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">Creating a new repository</a>).</p>
 <p>The first push to <span class="tt">main</span> starts <span class="tt">package-standalone.yml</span>, which commits to the <span class="tt">standalone</span> branch and fails if that branch does not exist. Push an empty <span class="tt">standalone</span> branch first, from an orphan checkout.</p>
@@ -291,13 +351,13 @@ First push</h2>
 <div class="line">git push origin standalone</div>
 <div class="line">git checkout main</div>
 <div class="line">git push -u origin main</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md176"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md174"></a>
 Pull requests</h2>
 <p>After the first push, make every change through a pull request. <span class="tt">ci.yml</span> runs on pull requests, nightly, and on a manual dispatch, never on a push to <span class="tt">main</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md177"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md175"></a>
 Pages</h2>
 <p>Once <span class="tt">documentation.yml</span> has run on <span class="tt">main</span> and created the <span class="tt">gh-pages</span> branch, enable GitHub Pages with <span class="tt">gh-pages</span> as its <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">source</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md178"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md176"></a>
 Ruleset</h2>
 <p>Add a <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository">ruleset</a> on <span class="tt">main</span> that requires pull requests and these status checks:</p>
 <ul>
@@ -308,16 +368,20 @@ Ruleset</h2>
 </ul>
 <p>When an earlier check fails, the matrix jobs are skipped, and GitHub counts a skipped <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks">required status check</a> as passed. Require the checks that run before the matrices as well as the matrix rows. <span class="tt">Coverage</span> is not required. <span class="tt">integration.yml</span> runs only on pushes to <span class="tt">main</span>, so its checks, such as <span class="tt">integration / cpm</span>, never appear on a pull request.</p>
 <p>Renaming a job or a row changes these names, and a ruleset that still requires an old name <a class="el" href="troubleshooting.html#troubleshooting-ruleset" title="Green pull request that cannot be merged">blocks the merge</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md179"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md177"></a>
 Card</h2>
-<p>For a link to the site to unfurl into a preview, write <span class="tt">head.html</span> beside the <span class="tt">Doxyfile</span> and draw the <a class="el" href="cards-and-unfurling.html" title="Cards and unfurling">card</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md180"></a>
+<p>A project on GitHub has the <span class="tt">head.html</span> and the <a class="el" href="cards-and-unfurling.html" title="Cards and unfurling">card</a> that a link to its site unfurls into. The scaffolder draws the card with the project's logo and name, and converts it to <span class="tt">doc/card.png</span> with <span class="tt">rsvg-convert</span>, <span class="tt">resvg</span>, or <span class="tt">inkscape</span>. Without any of them, it writes <span class="tt">doc/card.svg</span> and prints the commands that convert it and copy it to the site.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md178"></a>
 New pins</h2>
 <p>To upgrade <b>COPACABANA</b>, move both pins to the new commit in one pull request, so that the project's CI tests that commit before the merge. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
