@@ -78,6 +78,10 @@ def inspect(out):
     scripts = re.findall(r'<script[^>]*src="([^":]+)"', index)
     expect("every script of a page is on the site", scripts and all((out / s).is_file() for s in scripts),
            ", ".join(s for s in scripts if not (out / s).is_file()))
+    for name, holder in (("doxygen-awesome", "jothepro"), ("highlight", "Ivan Sagalaev")):
+        text = out / f"{name}.LICENSE.txt"
+        expect(f"the site has the license text of {name}",
+               text.is_file() and holder in text.read_text(encoding="utf-8"))
     expect("a CMake block comes after its language", any(
         '<div data-language="cmake"></div><div class="fragment">' in p.read_text(encoding="utf-8") for p in pages))
 

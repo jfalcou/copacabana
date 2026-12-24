@@ -44,10 +44,10 @@ macro(copa_doxygen_tagfiles)
 endmacro()
 
 ##======================================================================================================================
-## The two files copa_setup_doxygen generates into the output, from what its caller declared. Reads the OPT_ variables
-## cmake_parse_arguments left in its caller's scope, and answers DOXYGEN_COLOR_SAT the same way.
-##======================================================================================================================
 macro(copa_doxygen_assets)
+  configure_file("${AWESOME_CSS_DIR}/LICENSE" "${DOXYGEN_GENERATED}/doxygen-awesome.LICENSE.txt" COPYONLY)
+  configure_file("${HIGHLIGHT_JS_DIR}/LICENSE" "${DOXYGEN_GENERATED}/highlight.LICENSE.txt" COPYONLY)
+
   ## One triplet, two consumers that had drifted apart: doxygen tints the widgets it generates from HTML_COLORSTYLE_*,
   ## and doxygen-awesome reads its own hsl() variables from a stylesheet. Writing both here is what keeps them the
   ## same colour: written by hand in two places they drift, and the stylesheet wins where the reader looks.

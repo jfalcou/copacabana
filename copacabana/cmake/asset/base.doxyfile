@@ -121,6 +121,7 @@ HTML_EXTRA_FILES      += "$(AWESOME_ASSETS)/doxygen-awesome-tabs.js"
 HTML_EXTRA_FILES      += "$(AWESOME_ASSETS)/doxygen-awesome-darkmode-toggle.js"
 HTML_EXTRA_FILES      += "$(HIGHLIGHT_ASSETS)/highlight.min.js" "$(HIGHLIGHT_ASSETS)/languages/cmake.min.js"
 HTML_EXTRA_FILES      += "$(DOXYGEN_GENERATED)/godbolt-config.js"
+HTML_EXTRA_FILES      += "$(DOXYGEN_GENERATED)/doxygen-awesome.LICENSE.txt" "$(DOXYGEN_GENERATED)/highlight.LICENSE.txt"
 
 ## The compile cost reader, configured by copa_setup_doxygen with the project's name. It reads a CSV a run attaches,
 ## and goes nowhere else.

@@ -169,4 +169,5 @@ The files in `HTML_EXTRA_FILES` are copied beside the pages:
 | `copacabana.js` | rendering of `<project>_implementation_defined` |
 | `doxygen-awesome-fragment-copy-button.js`, `doxygen-awesome-paragraph-link.js`, `doxygen-awesome-tabs.js` | copy button, paragraph links, and tabs of doxygen-awesome |
 | `highlight.min.js`, `cmake.min.js` | highlight.js, with its CMake grammar |
+| `doxygen-awesome.LICENSE.txt`, `highlight.LICENSE.txt` | license texts of doxygen-awesome (MIT) and highlight.js (BSD-3-Clause) |
 | `compile-cost.html` | viewer of the [compile cost](@ref compile-cost) measurements |
