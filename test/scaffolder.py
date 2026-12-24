@@ -249,6 +249,11 @@ def main(root: str = ".") -> int:
         declared = rf"NAME COPACABANA\s[^)]*VERSION {re.escape(version.group(1))}\s+GIT_TAG {PIN}\)"
         expect("the fetch of copacabana declares its last release as its version",
                re.search(declared, dependencies), dependencies[-400:])
+        integration = pathlib.Path(narrow, ".github/workflows/integration.yml").read_text(encoding="utf-8")
+        reader = re.search(r"copa=\$\((.+?)\)\n\s*test -n", integration, re.S)
+        out = run("bash", "-c", reader.group(1) if reader else "false", cwd=narrow)
+        expect("the external-dependencies job reads the copacabana pin from cmake/dependencies.cmake",
+               out.stdout.strip() == PIN, (out.stdout + out.stderr)[-300:])
 
         derived = str(pathlib.Path(tmp, "derived"))
         out = scaffold(root, derived, "--name", "derived", "--presets", "gcc-sanitize,clang-compile-cost")
