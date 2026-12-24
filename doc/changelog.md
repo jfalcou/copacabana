@@ -20,12 +20,12 @@ Change Log {#changelog}
   * Fix bug report template in new projects ([#247](https://github.com/jfalcou/copacabana/pull/247))
   * Declare **COPACABANA** version beside its SHA in new projects ([#248](https://github.com/jfalcou/copacabana/pull/248))
   * Render formulas with MathJax 4 in Doxygen documentation ([#249](https://github.com/jfalcou/copacabana/pull/249))
-  * Publish doxygen-awesome and highlight.js licenses in Doxygen documentation
+  * Publish doxygen-awesome and highlight.js licenses in Doxygen documentation ([#261](https://github.com/jfalcou/copacabana/pull/261))
   * Report CI cycles for top pull requests of stacks only ([#250](https://github.com/jfalcou/copacabana/pull/250))
   * Fix coverage reports after a unit is deleted ([#251](https://github.com/jfalcou/copacabana/pull/251))
   * Fix Doxygen warning checks in new projects ([#252](https://github.com/jfalcou/copacabana/pull/252))
   * Use library colors in the dark mode of Doxygen documentation ([#254](https://github.com/jfalcou/copacabana/pull/254))
-  * Replace the GitHub logo in the corner of Doxygen documentation with text
+  * Replace the GitHub logo in the corner of Doxygen documentation with text ([#260](https://github.com/jfalcou/copacabana/pull/260))
   * Give new projects a README and documentation pages with a common structure ([#255](https://github.com/jfalcou/copacabana/pull/255))
   * Add a theme switch and terminal colors to Doxygen documentation, and the form `@godbolt{file,tag}`, which shows the part of an example between its two tag lines ([#255](https://github.com/jfalcou/copacabana/pull/255))
   * Check the license banner of each file in new projects with the REUSE tool and the `banner` hook ([#255](https://github.com/jfalcou/copacabana/pull/255))
