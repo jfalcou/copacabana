@@ -77,13 +77,6 @@ jobs:
     with:
       file: .github/matrices/linux.yml
 
-  macos-tests:
-    name: MacOS
-    needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@main
-    with:
-      file: .github/matrices/macos.yml
-
   windows-tests:
     name: Windows
     needs: [precommit, standalone-generation, sanitizer-tests]

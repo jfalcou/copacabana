@@ -86,7 +86,7 @@ The selection determines the files and jobs the script writes:
 
 - `CMakePresets.json`: the selected presets and every hidden preset.
 - Matrix rows and toolchain files: only for the selected presets. A matrix file without rows is not written, and
-  neither is the `ci.yml` job that reads it.
+  neither is the `ci.yml` job or the `macos.yml` workflow that reads it.
 - A script that a toolchain file or a matrix row uses, such as `run_wasm.sh`: written with that file.
 - The `ci.yml` job that calls `sanitizers.yml`: only with both `gcc-sanitize` and `clang-sanitize`.
 - The job that calls `coverage.yml`, and the coverage report of the site: only with `gcc-coverage`.
@@ -189,7 +189,7 @@ The version appears twice: `0.1.0` in `copa_project_version` in `CMakeLists.txt`
 
 ## Continuous integration of a GitHub project
 
-For a repository on GitHub, the script writes up to six workflows in `.github/workflows/`:
+For a repository on GitHub, the script writes up to seven workflows in `.github/workflows/`:
 
 | Workflow | Trigger | Jobs |
 |---|---|---|
@@ -197,6 +197,7 @@ For a repository on GitHub, the script writes up to six workflows in `.github/wo
 | `compile-cost.yml` | push to `main`, pull request to `main` | the [compile cost workflow](@ref compile-cost-workflow), with `clang-compile-cost` |
 | `documentation.yml` | push to `main`, pull request to `main`, dispatch | the [documentation workflow](@ref documentation-workflow), and the coverage report with `gcc-coverage` |
 | `integration.yml` | push to `main` | the [integration tests](@ref integration-workflow), and the `external-dependencies` job for [dependencies from the environment](@ref project-anatomy-dependencies) |
+| `macos.yml` | push to `main`, dispatch | the [matrix workflow](@ref matrix-workflow), with `.github/matrices/macos.yml` |
 | `package-standalone.yml` | push to `main`, dispatch | the [standalone publisher](@ref standalone-workflow), left out by `--no-standalone` |
 | `sonar.yml` | push to `main`, pull request to `main` | the [analysis](@ref sonar-workflow), only with `--sonar` |
 
@@ -207,8 +208,8 @@ For a repository on GitHub, the script writes up to six workflows in `.github/wo
   header and compiles a source against it
 - `Sanitizers`: the [sanitizers](@ref sanitizers-workflow)
 - `Coverage`: the [coverage workflow](@ref coverage-workflow). No other job waits for it.
-- `Linux`, `MacOS`, `Windows`: one [matrix workflow](@ref matrix-workflow) call per file in
-  `.github/matrices/`, at most three
+- `Linux` and `Windows`: one [matrix workflow](@ref matrix-workflow) call each, for `linux.yml` and `windows.yml` in
+  `.github/matrices/`
 
 The matrices start once `Meta Checks`, `Standalone Generation`, and `Sanitizers` pass.
 
@@ -293,14 +294,14 @@ on `main` that requires pull requests and these status checks:
 - `Meta Checks / Pre-commit`
 - `Standalone Generation`, unless `--no-standalone`
 - `Sanitizers / gcc (ASan+UBSan)` and `Sanitizers / clang (ASan+UBSan)`, when both sanitizer presets are selected
-- one check per matrix row and configuration, named `<platform> / <row> (<configuration>)`, such as
-  `Linux / gcc (Debug)` and `Linux / gcc (Release)`
+- one check per row and configuration of the Linux and Windows matrices, named
+  `<platform> / <row> (<configuration>)`, such as `Linux / gcc (Debug)` and `Linux / gcc (Release)`
 
 When an earlier check fails, the matrix jobs are skipped, and GitHub counts a skipped
 [required status check](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
 as passed. Require the checks that run before the matrices as well as the matrix rows. `Coverage` is not required.
-`integration.yml` runs only on pushes to `main`, so its checks, such as `integration / cpm`, never appear on a pull
-request.
+`integration.yml` and `macos.yml` never run on a pull request, so a ruleset that requires one of their checks, such as
+`integration / cpm` or `MacOS / clang (Debug)`, blocks every merge.
 
 Renaming a job or a row changes these names, and a ruleset that still requires an old name
 [blocks the merge](@ref troubleshooting-ruleset).
