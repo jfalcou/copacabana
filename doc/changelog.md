@@ -20,6 +20,7 @@ Change Log {#changelog}
   * Fix bug report template in new projects ([#247](https://github.com/jfalcou/copacabana/pull/247))
   * Declare **COPACABANA** version beside its SHA in new projects ([#248](https://github.com/jfalcou/copacabana/pull/248))
   * Render formulas with MathJax 4 in Doxygen documentation ([#249](https://github.com/jfalcou/copacabana/pull/249))
+  * Publish doxygen-awesome and highlight.js licenses in Doxygen documentation
   * Report CI cycles for top pull requests of stacks only ([#250](https://github.com/jfalcou/copacabana/pull/250))
   * Fix coverage reports after a unit is deleted ([#251](https://github.com/jfalcou/copacabana/pull/251))
   * Fix Doxygen warning checks in new projects ([#252](https://github.com/jfalcou/copacabana/pull/252))

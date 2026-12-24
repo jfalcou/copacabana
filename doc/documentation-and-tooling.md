@@ -41,6 +41,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - in `DESTINATION`, next to the pages:
   - `<project>.tag`, a tag file that other projects can pass to `TAGFILES`
   - `compile-cost.html`, which displays a measurement taken by [`copa_setup_compile_cost`](@ref copa_setup_compile_cost)
+  - `doxygen-awesome.LICENSE.txt` and `highlight.LICENSE.txt`, the license texts of doxygen-awesome and highlight.js
 
 **Sets**
 

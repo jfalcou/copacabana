@@ -25,3 +25,12 @@ NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING
 BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+## Files of other projects {#license-other-projects}
+
+The site contains files of two other projects, each under its own license:
+
+- [doxygen-awesome](https://github.com/jothepro/doxygen-awesome-css), the theme, under the
+  <a href="doxygen-awesome.LICENSE.txt">MIT License</a>.
+- [highlight.js](https://highlightjs.org), which colors the code blocks, under the
+  <a href="highlight.LICENSE.txt">BSD 3-Clause License</a>.
