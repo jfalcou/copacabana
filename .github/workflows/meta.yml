@@ -79,7 +79,7 @@ jobs:
 
       - name: Setup CMake and Ninja
         if: matrix.environment.cmake
-        uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
+        uses: lukka/get-cmake@bfa51c43844b33e09e8759b33b95d6b66f879944 # v4.5.2
 
       ## The container the builds use carries neither pip nor a venv, so a row needing pre-commit runs outside it,
       ## on the Python and the pinned release of the shared gate.
@@ -97,7 +97,7 @@ jobs:
       ## published. vcpkg joins with a row once its port lands.
       - name: Set up Spack
         if: matrix.environment.spack
-        uses: spack/setup-spack@v3
+        uses: spack/setup-spack@v4
         with:
           buildcache: true
 
