@@ -299,7 +299,9 @@ on `main` that requires pull requests and these status checks:
 
 When an earlier check fails, the matrix jobs are skipped, and GitHub counts a skipped
 [required status check](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
-as passed. Require the checks that run before the matrices as well as the matrix rows. `Coverage` is not required.
+as passed. Require the checks that run before the matrices as well as the matrix rows. `Coverage` can stay out of the
+ruleset, since no other job waits for it.
+
 `integration.yml` and `macos.yml` never run on a pull request, so a ruleset that requires one of their checks, such as
 `integration / cpm` or `MacOS / clang (Debug)`, blocks every merge.
 
