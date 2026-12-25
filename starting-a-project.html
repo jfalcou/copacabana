@@ -227,7 +227,7 @@ Presets</h2>
 <p>The selection determines the files and jobs the script writes:</p>
 <ul>
 <li><span class="tt">CMakePresets.json</span>: the selected presets and every hidden preset.</li>
-<li>Matrix rows and toolchain files: only for the selected presets. A matrix file without rows is not written, and neither is the <span class="tt">ci.yml</span> job that reads it.</li>
+<li>Matrix rows and toolchain files: only for the selected presets. A matrix file without rows is not written, and neither is the <span class="tt">ci.yml</span> job or the <span class="tt">macos.yml</span> workflow that reads it.</li>
 <li>A script that a toolchain file or a matrix row uses, such as <span class="tt">run_wasm.sh</span>: written with that file.</li>
 <li>The <span class="tt">ci.yml</span> job that calls <span class="tt">sanitizers.yml</span>: only with both <span class="tt">gcc-sanitize</span> and <span class="tt">clang-sanitize</span>.</li>
 <li>The job that calls <span class="tt">coverage.yml</span>, and the coverage report of the site: only with <span class="tt">gcc-coverage</span>.</li>
@@ -291,7 +291,7 @@ Files of a new project</h1>
 <p>The version appears twice: <span class="tt">0.1.0</span> in <span class="tt">copa_project_version</span> in <span class="tt">CMakeLists.txt</span>, and its major and minor numbers in <span class="tt">mylib::version</span>. A release updates both.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md170"></a>
 Continuous integration of a GitHub project</h1>
-<p>For a repository on GitHub, the script writes up to six workflows in <span class="tt">.github/workflows/</span>:</p>
+<p>For a repository on GitHub, the script writes up to seven workflows in <span class="tt">.github/workflows/</span>:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Workflow  </th><th class="markdownTableHeadNone">Trigger  </th><th class="markdownTableHeadNone">Jobs  </th></tr>
@@ -304,8 +304,10 @@ Continuous integration of a GitHub project</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">integration.yml</span>  </td><td class="markdownTableBodyNone">push to <span class="tt">main</span>  </td><td class="markdownTableBodyNone">the <a class="el" href="integration-workflow.html" title="Integration workflow">integration tests</a>, and the <span class="tt">external-dependencies</span> job for <a class="el" href="project-anatomy.html#project-anatomy-dependencies" title="Dependencies from the environment">dependencies from the environment</a>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">package-standalone.yml</span>  </td><td class="markdownTableBodyNone">push to <span class="tt">main</span>, dispatch  </td><td class="markdownTableBodyNone">the <a class="el" href="standalone-workflow.html" title="Standalone workflow">standalone publisher</a>, left out by <span class="tt">--no-standalone</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">macos.yml</span>  </td><td class="markdownTableBodyNone">push to <span class="tt">main</span>, dispatch  </td><td class="markdownTableBodyNone">the <a class="el" href="matrix-workflow.html" title="Matrix workflow">matrix workflow</a>, with <span class="tt">.github/matrices/macos.yml</span>  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">package-standalone.yml</span>  </td><td class="markdownTableBodyNone">push to <span class="tt">main</span>, dispatch  </td><td class="markdownTableBodyNone">the <a class="el" href="standalone-workflow.html" title="Standalone workflow">standalone publisher</a>, left out by <span class="tt">--no-standalone</span>  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">sonar.yml</span>  </td><td class="markdownTableBodyNone">push to <span class="tt">main</span>, pull request to <span class="tt">main</span>  </td><td class="markdownTableBodyNone">the <a class="el" href="sonar-workflow.html" title="Sonar workflow">analysis</a>, only with <span class="tt">--sonar</span>  </td></tr>
 </table>
 <p><span class="tt">ci.yml</span> runs these jobs:</p>
@@ -314,7 +316,7 @@ Continuous integration of a GitHub project</h1>
 <li><span class="tt">Standalone Generation</span>: a job defined in <span class="tt">ci.yml</span> rather than in a reusable workflow, which generates the single header and compiles a source against it</li>
 <li><span class="tt">Sanitizers</span>: the <a class="el" href="sanitizers-workflow.html" title="Sanitizers workflow">sanitizers</a></li>
 <li><span class="tt">Coverage</span>: the <a class="el" href="coverage-workflow.html" title="Coverage workflow">coverage workflow</a>. No other job waits for it.</li>
-<li><span class="tt">Linux</span>, <span class="tt">MacOS</span>, <span class="tt">Windows</span>: one <a class="el" href="matrix-workflow.html" title="Matrix workflow">matrix workflow</a> call per file in <span class="tt">.github/matrices/</span>, at most three</li>
+<li><span class="tt">Linux</span> and <span class="tt">Windows</span>: one <a class="el" href="matrix-workflow.html" title="Matrix workflow">matrix workflow</a> call each, for <span class="tt">linux.yml</span> and <span class="tt">windows.yml</span> in <span class="tt">.github/matrices/</span></li>
 </ul>
 <p>The matrices start once <span class="tt">Meta Checks</span>, <span class="tt">Standalone Generation</span>, and <span class="tt">Sanitizers</span> pass.</p>
 <p>A row can reuse a preset with another compiler. The <span class="tt">gcc16</span> row of <span class="tt">.github/matrices/linux.yml</span> passes <span class="tt">args: "-DCMAKE_CXX_COMPILER=g++-16"</span> to the <span class="tt">gcc</span> preset.</p>
@@ -365,9 +367,10 @@ Ruleset</h2>
 <li><span class="tt">Meta Checks / Pre-commit</span></li>
 <li><span class="tt">Standalone Generation</span>, unless <span class="tt">--no-standalone</span></li>
 <li><span class="tt">Sanitizers / gcc (ASan+UBSan)</span> and <span class="tt">Sanitizers / clang (ASan+UBSan)</span>, when both sanitizer presets are selected</li>
-<li>one check per matrix row and configuration, named <span class="tt">&lt;platform&gt; / &lt;row&gt; (&lt;configuration&gt;)</span>, such as <span class="tt">Linux / gcc (Debug)</span> and <span class="tt">Linux / gcc (Release)</span></li>
+<li>one check per row and configuration of the Linux and Windows matrices, named <span class="tt">&lt;platform&gt; / &lt;row&gt; (&lt;configuration&gt;)</span>, such as <span class="tt">Linux / gcc (Debug)</span> and <span class="tt">Linux / gcc (Release)</span></li>
 </ul>
-<p>When an earlier check fails, the matrix jobs are skipped, and GitHub counts a skipped <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks">required status check</a> as passed. Require the checks that run before the matrices as well as the matrix rows. <span class="tt">Coverage</span> is not required. <span class="tt">integration.yml</span> runs only on pushes to <span class="tt">main</span>, so its checks, such as <span class="tt">integration / cpm</span>, never appear on a pull request.</p>
+<p>When an earlier check fails, the matrix jobs are skipped, and GitHub counts a skipped <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks">required status check</a> as passed. Require the checks that run before the matrices as well as the matrix rows. <span class="tt">Coverage</span> can stay out of the ruleset, since no other job waits for it.</p>
+<p><span class="tt">integration.yml</span> and <span class="tt">macos.yml</span> never run on a pull request, so a ruleset that requires one of their checks, such as <span class="tt">integration / cpm</span> or <span class="tt">MacOS / clang (Debug)</span>, blocks every merge.</p>
 <p>Renaming a job or a row changes these names, and a ruleset that still requires an old name <a class="el" href="troubleshooting.html#troubleshooting-ruleset" title="Green pull request that cannot be merged">blocks the merge</a>.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md177"></a>
 Card</h2>
