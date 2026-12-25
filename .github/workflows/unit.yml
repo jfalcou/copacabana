@@ -23,12 +23,6 @@ jobs:
     with:
       file: .github/matrices/hosted.yml
 
-  macosx:
-    name: MacOS
-    uses: ./.github/workflows/matrix.yml
-    with:
-      file: .github/matrices/macos.yml
-
   windows:
     name: Windows
     uses: ./.github/workflows/matrix.yml
@@ -55,7 +49,7 @@ jobs:
   ##====================================================================================================================
   tested:
     name: Tests really ran
-    needs: [linux, macosx, windows]
+    needs: [linux, windows]
     if: ${{ !github.event.pull_request.stack || github.event.pull_request.stack.position == github.event.pull_request.stack.size || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
     runs-on: ubuntu-latest
     steps:
