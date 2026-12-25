@@ -1,0 +1,22 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: Copacabana Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## The macOS unit tests run outside unit.yml, so that no pull request waits for a hosted macOS runner.
+name: macOS Tests
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-tests:
+    name: MacOS
+    uses: ./.github/workflows/matrix.yml
+    with:
+      file: .github/matrices/macos.yml

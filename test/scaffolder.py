@@ -161,6 +161,14 @@ def main(root: str = ".") -> int:
         bug = pathlib.Path(full, ".github/ISSUE_TEMPLATE/bug_report.md").read_text(encoding="utf-8")
         expect("the bug report keeps its prose", "A code example exhibiting" in bug and "mylib exhibiting" not in bug)
 
+        workflows = pathlib.Path(full, ".github/workflows")
+        macos = (workflows / "macos.yml").read_text(encoding="utf-8")
+        triggers = macos.split("\non:\n", 1)[-1].split("\nconcurrency:", 1)[0]
+        expect("the macOS matrix runs on a push to main and by hand, outside ci.yml",
+               re.findall(r"^  (\w+):", triggers, re.M) == ["push", "workflow_dispatch"]
+               and "matrices/macos.yml" in macos
+               and "matrices/macos.yml" not in (workflows / "ci.yml").read_text(encoding="utf-8"), macos[-600:])
+
         out = run("cmake", "-S", full, "-B", f"{full}/build", "-G", "Ninja",
                   f"-DCPM_COPACABANA_SOURCE={root}", "-DMYLIB_BUILD_DOCUMENTATION=ON")
         expect("what it wrote configures", out.returncode == 0, out.stderr[-300:])
@@ -215,7 +223,8 @@ def main(root: str = ".") -> int:
         out = run(sys.executable, "test/scaffolded-workflows.py", narrow, cwd=root)
         expect("its workflows call only what it has", out.returncode == 0, out.stdout[-400:])
 
-        for gone in (".github/matrices/windows.yml", ".github/workflows/package-standalone.yml"):
+        for gone in (".github/matrices/windows.yml", ".github/matrices/macos.yml", ".github/workflows/macos.yml",
+                     ".github/workflows/package-standalone.yml"):
             expect(f"what it left out is absent: {gone}", not pathlib.Path(narrow, gone).exists())
 
         ## Three rows survive out of eleven, gcc16 building with the gcc preset: a matrix keeps its file while one
