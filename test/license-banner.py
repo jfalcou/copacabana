@@ -105,6 +105,18 @@ def main(root: str = ".") -> int:
         expect("a banner of 100 columns with a tagline fails on its first bar",
                out.returncode == 1 and "CMakeLists.txt:1:" in out.stdout, out.stdout)
 
+        latin = pathlib.Path(where, "include/latin.hpp")
+        latin.write_bytes(b"#pragma once\n// caf\xe9\n")
+        out = banner("include/latin.hpp", "include/wrong_holder.hpp")
+        expect("a file that is not valid UTF-8 fails on the line of its first invalid byte, and the next is checked",
+               out.returncode == 1 and "include/latin.hpp:2: not valid UTF-8, byte 0xe9" in out.stdout
+               and "include/wrong_holder.hpp:3:" in out.stdout, out.stdout + out.stderr[-400:])
+
+        out = banner("--fix", "include/latin.hpp")
+        expect("--fix leaves unchanged a file that is not valid UTF-8",
+               out.returncode == 1 and "include/latin.hpp:2: not valid UTF-8" in out.stdout
+               and latin.read_bytes() == b"#pragma once\n// caf\xe9\n", out.stdout + out.stderr[-400:])
+
         out = banner("--fix", "CMakeLists.txt", "tools/run.py", "doc/head.html")
         expect("--fix replaces an old banner, and fails so that pre-commit shows the change",
                out.returncode == 1 and read("CMakeLists.txt") == NEW_CMAKE, read("CMakeLists.txt"))

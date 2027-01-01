@@ -183,7 +183,13 @@ def check(path: pathlib.Path, settings: Settings, fix: bool) -> bool:
     if kind is None or path.name == "REUSE.toml" or (holder := settings.expected(path.resolve())) is None:
         return True
 
-    lines = path.read_text(encoding="utf-8").split("\n")
+    try:
+        lines = path.read_text(encoding="utf-8").split("\n")
+    except UnicodeDecodeError as error:
+        line = error.object.count(b"\n", 0, error.start) + 1
+        print(f"{path}:{line}: not valid UTF-8, byte {error.object[error.start]:#04x}")
+        return False
+
     wanted = banner(kind, *holder)
     start = start_of(lines)
     if lines[start:start + len(wanted)] == wanted:
