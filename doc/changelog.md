@@ -31,7 +31,7 @@ Change Log {#changelog}
   * Check the license banner of each file in new projects with the REUSE tool and the `banner` hook ([#255](https://github.com/jfalcou/copacabana/pull/255))
   * Add to new projects a version header, a compile-failure test, a browser tab icon, the option `--benchmarks`, and a `CITATION.cff` written by `--doi` ([#255](https://github.com/jfalcou/copacabana/pull/255))
   * Read the **COPACABANA** pin in the `external-dependencies` job of new projects ([#258](https://github.com/jfalcou/copacabana/pull/258))
-  * Run the macOS tests of new projects on pushes to `main` alone
+  * Run the macOS tests of new projects on pushes to `main` alone ([#262](https://github.com/jfalcou/copacabana/pull/262))
   * Fix the `banner` hook on files that are not valid UTF-8 ([#264](https://github.com/jfalcou/copacabana/pull/264))
 
 # Version 10.1.0 - Janelas Abertas
